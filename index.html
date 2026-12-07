@@ -3,7 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Culture &amp; Sensitivity — Lab Case &amp; Report Manager</title>
+<title>Micro Lab — Clinical Microbiology LIS (Dr. Ahmed Saleh)</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23047857'/%3E%3Cstop offset='100%25' stop-color='%230284C7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='32' cy='32' r='30' fill='url(%23g)'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='rgba(255,255,255,0.65)' stroke-width='2.5' stroke-dasharray='5 4'/%3E%3Crect x='17' y='19' width='18' height='8' rx='4' transform='rotate(-25 26 23)' fill='%23fff'/%3E%3Crect x='28' y='36' width='18' height='8' rx='4' transform='rotate(20 37 40)' fill='%23A7F3D0'/%3E%3Ccircle cx='42' cy='22' r='4.2' fill='%23FDE68A'/%3E%3Ccircle cx='21' cy='41' r='3.6' fill='%23BAE6FD'/%3E%3C/svg%3E">
+<meta name="apple-mobile-web-app-title" content="Micro Lab">
 <style>
   :root{
     --navy:#1E3A5F;
@@ -72,13 +74,20 @@
     border-bottom:1px solid rgba(255,255,255,.1);flex-wrap:wrap;
   }
   .brand-icon{
-    width:40px;height:40px;border-radius:11px;
-    background:linear-gradient(135deg,#06B6D4,#10B981);border:1px solid rgba(255,255,255,.3);
-    box-shadow:0 4px 12px rgba(6,182,212,.3);
+    width:44px;height:44px;border-radius:50%;
+    background:linear-gradient(135deg,#047857,#0284C7);border:1.5px solid rgba(255,255,255,.38);
+    box-shadow:0 4px 14px rgba(2,132,199,.38);
     display:flex;align-items:center;justify-content:center;flex-shrink:0;color:#fff;
   }
-  .side-brand h1{margin:0;font-size:15.5px;font-weight:800;color:#fff;line-height:1.2;letter-spacing:-.2px}
-  .side-brand .sub{margin:2px 0 0;font-size:11px;color:#94A3B8;font-weight:500}
+  .side-brand h1{margin:0;font-size:17px;font-weight:800;color:#fff;line-height:1.15;letter-spacing:-.25px}
+  .side-brand h1 span{color:#38BDF8}
+  .brand-dev-pill{
+    display:inline-block;margin-top:4px;font-size:9.5px;font-weight:700;color:#BAE6FD;
+    background:rgba(56,189,248,.14);border:1px solid rgba(56,189,248,.34);
+    padding:2px 8px;border-radius:999px;line-height:1.25;white-space:nowrap;
+  }
+  .brand-phone{display:block;margin-top:3px;font-size:10.5px;font-weight:700;color:#5EEAD4;text-decoration:none;letter-spacing:.3px}
+  .brand-phone:hover{text-decoration:underline}
   .side-sec-lbl{
     font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;
     color:#64748B;padding:14px 16px 6px;
@@ -726,6 +735,23 @@
   .suggest-name{font-size:13px;font-weight:700;color:var(--navy)}
   .suggest-meta{font-size:11.5px;color:var(--muted);margin-top:2px}
   .suggest-tag{font-size:10.5px;font-weight:700;color:#0284C7;background:#EFF6FF;border:1px solid #BFDBFE;padding:2px 7px;border-radius:999px;flex-shrink:0}
+  .plate-badge{
+    display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:800;
+    background:#0F2942;color:#fff;padding:2px 9px;border-radius:999px;cursor:pointer;border:0;
+    letter-spacing:.2px;
+  }
+  .plate-badge:hover{background:#0284C7}
+  /* ---------- Design 1: Slim KPI Strip + 1-Line Quick Intake + Tools Drawer ---------- */
+  .kpi-grid{gap:10px;margin-bottom:12px}
+  .kpi{padding:10px 14px;border-radius:11px}
+  .kpi-val{font-size:21px;margin-top:1px}
+  .kpi-ico{width:34px;height:34px;border-radius:9px}
+  .intake-slim-card{padding:14px 16px;margin-bottom:12px}
+  .intake-tools-drawer{
+    display:none;background:#F8FAFC;border:1px solid var(--line);border-radius:10px;
+    padding:9px 12px;margin:-4px 0 12px;gap:8px;flex-wrap:wrap;align-items:center;
+  }
+  .intake-tools-drawer.open{display:flex}
   .cloud-box{background:#F0F9FF;border:1px solid #BAE6FD;border-radius:10px;padding:11px 13px;margin-top:12px}
   .storage-box{background:#F8FAFC;border:1px solid #E2E8F0;border-radius:10px;padding:11px 13px;margin-top:12px}
   .storage-track{height:8px;background:#E2E8F0;border-radius:999px;overflow:hidden;margin:7px 0}
@@ -942,13 +968,20 @@
 <div class="app-shell">
   <div class="side-overlay" id="sideOverlay"></div>
   <aside class="sidebar" id="sidebar">
-    <div class="side-brand">
+    <div class="side-brand" style="align-items:flex-start">
       <div class="brand-icon" aria-hidden="true">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18h8"/><path d="M3 22h18"/><path d="M14 22a7 7 0 1 0 0-14h-1"/><path d="M9 14h2"/><path d="M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2Z"/><path d="M12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3"/></svg>
+        <svg width="26" height="26" viewBox="0 0 32 32" fill="none">
+          <circle cx="16" cy="16" r="11.5" stroke="rgba(255,255,255,0.68)" stroke-width="1.5" stroke-dasharray="3 2"/>
+          <rect x="9" y="10" width="9" height="4" rx="2" transform="rotate(-25 13 12)" fill="#fff"/>
+          <rect x="14" y="18" width="9" height="4" rx="2" transform="rotate(20 18 20)" fill="#A7F3D0"/>
+          <circle cx="21" cy="11" r="2.1" fill="#FDE68A"/>
+          <circle cx="10.5" cy="20.5" r="1.8" fill="#BAE6FD"/>
+        </svg>
       </div>
-      <div class="side-brand-txt">
-        <h1>Culture Manager</h1>
-        <div class="sub">Microbiology LIS &bull; Offline</div>
+      <div class="side-brand-txt" style="min-width:0;flex:1">
+        <h1>Micro <span>Lab</span></h1>
+        <span class="brand-dev-pill">By Dr. Ahmed Saleh</span>
+        <a class="brand-phone" href="tel:01150045554">01150045554</a>
       </div>
       <button type="button" class="side-collapse-btn" id="btnCollapseSide" title="Collapse / Expand Sidebar">&laquo;</button>
     </div>
@@ -1061,21 +1094,14 @@
       </div>
       <button type="button" class="mini danger-btn" id="btnShowUrgent">Filter Urgent</button>
     </div>
-    <div class="card">
-      <div class="card-head">
-        <h2 class="card-title" style="border:0;margin:0;padding:0">Register Incoming Case</h2>
-        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-          <span style="font-size:12px;color:var(--muted)">48h timer starts on "Mark Cultured"</span>
-          <button type="button" class="mini info-btn" id="btnBulkIntake">+ Bulk Batch Intake</button>
-        </div>
-      </div>
+    <div class="card intake-slim-card">
       <div class="err" id="intakeErr"></div>
       <form id="intakeForm">
-        <div class="row">
-          <label class="f" style="flex:1.4;min-width:210px">Patient Name *
+        <div class="row" style="align-items:flex-end">
+          <label class="f" style="flex:1.5;min-width:200px">Patient Name *
             <div class="suggest-wrap"><input type="text" id="inName" autocomplete="off" placeholder="e.g. Ahmed Mohamed Ali"><div class="suggest-menu" id="inNameSuggest"></div></div>
           </label>
-          <label class="f" style="width:185px">Age *
+          <label class="f" style="width:170px">Age *
             <div class="age-group">
               <input type="number" id="inAgeNum" min="0" step="1" placeholder="20">
               <select id="inAgeUnit">
@@ -1085,67 +1111,76 @@
               </select>
             </div>
           </label>
-          <label class="f" style="flex:1.1;min-width:220px">Test Type *
+          <label class="f" style="flex:1.2;min-width:210px">Test Type *
             <select id="inType"></select>
           </label>
-          <label class="f" style="flex:1;min-width:170px">Sample Type *
-            <input type="text" id="inSample" placeholder="e.g. Blood Specimen">
-          </label>
+          <button type="button" class="sec mini" id="btnToggleIntakeMore" style="height:38px" title="Phone, Doctor, Branch, Sample &amp; Notes">+ Details &#9662;</button>
+          <button type="submit" class="go" style="height:38px">+ Register Case</button>
         </div>
         <div class="hist-box" id="intakeHistBox"></div>
-        <div class="row" id="inSwabWrap" style="margin-top:10px;display:none">
+        <div class="row" id="inSwabWrap" style="margin-top:8px;display:none">
           <label class="f" style="flex:1;max-width:340px">Swab Site (auto-fills Sample &amp; Report Title)
             <select id="inSwabSite"></select>
           </label>
         </div>
-        <div class="row" id="inCustomWrap" style="margin-top:10px;display:none">
+        <div class="row" id="inCustomWrap" style="margin-top:8px;display:none">
           <label class="f" style="flex:1">Full Test Name *
             <input type="text" id="inCustomType" placeholder="e.g. Semen Culture &amp; Sensitivity">
           </label>
         </div>
-        <div class="row" style="margin-top:12px">
-          <label class="f" style="min-width:220px">Registration Date &amp; Time *
-            <input type="datetime-local" id="inRegAt">
-          </label>
-          <button type="button" class="sec mini" id="btnNow" style="height:38px">Set to Now</button>
-          <div class="due-preview" style="flex:1;min-width:230px">
-            <span>48h Pickup Timer</span>
-            <strong id="inDuePreview">Starts when marked Cultured</strong>
+        <div id="intakeMoreRow" style="display:none;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)">
+          <div class="row">
+            <label class="f" style="flex:1;min-width:160px">Sample Type *
+              <input type="text" id="inSample" placeholder="e.g. Blood Specimen">
+            </label>
+            <label class="f" style="width:155px">WhatsApp Phone
+              <input type="text" id="inPhone" placeholder="e.g. 01012345678">
+            </label>
+            <label class="f" style="flex:1;min-width:145px">Referring Doctor
+              <input type="text" id="inDoctor" placeholder="e.g. Dr. Khaled">
+            </label>
+            <label class="f" style="width:130px">Branch
+              <input type="text" id="inBranch" list="branchList" placeholder="Main Lab">
+              <datalist id="branchList"></datalist>
+            </label>
+            <label class="f" style="flex:1;min-width:145px">Notes
+              <input type="text" id="inNotes" placeholder="e.g. Lab #402">
+            </label>
           </div>
-          <label class="f" style="width:160px">WhatsApp Phone (opt.)
-            <input type="text" id="inPhone" placeholder="e.g. 01012345678">
-          </label>
-          <label class="f" style="flex:1;min-width:155px">Referring Doctor (opt.)
-            <input type="text" id="inDoctor" placeholder="e.g. Dr. Khaled">
-          </label>
-          <label class="f" style="width:140px">Branch (opt.)
-            <input type="text" id="inBranch" list="branchList" placeholder="e.g. Main Lab">
-            <datalist id="branchList"></datalist>
-          </label>
-          <label class="f" style="flex:1;min-width:155px">Notes (optional)
-            <input type="text" id="inNotes" placeholder="e.g. Lab #402">
-          </label>
-          <button type="submit" class="go" style="height:40px">+ Register Case</button>
+          <div class="row" style="margin-top:8px;align-items:flex-end">
+            <label class="f" style="min-width:210px">Registration Date &amp; Time *
+              <input type="datetime-local" id="inRegAt">
+            </label>
+            <button type="button" class="sec mini" id="btnNow" style="height:36px">Set to Now</button>
+            <div class="due-preview" style="flex:1;min-width:200px;padding:6px 10px">
+              <span>48h Pickup Timer</span>
+              <strong id="inDuePreview">Starts when marked Cultured</strong>
+            </div>
+            <button type="button" class="mini info-btn" id="btnBulkIntake" style="height:36px">+ Bulk Batch Intake</button>
+          </div>
         </div>
       </form>
     </div>
 
-    <div class="search-bar">
-      <div class="search-wrap">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-        <input type="text" id="regSearch" placeholder="Search registered cases by patient name, test type, sample, or notes...">
+    <div class="search-bar" style="padding:8px 12px">
+      <div class="search-wrap" style="min-width:210px">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="text" id="regSearch" placeholder="Search name, Plate #, test, doctor...">
         <button type="button" class="search-clear" id="regSearchClear" style="display:none" title="Clear search">&times;</button>
       </div>
       <div class="filter-pills" id="regFilters">
         <button type="button" class="pill active" data-filter="all">All</button>
         <button type="button" class="pill" data-filter="pending">Pending</button>
         <button type="button" class="pill" data-filter="cultured">Cultured</button>
-        <button type="button" class="pill" data-filter="soon">Due Soon (&le;12h)</button>
+        <button type="button" class="pill" data-filter="soon">Due Soon</button>
         <button type="button" class="pill" data-filter="overdue">Overdue</button>
-        <button type="button" class="pill bc-due-pill" data-filter="bc_due" id="pillBcDue">Blood Subculture Due (<span id="bcDueCount">0</span>)</button>
+        <button type="button" class="pill bc-due-pill" data-filter="bc_due" id="pillBcDue">Blood Sub (<span id="bcDueCount">0</span>)</button>
         <button type="button" class="pill" data-filter="done">Delivered</button>
       </div>
-      <select id="regBranchFilter" style="padding:6px 9px;font-size:12.5px;min-width:130px"><option value="all">All Branches</option></select>
+      <button type="button" class="mini sec" id="btnToggleIntakeTools" title="Branch, Dates, Worklist, Guide &amp; CSV">Tools &#9662;</button>
+    </div>
+    <div class="intake-tools-drawer" id="intakeToolsDrawer">
+      <select id="regBranchFilter" style="padding:5px 8px;font-size:12px;min-width:125px"><option value="all">All Branches</option></select>
       <div class="date-range">
         <span>From</span><input type="date" id="regDateFrom">
         <span>To</span><input type="date" id="regDateTo">
@@ -1594,6 +1629,25 @@
     <div class="cmd-results" id="cmdResults"></div>
     <div class="modal-actions" style="margin-top:12px">
       <button type="button" class="sec" id="cmdClose">Close (Esc)</button>
+    </div>
+  </div>
+</div>
+
+<!-- Start Culture & Logbook / Plate Number Modal (Design 1) -->
+<div class="modal-backdrop" id="cultureModalBackdrop" role="dialog" aria-modal="true">
+  <div class="modal">
+    <h4 id="cmTitle">Start Culture &amp; Enter Logbook / Plate #</h4>
+    <p id="cmDesc" style="margin:0 0 12px;font-size:12.5px;color:var(--muted)"></p>
+    <label class="f" style="margin-bottom:8px">Logbook / Plate Number (written on agar plate)
+      <input type="text" id="cmPlateInput" autocomplete="off" placeholder="e.g. 145 or B-145" style="font-size:15px;font-weight:700">
+    </label>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:14px">
+      <button type="button" class="mini sec" id="cmSuggestBtn">Suggest Next: #1</button>
+      <span style="font-size:11.5px;color:var(--muted)">Starts 48h &amp; Blood Subculture timers</span>
+    </div>
+    <div class="modal-actions">
+      <button type="button" class="sec" id="cmCancel">Cancel</button>
+      <button type="button" class="go" id="cmConfirm">&#10003; Confirm &amp; Start Timer</button>
     </div>
   </div>
 </div>
@@ -2647,7 +2701,7 @@ function renderRegistered(){
     if(state.regBranch!=='all'&&(item.branch||'')!==state.regBranch) return false;
     if(!q) return true;
     var testLabel=item.ttype==='Other'?item.tcustom:item.ttype;
-    var hay=((item.accession||'')+' '+item.name+' '+item.age+' '+testLabel+' '+item.stype+' '+(item.refDoctor||'')+' '+(item.phone||'')+' '+(item.notes||'')).toLowerCase();
+    var hay=((item.accession||'')+' '+(item.plateNo||'')+' '+item.name+' '+item.age+' '+testLabel+' '+item.stype+' '+(item.refDoctor||'')+' '+(item.phone||'')+' '+(item.notes||'')).toLowerCase();
     return hay.indexOf(q)>=0;
   });
 
@@ -2668,7 +2722,7 @@ function renderRegistered(){
     var savedRep=state.savedReports.filter(function(r){return r.regId===item.id;})[0];
     return '<div class="reg-item '+cls+'" data-id="'+item.id+'">'+
       '<div>'+
-        '<div class="reg-patient">'+(item.accession?'<span class="acc-badge">#'+esc(item.accession)+'</span> ':'')+esc(item.name)+' <span style="font-size:12px;font-weight:600;color:var(--muted);background:#F1F5F9;padding:2px 8px;border-radius:999px">'+esc(item.age)+'</span>'+(item.branch?' <span class="branch-badge">'+esc(item.branch)+'</span>':'')+(item.cultured?' <span style="font-size:11px;font-weight:700;color:#1E40AF;background:#DBEAFE;padding:2px 8px;border-radius:999px">Cultured</span>':'')+(savedRep?' <span style="font-size:11px;font-weight:700;color:#166534;background:#DCFCE7;padding:2px 8px;border-radius:999px">Report Saved</span>':'')+'</div>'+
+        '<div class="reg-patient">'+(item.accession?'<span class="acc-badge">#'+esc(item.accession)+'</span> ':'')+esc(item.name)+' <span style="font-size:12px;font-weight:600;color:var(--muted);background:#F1F5F9;padding:2px 8px;border-radius:999px">'+esc(item.age)+'</span>'+(item.branch?' <span class="branch-badge">'+esc(item.branch)+'</span>':'')+(item.plateNo?' <button type="button" class="plate-badge" data-ract="editPlate" title="Click to edit Logbook / Plate #">Plate #'+esc(item.plateNo)+'</button>':'')+(item.cultured?' <span style="font-size:11px;font-weight:700;color:#1E40AF;background:#DBEAFE;padding:2px 8px;border-radius:999px">Cultured</span>':'')+(savedRep?' <span style="font-size:11px;font-weight:700;color:#166534;background:#DCFCE7;padding:2px 8px;border-radius:999px">Report Saved</span>':'')+'</div>'+
         '<div class="reg-meta" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:5px"><span class="spec-badge '+specBadgeClass(item.ttype)+'">'+esc(testLabel)+'</span><span>'+esc(item.stype)+'</span>'+(item.refDoctor?'<span style="color:#1D4ED8;font-weight:600">&bull; Ref: '+esc(item.refDoctor)+'</span>':'')+(item.phone?'<span>&bull; '+esc(item.phone)+'</span>':'')+(item.notes?'<span>&bull; <em>'+esc(item.notes)+'</em></span>':'')+'</div>'+
       '</div>'+
       '<div class="reg-times">'+
@@ -2765,19 +2819,23 @@ $('regList').addEventListener('click',function(e){
   var item=state.registered[idx];
 
   if(act==='culture'){
-    item.cultured=!item.cultured;
-    stampSyncRecord(item);
-    if(item.cultured){
-      item.culturedAt=Date.now();
-      item.dueAt=item.culturedAt+HOURS_48_MS;
-      showToast('Marked Cultured — 48h pickup due '+fmtDateTime(item.dueAt));
+    if(!item.cultured){
+      openCultureModal(item,false);
     }else{
-      item.culturedAt=null;
-      item.dueAt=null;
-      showToast('Cultured status removed — 48h timer paused');
+      openConfirm('Remove Cultured Status','Unmark "'+item.name+'" as cultured and pause its 48h timer?',function(){
+        item.cultured=false;
+        item.culturedAt=null;
+        item.dueAt=null;
+        stampSyncRecord(item);
+        save(); renderRegistered();
+        showToast('Cultured status removed — 48h timer paused');
+      });
     }
-    save();
-    renderRegistered();
+    return;
+  }
+  if(act==='editPlate'){
+    openCultureModal(item,true);
+    return;
   }
   if(act==='toggle'){
     item.done=!item.done;
@@ -2832,7 +2890,7 @@ $('regList').addEventListener('click',function(e){
         ttype:item.ttype,
         tcustom:item.tcustom||'',
         stype:item.stype,
-        labRef:item.accession||'',
+        labRef:(item.plateNo?('Plate #'+item.plateNo):(item.accession||'')),
         refDoctor:item.refDoctor||'',
         branch:item.branch||'',
         cond:defaultCondForType(item.ttype)
@@ -5981,6 +6039,76 @@ $('guidePreviewBtn').addEventListener('click',function(){
   window.scrollTo(0,0);
 });
 
+
+
+
+/* ---------------- Design 1 Sample Reception Controls ---------------- */
+if($('btnToggleIntakeMore')){
+  $('btnToggleIntakeMore').addEventListener('click',function(){
+    var row=$('intakeMoreRow');
+    var open=(row.style.display==='none');
+    row.style.display=open?'block':'none';
+    $('btnToggleIntakeMore').innerHTML=open?'Hide Details &#9652;':'+ Details &#9662;';
+  });
+}
+if($('btnToggleIntakeTools')){
+  $('btnToggleIntakeTools').addEventListener('click',function(){
+    var dr=$('intakeToolsDrawer');
+    dr.classList.toggle('open');
+    $('btnToggleIntakeTools').innerHTML=dr.classList.contains('open')?'Tools &#9652;':'Tools &#9662;';
+  });
+}
+
+/* ---------------- Design 1: Logbook / Plate Number Modal on Mark Cultured ---------------- */
+var cmTargetItem=null, cmEditOnly=false;
+function getNextSuggestedPlateNo(){
+  var maxN=0;
+  (state.registered||[]).forEach(function(r){
+    var m=String(r.plateNo||'').match(/(\d+)/);
+    if(m){var v=parseInt(m[1],10); if(v>maxN) maxN=v;}
+  });
+  return String(maxN+1);
+}
+function openCultureModal(item,editOnly){
+  cmTargetItem=item;
+  cmEditOnly=!!editOnly;
+  var testLabel=item.ttype==='Other'?(item.tcustom||'Other'):item.ttype;
+  $('cmTitle').textContent=cmEditOnly?'Edit Logbook / Plate Number':'Start Culture & Enter Logbook / Plate #';
+  $('cmDesc').innerHTML='Patient: <b>'+esc(item.name)+'</b> &bull; '+esc(testLabel);
+  $('cmPlateInput').value=item.plateNo||'';
+  var nextN=getNextSuggestedPlateNo();
+  $('cmSuggestBtn').textContent='Suggest Next: #'+nextN;
+  $('cmSuggestBtn').dataset.next=nextN;
+  $('cmConfirm').innerHTML=cmEditOnly?'&#10003; Save Plate #':'&#10003; Confirm &amp; Start Timer';
+  $('cultureModalBackdrop').classList.add('open');
+  setTimeout(function(){$('cmPlateInput').focus(); $('cmPlateInput').select();},40);
+}
+function confirmCultureModal(){
+  if(!cmTargetItem) return;
+  var val=$('cmPlateInput').value.trim();
+  cmTargetItem.plateNo=val;
+  if(!cmEditOnly){
+    cmTargetItem.cultured=true;
+    cmTargetItem.culturedAt=Date.now();
+    cmTargetItem.dueAt=cmTargetItem.culturedAt+HOURS_48_MS;
+  }
+  stampSyncRecord(cmTargetItem);
+  save(); renderRegistered();
+  $('cultureModalBackdrop').classList.remove('open');
+  var msg=cmEditOnly
+    ?('Updated Plate #'+(val||'cleared'))
+    :('Marked Cultured'+(val?' (Plate #'+val+')':'')+' — 48h pickup due '+fmtDateTime(cmTargetItem.dueAt));
+  cmTargetItem=null;
+  showToast(msg);
+}
+if($('cmSuggestBtn')) $('cmSuggestBtn').addEventListener('click',function(){
+  $('cmPlateInput').value=$('cmSuggestBtn').dataset.next||'1';
+  $('cmPlateInput').focus();
+});
+if($('cmCancel')) $('cmCancel').addEventListener('click',function(){$('cultureModalBackdrop').classList.remove('open');cmTargetItem=null;});
+if($('cultureModalBackdrop')) $('cultureModalBackdrop').addEventListener('click',function(e){if(e.target===$('cultureModalBackdrop')){$('cultureModalBackdrop').classList.remove('open');cmTargetItem=null;}});
+if($('cmConfirm')) $('cmConfirm').addEventListener('click',confirmCultureModal);
+if($('cmPlateInput')) $('cmPlateInput').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();confirmCultureModal();}});
 
 /* ---------------- Smart Patient Name Auto-Suggest & Auto-Fill ---------------- */
 function findKnownPatients(qRaw){
