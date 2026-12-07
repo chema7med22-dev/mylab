@@ -708,6 +708,24 @@
   .bc-closed-tag{display:inline-block;margin-top:5px;font-size:11px;font-weight:700;color:#15803D;background:#DCFCE7;padding:2px 8px;border-radius:999px}
   .pill.bc-due-pill{border-color:#FCA5A5;color:#B91C1C;background:#FEF2F2}
   .pill.bc-due-pill.active{background:#DC2626;border-color:#DC2626;color:#fff}
+  /* ---------- Patient Name Auto-Suggest Dropdown ---------- */
+  .suggest-wrap{position:relative;width:100%}
+  .suggest-wrap input{width:100%}
+  .suggest-menu{
+    display:none;position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:60;
+    background:#fff;border:1px solid #93C5FD;border-radius:10px;
+    box-shadow:0 12px 28px rgba(15,23,42,.16);max-height:240px;overflow-y:auto;padding:4px;
+  }
+  .suggest-menu.open{display:block}
+  .suggest-item{
+    width:100%;border:0;background:transparent;text-align:left;padding:8px 10px;border-radius:7px;
+    cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:8px;
+    font-family:inherit;color:var(--ink);
+  }
+  .suggest-item:hover{background:#EFF6FF}
+  .suggest-name{font-size:13px;font-weight:700;color:var(--navy)}
+  .suggest-meta{font-size:11.5px;color:var(--muted);margin-top:2px}
+  .suggest-tag{font-size:10.5px;font-weight:700;color:#0284C7;background:#EFF6FF;border:1px solid #BFDBFE;padding:2px 7px;border-radius:999px;flex-shrink:0}
   .cloud-box{background:#F0F9FF;border:1px solid #BAE6FD;border-radius:10px;padding:11px 13px;margin-top:12px}
   .storage-box{background:#F8FAFC;border:1px solid #E2E8F0;border-radius:10px;padding:11px 13px;margin-top:12px}
   .storage-track{height:8px;background:#E2E8F0;border-radius:999px;overflow:hidden;margin:7px 0}
@@ -1055,7 +1073,7 @@
       <form id="intakeForm">
         <div class="row">
           <label class="f" style="flex:1.4;min-width:210px">Patient Name *
-            <input type="text" id="inName" placeholder="e.g. Ahmed Mohamed Ali">
+            <div class="suggest-wrap"><input type="text" id="inName" autocomplete="off" placeholder="e.g. Ahmed Mohamed Ali"><div class="suggest-menu" id="inNameSuggest"></div></div>
           </label>
           <label class="f" style="width:185px">Age *
             <div class="age-group">
@@ -1877,6 +1895,16 @@ var TYPES=[
  ['Stool Culture & Sensitivity','Stool Specimen'],
  ['CSF Culture & Sensitivity','CSF Specimen'],
  ['Swab Culture & Sensitivity','Swab'],
+ ['Fungus Culture & Sensitivity','Skin / Nail / Fungal Specimen'],
+ ['Semen Culture & Sensitivity','Semen Specimen'],
+ ['Body Fluid Culture & Sensitivity','Sterile Body Fluid (Ascitic / Pleural / Synovial)'],
+ ['High Vaginal Swab (HVS) Culture & Sensitivity','High Vaginal Swab'],
+ ['Throat Swab Culture & Sensitivity','Throat Swab'],
+ ['Ear / Eye Swab Culture & Sensitivity','Ear / Conjunctival Swab'],
+ ['BAL / ETT Aspirate Culture & Sensitivity','Bronchoalveolar Lavage / ETT Aspirate'],
+ ['Catheter Tip Culture & Sensitivity','Catheter Tip'],
+ ['Tissue / Biopsy Culture & Sensitivity','Tissue / Biopsy Specimen'],
+ ['Prostatic / Urethral Secretion Culture & Sensitivity','Prostatic / Urethral Secretion'],
  ['Other','']
 ];
 var BLOOD_COND='Automated / Aerobic & Anaerobic blood culture incubation, subcultured on Blood, MacConkey, and Chocolate agar at 37\u00B0C.';
@@ -1888,6 +1916,7 @@ var COND_PRESETS=[
  ['Wound / Pus (Aerobic & Anaerobic)','Aerobic and anaerobic incubation on Blood, MacConkey, and Chocolate agar at 37\u00B0C for 48 hours.'],
  ['Sputum / Respiratory (Aerobic & 5% CO2)','Aerobic and 5% CO2 incubation on Blood, Chocolate, and MacConkey agar at 37\u00B0C for 24\u201348 hours.'],
  ['Stool / Enteric Culture','Aerobic incubation on MacConkey, XLD / SS agar, and Selenite F broth at 37\u00B0C for 24\u201348 hours.'],
+ ['Fungal Culture (Sabouraud Dextrose Agar)','Incubation on Sabouraud Dextrose Agar (SDA) with & without chloramphenicol at 25\u201330\u00B0C and 37\u00B0C for 7\u201314 days.'],
  ['CSF / Sterile Body Fluid (Aerobic & 5% CO2)','Aerobic and 5% CO2 incubation on Blood, Chocolate, and MacConkey agar at 37\u00B0C for 48\u201372 hours.'],
  ['Fungal Culture (Sabouraud Dextrose Agar)','Incubation on Sabouraud Dextrose Agar (SDA) at 25\u00B0C and 37\u00B0C.'],
  ['Custom (Edit Manually)','']
@@ -1898,8 +1927,18 @@ var TYPE_COND_MAP={
  'Wound / Pus Culture & Sensitivity':COND_PRESETS[3][1],
  'Sputum Culture & Sensitivity':COND_PRESETS[5][1],
  'Stool Culture & Sensitivity':COND_PRESETS[6][1],
- 'CSF Culture & Sensitivity':COND_PRESETS[7][1],
- 'Swab Culture & Sensitivity':COND_PRESETS[3][1]
+ 'Fungus Culture & Sensitivity':COND_PRESETS[7][1],
+ 'CSF Culture & Sensitivity':COND_PRESETS[8][1],
+ 'Swab Culture & Sensitivity':COND_PRESETS[3][1],
+ 'Semen Culture & Sensitivity':COND_PRESETS[3][1],
+ 'Body Fluid Culture & Sensitivity':COND_PRESETS[8][1],
+ 'High Vaginal Swab (HVS) Culture & Sensitivity':COND_PRESETS[3][1],
+ 'Throat Swab Culture & Sensitivity':COND_PRESETS[5][1],
+ 'Ear / Eye Swab Culture & Sensitivity':COND_PRESETS[3][1],
+ 'BAL / ETT Aspirate Culture & Sensitivity':COND_PRESETS[5][1],
+ 'Catheter Tip Culture & Sensitivity':COND_PRESETS[3][1],
+ 'Tissue / Biopsy Culture & Sensitivity':COND_PRESETS[4][1],
+ 'Prostatic / Urethral Secretion Culture & Sensitivity':COND_PRESETS[3][1]
 };
 var GROWTH_POS=[
  'Heavy growth',
@@ -2727,6 +2766,7 @@ $('regList').addEventListener('click',function(e){
 
   if(act==='culture'){
     item.cultured=!item.cultured;
+    stampSyncRecord(item);
     if(item.cultured){
       item.culturedAt=Date.now();
       item.dueAt=item.culturedAt+HOURS_48_MS;
@@ -2741,6 +2781,7 @@ $('regList').addEventListener('click',function(e){
   }
   if(act==='toggle'){
     item.done=!item.done;
+    stampSyncRecord(item);
     save();
     renderRegistered();
     showToast(item.done?'Case marked as delivered':'Case reopened');
@@ -2752,6 +2793,7 @@ $('regList').addEventListener('click',function(e){
     var curVal=!!(item.bloodMilestones[step]||(legMap[step]&&item.bloodMilestones[legMap[step]]));
     item.bloodMilestones[step]=!curVal;
     if(legMap[step]) item.bloodMilestones[legMap[step]]=!curVal;
+    stampSyncRecord(item);
     save(); renderRegistered();
     showToast('Blood subculture '+(item.bloodMilestones[step]?'marked done':'unchecked'));
     return;
@@ -3025,9 +3067,9 @@ function renderEditor(){
       '</optgroup>';
     }).join('')+
     '<option value="__custom__"'+(curOrg2Preset==='__custom__'?' selected':'')+'>Other (Type Custom Organism)</option>';
-  var isFungal1=isFungalOrganism(c.org);
+  var isFungal1=isFungalOrganism(c.org)||String(c.ttype||'').toLowerCase().indexOf('fungus')>=0||String(c.ttype||'').toLowerCase().indexOf('fungal')>=0;
   var isFungal2=isFungalOrganism(c.org2);
-  var list1=getAgentListForOrg(c.org), list2=getAgentListForOrg(c.org2);
+  var list1=isFungal1?ANTIFUNGALS:ABX, list2=getAgentListForOrg(c.org2);
   if(!c.zones) c.zones={};
   if(!c.zones2) c.zones2={};
   var clsiGrp1=inferClsiGroup(c.org,c.clsiGroup);
@@ -3063,7 +3105,7 @@ function renderEditor(){
       '<div id="secInfoBody" style="display:'+(state.collapseInfo?'none':'block')+'">'+
       '<div class="sec-tag blue" style="margin-top:0">1. Patient &amp; Specimen Details</div>'+
       '<div class="row">'+
-        '<label class="f" style="flex:1.4;min-width:210px">Patient Name *<input type="text" data-f="name" value="'+esc(c.name)+'" placeholder="e.g. Patient full name"></label>'+
+        '<label class="f" style="flex:1.4;min-width:210px">Patient Name *<div class="suggest-wrap"><input type="text" data-f="name" autocomplete="off" value="'+esc(c.name)+'" placeholder="e.g. Patient full name"><div class="suggest-menu" id="edNameSuggest"></div></div></label>'+
         '<label class="f" style="width:180px">Age *<div class="age-group"><input type="number" min="0" step="1" data-f="ageNum" value="'+esc(c.ageNum)+'" placeholder="20"><select data-f="ageUnit">'+AGE_UNITS.map(function(u){return '<option value="'+u+'"'+(c.ageUnit===u?' selected':'')+'>'+u+'</option>';}).join('')+'</select></div></label>'+
         '<label class="f" style="width:115px">Sex (opt.)<select data-f="sex"><option value=""'+(!c.sex?' selected':'')+'>--</option><option value="Male"'+(c.sex==='Male'?' selected':'')+'>Male</option><option value="Female"'+(c.sex==='Female'?' selected':'')+'>Female</option></select></label>'+
         (c.sex==='Female'?'<label class="hint-check" style="height:38px;padding:0 8px;background:#FDF2F8;border:1px solid #FBCFE8;border-radius:8px;color:#BE185D;font-size:12.5px"><input type="checkbox" data-f="pregnant"'+(c.pregnant?' checked':'')+'> Pregnant</label>':'')+
@@ -3210,7 +3252,7 @@ $('editorHost').addEventListener('input',function(e){
   if(f==='ageNum') state.draft.age=formatAge(state.draft.ageNum,state.draft.ageUnit||'Years');
   save();
   if(f==='filter'||f==='filter2') applyAbxFilter();
-  if(f==='name') renderPatientHistory($('editorHistBox'),state.draft.name,state.editingId);
+  if(f==='name'){renderPatientHistory($('editorHistBox'),state.draft.name,state.editingId); renderPatientSuggestMenu($('edNameSuggest'),state.draft.name);}
   if(f==='org'||f==='org2') renderIntrinsicWarnings();
   if(f==='cond'){
     var sel=$('activeCaseCard')&&$('activeCaseCard').querySelector('[data-f=condPreset]');
@@ -3560,8 +3602,9 @@ $('editorHost').addEventListener('click',function(e){
     toSave.savedAt=Date.now();
     if(state.editingId){
       var idx=state.savedReports.findIndex(function(x){return x.id===state.editingId;});
+      stampSyncRecord(toSave);
       if(idx>=0) state.savedReports[idx]=toSave;
-      else{stampSyncRecord(toSave); stampSyncRecord(toSave); state.savedReports.unshift(toSave);}
+      else state.savedReports.unshift(toSave);
       showToast('Saved report updated');
     }else{
       toSave.id=uid();
@@ -5501,7 +5544,7 @@ $('csvImportFile').addEventListener('change',function(e){
     }
     if(!parsed.length){showToast('No valid patient rows found in CSV');$('csvImportFile').value='';return;}
     openConfirm('Import Cases from CSV','Import '+parsed.length+' case(s) from "'+f.name+'" into Case Intake?',function(){
-      parsed.reverse().forEach(function(it){state.registered.unshift(it);});
+      parsed.reverse().forEach(function(it){stampSyncRecord(it); state.registered.unshift(it);});
       save(); renderRegistered();
       showToast('Imported '+parsed.length+' cases from CSV');
     });
@@ -5938,6 +5981,108 @@ $('guidePreviewBtn').addEventListener('click',function(){
   window.scrollTo(0,0);
 });
 
+
+/* ---------------- Smart Patient Name Auto-Suggest & Auto-Fill ---------------- */
+function findKnownPatients(qRaw){
+  var q=String(qRaw||'').trim().toLowerCase();
+  if(q.length<2) return [];
+  var byKey={};
+  function addRec(r,ts){
+    if(!r||!r.name||!String(r.name).trim()) return;
+    var nm=String(r.name).trim();
+    var k=nm.toLowerCase();
+    if(k.indexOf(q)<0) return;
+    if(!byKey[k]){
+      byKey[k]={name:nm,age:r.age||'',sex:r.sex||'',phone:r.phone||'',refDoctor:r.refDoctor||'',branch:r.branch||'',ts:ts||0};
+    }else{
+      var cur=byKey[k];
+      if(!cur.age&&r.age) cur.age=r.age;
+      if(!cur.sex&&r.sex) cur.sex=r.sex;
+      if(!cur.phone&&r.phone) cur.phone=r.phone;
+      if(!cur.refDoctor&&r.refDoctor) cur.refDoctor=r.refDoctor;
+      if(!cur.branch&&r.branch) cur.branch=r.branch;
+      if((ts||0)>cur.ts) cur.ts=ts||0;
+    }
+  }
+  (state.registered||[]).forEach(function(r){addRec(r,r.regAt||0);});
+  (state.savedReports||[]).forEach(function(r){addRec(r,r.savedAt||0);});
+  return Object.keys(byKey).map(function(k){return byKey[k];})
+    .sort(function(a,b){return (b.ts||0)-(a.ts||0);})
+    .slice(0,6);
+}
+function renderPatientSuggestMenu(menuEl,qRaw){
+  if(!menuEl) return;
+  var list=findKnownPatients(qRaw);
+  if(!list.length){menuEl.classList.remove('open');menuEl.innerHTML='';return;}
+  menuEl._items=list;
+  menuEl.innerHTML=list.map(function(p,idx){
+    var meta=[];
+    if(p.age) meta.push(p.age);
+    if(p.sex) meta.push(p.sex);
+    if(p.refDoctor) meta.push(p.refDoctor);
+    if(p.phone) meta.push(p.phone);
+    return '<button type="button" class="suggest-item" data-sidx="'+idx+'">'+
+      '<div><div class="suggest-name" dir="auto">'+esc(p.name)+'</div>'+
+      (meta.length?'<div class="suggest-meta">'+esc(meta.join(' • '))+'</div>':'')+
+      '</div><span class="suggest-tag">Auto-Fill</span></button>';
+  }).join('');
+  menuEl.classList.add('open');
+}
+
+if($('inName')){
+  $('inName').addEventListener('input',function(){
+    renderPatientSuggestMenu($('inNameSuggest'),$('inName').value);
+  });
+  $('inName').addEventListener('focus',function(){
+    if($('inName').value.trim().length>=2) renderPatientSuggestMenu($('inNameSuggest'),$('inName').value);
+  });
+}
+if($('inNameSuggest')){
+  $('inNameSuggest').addEventListener('mousedown',function(e){
+    var b=e.target.closest('.suggest-item'); if(!b) return;
+    e.preventDefault();
+    var p=$('inNameSuggest')._items&&$('inNameSuggest')._items[+b.dataset.sidx];
+    if(!p) return;
+    $('inName').value=p.name;
+    if(p.age){
+      var pa=parseAge(p.age);
+      if($('inAgeNum')) $('inAgeNum').value=pa.num||'';
+      if($('inAgeUnit')) $('inAgeUnit').value=pa.unit||'Years';
+    }
+    if(p.phone&&$('inPhone')) $('inPhone').value=p.phone;
+    if(p.refDoctor&&$('inDoctor')) $('inDoctor').value=p.refDoctor;
+    if(p.branch&&$('inBranch')) $('inBranch').value=p.branch;
+    $('inNameSuggest').classList.remove('open');
+    renderPatientHistory($('intakeHistBox'),p.name,null);
+    showToast('Auto-filled patient details: '+p.name);
+  });
+}
+
+$('editorHost').addEventListener('mousedown',function(e){
+  var b=e.target.closest('#edNameSuggest .suggest-item'); if(!b) return;
+  e.preventDefault();
+  var menu=$('edNameSuggest');
+  var p=menu&&menu._items&&menu._items[+b.dataset.sidx];
+  if(!p) return;
+  var c=state.draft;
+  c.name=p.name;
+  if(p.age){
+    var pa=parseAge(p.age);
+    c.age=p.age; c.ageNum=pa.num; c.ageUnit=pa.unit;
+  }
+  if(p.sex) c.sex=p.sex;
+  if(p.refDoctor&&!c.refDoctor) c.refDoctor=p.refDoctor;
+  if(p.branch&&!c.branch) c.branch=p.branch;
+  save(); renderEditor();
+  showToast('Auto-filled patient details: '+p.name);
+});
+
+document.addEventListener('click',function(e){
+  if(!e.target.closest('.suggest-wrap')){
+    document.querySelectorAll('.suggest-menu.open').forEach(function(m){m.classList.remove('open');});
+  }
+});
+
 /* ---------------- Blood Culture 3-Subculture Timer (48h / Day 5 / Day 7) ---------------- */
 var BC_SUB_STEPS=[
   {k:'s1',legacy:'d1',lbl:'Sub 1 (48h)',h:48},
@@ -6241,6 +6386,13 @@ function parseQuickBlock(blockText){
     else if(/\bwound\b|\bpus\b|جرح|صديد/.test(lowBlob)){ttype='Wound / Pus Culture & Sensitivity';stype='Wound Swab / Pus';}
     else if(/\bsputum\b|بلغم/.test(lowBlob)){ttype='Sputum Culture & Sensitivity';stype='Sputum Specimen';}
     else if(/\bstool\b|براز/.test(lowBlob)){ttype='Stool Culture & Sensitivity';stype='Stool Specimen';}
+    else if(/\bfungus\b|\bfungal\b|فطريات/.test(lowBlob)){ttype='Fungus Culture & Sensitivity';stype='Skin / Nail / Fungal Specimen';}
+    else if(/\bsemen\b|سائل منوي/.test(lowBlob)){ttype='Semen Culture & Sensitivity';stype='Semen Specimen';}
+    else if(/\bascitic\b|\bpleural\b|\bsynovial\b|body\s*fluid/.test(lowBlob)){ttype='Body Fluid Culture & Sensitivity';stype='Sterile Body Fluid';}
+    else if(/\bbal\b|\bett\b|bronchoalveolar/.test(lowBlob)){ttype='BAL / ETT Aspirate Culture & Sensitivity';stype='BAL / ETT Aspirate';}
+    else if(/catheter\s*tip/.test(lowBlob)){ttype='Catheter Tip Culture & Sensitivity';stype='Catheter Tip';}
+    else if(/\bbiopsy\b|\btissue\b/.test(lowBlob)){ttype='Tissue / Biopsy Culture & Sensitivity';stype='Tissue / Biopsy Specimen';}
+    else if(/prostatic|urethral\s*secretion/.test(lowBlob)){ttype='Prostatic / Urethral Secretion Culture & Sensitivity';stype='Prostatic / Urethral Secretion';}
     else if(/\bcsf\b/.test(lowBlob)){ttype='CSF Culture & Sensitivity';stype='CSF Specimen';}
     else if(/\bswab\b|مسح/.test(lowBlob)){ttype='Swab Culture & Sensitivity';stype='Swab';}
     else if(regMatch){ttype=regMatch.ttype;stype=regMatch.stype;}
@@ -6401,7 +6553,7 @@ function saveQuickCase(c){
   copy.id=uid();
   copy.savedAt=Date.now();
   if(!copy.age) copy.age='--';
-  state.savedReports.unshift(copy);
+  stampSyncRecord(copy); state.savedReports.unshift(copy);
   return copy;
 }
 $('qtCards').addEventListener('click',function(e){
@@ -6470,6 +6622,7 @@ $('erSave').addEventListener('click',function(){
   editRegTarget.refDoctor=$('erDoctor').value.trim();
   editRegTarget.branch=$('erBranch').value.trim();
   editRegTarget.notes=$('erNotes').value.trim();
+  stampSyncRecord(editRegTarget);
   save(); renderRegistered();
   $('editRegBackdrop').classList.remove('open');
   editRegTarget=null;
@@ -6725,7 +6878,7 @@ if($('clsiSubtabs')){
 
 
 /* ---------------- Firebase Firestore Offline-First Cloud Sync ---------------- */
-var fbSyncBusy=false, fbSyncTimer=null, fbLastErr='';
+var fbSyncBusy=false, fbSyncQueued=false, fbSyncTimer=null, fbLastErr='';
 
 function populateFirebaseSettings(){
   var fb=state.firebase||{enabled:false,projectId:'',apiKey:'',labId:'main-lab-01',lastSyncAt:0};
@@ -6831,7 +6984,7 @@ function scheduleFirebaseSync(){
   if(!fb.enabled||!fb.projectId) return;
   refreshCloudPill();
   clearTimeout(fbSyncTimer);
-  fbSyncTimer=setTimeout(function(){syncWithFirebase(false);},2200);
+  fbSyncTimer=setTimeout(function(){syncWithFirebase(false);},700);
 }
 
 function fbBaseUrl(fb){
@@ -6920,7 +7073,7 @@ async function syncWithFirebase(manual){
     refreshCloudPill();
     return;
   }
-  if(fbSyncBusy) return;
+  if(fbSyncBusy){fbSyncQueued=true; return;}
   fbSyncBusy=true; fbLastErr=''; refreshCloudPill();
   try{
     /* 1. Push pending registered, savedReports & deletedLog */
@@ -6986,16 +7139,25 @@ async function syncWithFirebase(manual){
   }finally{
     fbSyncBusy=false;
     refreshCloudPill();
+    if(fbSyncQueued){fbSyncQueued=false; setTimeout(function(){syncWithFirebase(false);},300);}
   }
 }
 
 window.addEventListener('online',function(){refreshCloudPill(); syncWithFirebase(false);});
 window.addEventListener('offline',function(){refreshCloudPill();});
+document.addEventListener('visibilitychange',function(){
+  if(document.visibilityState==='visible'&&state.firebase&&state.firebase.enabled&&navigator.onLine){
+    syncWithFirebase(false);
+  }
+});
+window.addEventListener('focus',function(){
+  if(state.firebase&&state.firebase.enabled&&navigator.onLine) syncWithFirebase(false);
+});
 setInterval(function(){
   if(document.visibilityState==='visible'&&state.firebase&&state.firebase.enabled&&navigator.onLine){
     syncWithFirebase(false);
   }
-},25000);
+},6000);
 
 })();
 </script>
