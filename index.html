@@ -614,8 +614,60 @@
   .dock-pill.pink{background:#FDF2F8;border-color:#F9A8D4;color:#BE185D}
   .dock-pill.blue{background:#EFF6FF;border-color:#93C5FD;color:#1D4ED8}
   .dock-pill.purple{background:#F5F3FF;border-color:#C4B5FD;color:#6D28D9}
+  .dock-pill.indigo{background:#EEF2FF;border-color:#A5B4FC;color:#3730A3}
   .intel-dock .disk-panel-box{margin:8px 0 4px;background:#fff}
-  .intel-dock .crit-box,.intel-dock .contam-box,.intel-dock .pheno-box,.intel-dock .safety-box,.intel-dock .ir-box,.intel-dock .cr-box{margin:6px 0 0}
+  .intel-dock .crit-box,.intel-dock .contam-box,.intel-dock .pheno-box,.intel-dock .safety-box,.intel-dock .ir-box,.intel-dock .cr-box,.intel-dock .cascade-box{margin:6px 0 0}
+  .cascade-box{display:none;background:#EEF2FF;border:1px solid #C7D2FE;border-left:4px solid #4F46E5;border-radius:10px;padding:10px 12px;font-size:12.5px;color:#1E1B4B}
+  .cascade-box.show{display:block}
+  .casc-hdr{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:7px}
+  .casc-title{font-weight:800;color:#312E81;display:flex;align-items:center;gap:6px}
+  .casc-badge{display:inline-block;padding:2px 7px;border-radius:999px;font-size:10.5px;font-weight:800;background:#4F46E5;color:#fff;letter-spacing:.3px}
+  .casc-list{display:flex;flex-direction:column;gap:5px}
+  .casc-item{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;background:#fff;border:1px solid #E0E7FF;border-radius:8px;padding:6px 9px}
+  .casc-item.overridden{background:#F8FAFC;border-style:dashed;opacity:.85}
+  .casc-meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12px;flex:1;min-width:220px}
+  .casc-tag{padding:1px 6px;border-radius:5px;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.25px}
+  .casc-tag.site{background:#FEF3C7;color:#92400E}
+  .casc-tag.pheno{background:#FEE2E2;color:#991B1B}
+  .casc-tag.steward{background:#E0E7FF;color:#3730A3}
+  .casc-reason{color:#475569;font-size:11.5px}
+  .ab.casc-suppressed{background:#F5F3FF;border-color:#C7D2FE;border-style:dashed}
+  .casc-row-badge{display:inline-block;margin-left:5px;padding:1px 6px;border-radius:999px;font-size:9.5px;font-weight:800;background:#4F46E5;color:#fff;vertical-align:middle}
+  .top-btn.ho-btn{background:linear-gradient(135deg,#0F766E,#0D9488);color:#fff;border-color:#0F766E;font-weight:700}
+  .top-btn.ho-btn:hover{filter:brightness(1.06)}
+  .ho-pill-cnt{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:#FEF08A;color:#854D0E;font-size:10.5px;font-weight:800;margin-left:4px}
+  .ho-modal{max-width:840px !important;width:95vw !important}
+  .ho-hdr{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid #E2E8F0}
+  .ho-lang-seg{display:inline-flex;background:#F1F5F9;border:1px solid #CBD5E1;border-radius:8px;padding:2px;gap:2px}
+  .ho-lang-btn{border:0;background:transparent;padding:4px 10px;border-radius:6px;font-size:11.5px;font-weight:700;color:#475569;cursor:pointer}
+  .ho-lang-btn.on{background:#0F766E;color:#fff}
+  .ho-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+  .ho-kpi{background:#F8FAFC;border:1px solid #E2E8F0;border-radius:10px;padding:9px 11px;border-top:3px solid #94A3B8}
+  .ho-kpi.blue{border-top-color:#2563EB;background:#EFF6FF}
+  .ho-kpi.red{border-top-color:#DC2626;background:#FEF2F2}
+  .ho-kpi.rose{border-top-color:#E11D48;background:#FFF1F2}
+  .ho-kpi.amber{border-top-color:#D97706;background:#FFFBEB}
+  .ho-kpi-lbl{font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.35px;color:#475569}
+  .ho-kpi-val{font-size:21px;font-weight:900;color:#0F172A;line-height:1.15;margin-top:2px}
+  .ho-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:12px}
+  .ho-card{background:#fff;border:1px solid #E2E8F0;border-radius:10px;padding:9px 11px;max-height:155px;overflow-y:auto}
+  .ho-card-title{font-size:11.5px;font-weight:800;color:#0F172A;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center}
+  .ho-item{font-size:12px;color:#334155;padding:4px 0;border-bottom:1px dashed #E2E8F0;display:flex;justify-content:space-between;gap:6px;align-items:center}
+  .ho-item:last-child{border-bottom:0}
+  .ho-empty{font-size:11.5px;color:#64748B;font-style:italic;padding:4px 0}
+  .ho-ready-strip{background:#F0FDF4;border:1px solid #BBF7D0;border-radius:9px;padding:7px 11px;font-size:12px;color:#166534;margin-bottom:10px;display:none}
+  .ho-ready-strip.show{display:block}
+  @media(max-width:720px){.ho-kpis{grid-template-columns:repeat(2,1fr)}.ho-grid{grid-template-columns:1fr}}
+  .png-modal{max-width:860px !important;width:95vw !important}
+  .png-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:10px 0 12px;max-height:58vh;overflow-y:auto;padding:2px}
+  .png-card{background:#F8FAFC;border:1px solid #CBD5E1;border-radius:11px;padding:10px;display:flex;flex-direction:column;gap:8px}
+  .png-thumb-wrap{background:#fff;border:1px solid #E2E8F0;border-radius:8px;overflow:hidden;aspect-ratio:794/1123;display:flex;align-items:center;justify-content:center}
+  .png-thumb-wrap img{width:100%;height:100%;object-fit:contain;display:block}
+  .png-name{font-size:12.5px;font-weight:800;color:#0F172A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .png-sub{font-size:11px;color:#64748B;margin-top:-4px}
+  .png-acts{display:flex;gap:6px;flex-wrap:wrap}
+  .png-acts button{flex:1;min-width:90px}
+  body.preview #bar{width:100%;min-width:100%;box-sizing:border-box}
   .editor-sticky-bar{
     position:sticky;bottom:10px;z-index:22;margin-top:16px;
     background:linear-gradient(90deg,#0F172A,#1E293B);color:#F8FAFC;
@@ -1041,6 +1093,7 @@
       <div class="top-right">
         <button type="button" class="top-btn" id="btnCloudSync" title="Firebase Cloud Sync (Offline-First Multi-Device)">Cloud: Local</button>
         <button type="button" class="top-btn" id="btnSoundToggle" title="Toggle urgent/overdue sound alerts">Alerts: OFF</button>
+        <button type="button" class="top-btn ho-btn" id="btnShiftHandover" title="Generate instant Shift Handover summary for WhatsApp"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M9 12h6"/><path d="M9 16h6"/></svg> Shift Handover <span class="ho-pill-cnt" id="hoBadgeCnt" style="display:none">0</span></button>
         <button type="button" class="top-btn" id="btnLabSettings"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg> Lab Settings</button>
         <button type="button" class="top-btn" id="btnExport">Export Backup</button>
         <button type="button" class="top-btn" id="btnImport">Import Backup</button>
@@ -1738,6 +1791,80 @@
   </div>
 </div>
 
+<div class="modal-backdrop" id="handoverBackdrop" role="dialog" aria-modal="true">
+  <div class="modal ho-modal">
+    <div class="ho-hdr">
+      <div>
+        <h4 style="margin:0;color:var(--navy)">Shift Handover Board</h4>
+        <div id="hoSubDate" style="font-size:11.5px;color:var(--muted);margin-top:2px">Live lab status snapshot ready for WhatsApp handover</div>
+      </div>
+      <div class="ho-lang-seg">
+        <button type="button" class="ho-lang-btn on" id="hoLangAr" data-holang="ar">العربية (واتساب)</button>
+        <button type="button" class="ho-lang-btn" id="hoLangEn" data-holang="en">English</button>
+      </div>
+    </div>
+    <div class="row" style="margin-bottom:10px">
+      <label class="f" style="flex:1;min-width:165px">Shift
+        <select id="hoShift">
+          <option value="morning">Morning Shift (صباحي)</option>
+          <option value="evening">Evening Shift (مسائي)</option>
+          <option value="night">Night Shift (ليلي)</option>
+        </select>
+      </label>
+      <label class="f" style="flex:1;min-width:160px">Branch Filter
+        <select id="hoBranch"><option value="">All Branches</option></select>
+      </label>
+      <label class="f" style="flex:1.2;min-width:180px">Handing Over By (optional)
+        <input type="text" id="hoBy" placeholder="e.g. Dr. Ahmed Saleh">
+      </label>
+    </div>
+    <div class="ho-kpis">
+      <div class="ho-kpi blue"><div class="ho-kpi-lbl">Awaiting Culture</div><div class="ho-kpi-val" id="hoKpiAwait">0</div></div>
+      <div class="ho-kpi red"><div class="ho-kpi-lbl">Overdue / Due &le;12h</div><div class="ho-kpi-val" id="hoKpiUrg">0</div></div>
+      <div class="ho-kpi rose"><div class="ho-kpi-lbl">Blood Sub Due</div><div class="ho-kpi-val" id="hoKpiBlood">0</div></div>
+      <div class="ho-kpi amber"><div class="ho-kpi-lbl">Stock Alerts</div><div class="ho-kpi-val" id="hoKpiStock">0</div></div>
+    </div>
+    <div class="ho-ready-strip" id="hoReadyStrip"></div>
+    <div class="ho-grid">
+      <div class="ho-card"><div class="ho-card-title"><span>&#129514; Awaiting Culture (Not Plated)</span><span id="hoCntAwait" style="color:#2563EB">0</span></div><div id="hoListAwait"></div></div>
+      <div class="ho-card"><div class="ho-card-title"><span>&#9200; Overdue (&gt;48h) &amp; Due Soon (&le;12h)</span><span id="hoCntUrg" style="color:#DC2626">0</span></div><div id="hoListUrg"></div></div>
+      <div class="ho-card"><div class="ho-card-title"><span>&#129656; Blood Subcultures Due Today</span><span id="hoCntBlood" style="color:#E11D48">0</span></div><div id="hoListBlood"></div></div>
+      <div class="ho-card"><div class="ho-card-title"><span>&#128230; Low Stock &amp; Expiring Disks / Media</span><span id="hoCntStock" style="color:#D97706">0</span></div><div id="hoListStock"></div></div>
+    </div>
+    <label class="f" style="margin-bottom:8px">Additional Shift Note (optional)
+      <input type="text" id="hoNote" placeholder="e.g. Urgent Blood Culture Plate #145 requested by Dr. Khaled...">
+    </label>
+    <label class="f" style="margin-bottom:10px">WhatsApp Handover Message (editable)
+      <textarea id="hoMsgPreview" rows="6" dir="auto" style="font-size:12.5px;line-height:1.5;font-family:inherit"></textarea>
+    </label>
+    <div class="modal-actions" style="justify-content:space-between;flex-wrap:wrap;gap:8px">
+      <button type="button" class="sec" id="hoClose">Close</button>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button type="button" class="mini sec" id="hoPrint">Print Sheet</button>
+        <button type="button" class="mini info-btn" id="hoCopy">Copy for WhatsApp</button>
+        <button type="button" class="go mini" id="hoSendWa">Send via WhatsApp</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="pngExportBackdrop" role="dialog" aria-modal="true">
+  <div class="modal png-modal">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px;padding-bottom:8px;border-bottom:1px solid #E2E8F0">
+      <div>
+        <h4 style="margin:0;color:var(--navy)">Report PNG Images (Ready for Download &amp; WhatsApp)</h4>
+        <div id="pngExportStatus" style="font-size:12px;color:var(--muted);margin-top:2px">Generating high-resolution PNG images...</div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button type="button" class="mini go" id="pngDownloadAll" style="display:none">Download All PNGs</button>
+        <button type="button" class="mini sec" id="pngClose">Close</button>
+      </div>
+    </div>
+    <div class="png-grid" id="pngExportGrid"></div>
+    <div style="font-size:11.5px;color:#64748B">Tip: On mobile phones, tap <b>Share (WhatsApp)</b> to send the report image directly to WhatsApp, or tap <b>Download PNG</b> to save it to your gallery.</div>
+  </div>
+</div>
+
 <div class="toast" id="toast"></div>
 
 <script>
@@ -1895,7 +2022,7 @@ function getClinicalPriorityScore(name,c){
   var tt=String((c&&(c.ttype||c.tcustom))||'').toLowerCase();
   var st=String((c&&c.stype)||'').toLowerCase();
   var isUrine=tt.indexOf('urine')>=0||st.indexOf('urine')>=0;
-  var isInvasive=tt.indexOf('blood')>=0||tt.indexOf('csf')>=0||tt.indexOf('body fluid')>=0||st.indexOf('blood')>=0||st.indexOf('csf')>=0;
+  var isInvasive=tt.indexOf('blood')>=0||tt.indexOf('csf')>=0||tt.indexOf('body fluid')>=0||tt.indexOf('cvl')>=0||st.indexOf('blood')>=0||st.indexOf('csf')>=0||st.indexOf('cvl')>=0;
   if(isUrine){
     if(name==='Nitrofurantoin (F)') score=5;
     else if(name==='Fosfomycin (FOS)') score=6;
@@ -1956,6 +2083,7 @@ var TYPES=[
  ['Throat Swab Culture & Sensitivity','Throat Swab'],
  ['Ear / Eye Swab Culture & Sensitivity','Ear / Conjunctival Swab'],
  ['BAL / ETT Aspirate Culture & Sensitivity','Bronchoalveolar Lavage / ETT Aspirate'],
+ ['CVL Culture & Sensitivity','Central Venous Line (CVL) Tip'],
  ['Catheter Tip Culture & Sensitivity','Catheter Tip'],
  ['Tissue / Biopsy Culture & Sensitivity','Tissue / Biopsy Specimen'],
  ['Prostatic / Urethral Secretion Culture & Sensitivity','Prostatic / Urethral Secretion'],
@@ -1990,6 +2118,7 @@ var TYPE_COND_MAP={
  'Throat Swab Culture & Sensitivity':COND_PRESETS[5][1],
  'Ear / Eye Swab Culture & Sensitivity':COND_PRESETS[3][1],
  'BAL / ETT Aspirate Culture & Sensitivity':COND_PRESETS[5][1],
+ 'CVL Culture & Sensitivity':'Semi-quantitative roll-plate (Maki) & broth incubation on Blood, MacConkey, and Chocolate agar at 37\u00B0C for 24\u201348 hours.',
  'Catheter Tip Culture & Sensitivity':COND_PRESETS[3][1],
  'Tissue / Biopsy Culture & Sensitivity':COND_PRESETS[4][1],
  'Prostatic / Urethral Secretion Culture & Sensitivity':COND_PRESETS[3][1]
@@ -2175,7 +2304,7 @@ function parseAge(str){
 }
 
 function newCase(prefill){
-  var base={id:uid(),regId:null,name:'',age:'',sex:'',pregnant:false,labRef:'',refDoctor:'',branch:'',ttype:TYPES[0][0],stype:TYPES[0][1],tcustom:'',cond:BLOOD_COND,growthType:GROWTH_POS[0],growthCustom:'',colonyCount:'',nogrowth:false,ngtext:GROWTH_NEG[1],hasMicro:false,gramStain:'',pusCells:'',rbcs:'',epiCells:'',microOther:'',org:'',orgnote:'',abx:{},custom:[],filter:'',hasOrg2:false,org2:'',org2CustomMode:false,org2note:'',abx2:{},custom2:[],filter2:'',showEgyptRef:true,smartSortS:true,comments:'',savedAt:null};
+  var base={id:uid(),regId:null,name:'',age:'',sex:'',pregnant:false,labRef:'',refDoctor:'',branch:'',ttype:TYPES[0][0],stype:TYPES[0][1],tcustom:'',cond:BLOOD_COND,growthType:GROWTH_POS[0],growthCustom:'',colonyCount:'',nogrowth:false,ngtext:GROWTH_NEG[1],hasMicro:false,gramStain:'',pusCells:'',rbcs:'',epiCells:'',microOther:'',org:'',orgnote:'',abx:{},custom:[],filter:'',hasOrg2:false,org2:'',org2CustomMode:false,org2note:'',abx2:{},custom2:[],filter2:'',showEgyptRef:true,smartSortS:true,clsiCascade:true,cascadeOverrides:{},comments:'',savedAt:null};
   if(prefill){
     Object.keys(prefill).forEach(function(k){base[k]=prefill[k];});
     if(!prefill.cond) base.cond=defaultCondForType(base.ttype);
@@ -2663,7 +2792,7 @@ function updateKPIs(now){
     if(st==='overdue') over++;
     else if(st==='soon') soon++;
   });
-  $('kpiTotal').textContent=total;
+  $('kpiTotal').textContent=total; if(typeof refreshHandoverBadge==='function') refreshHandoverBadge();
   $('kpiSoon').textContent=soon;
   $('kpiOver').textContent=over;
   $('kpiSaved').textContent=state.savedReports.length;
@@ -3227,6 +3356,7 @@ function renderEditor(){
           '<div class="safety-box" id="safetyBox1"></div>'+
           '<div class="ir-box" id="irBox1"></div>'+
           '<div class="cr-box" id="crBox1"></div>'+
+          '<div class="cascade-box" id="cascadeBox1"></div>'+
         '</div>'+
         '<div class="abx">'+(isFungal1?'<div class="af-banner">&#127812; Antifungal Susceptibility Panel Active (Fungal Organism Detected)</div>':'')+'<div class="row" style="align-items:center"><b style="color:var(--navy);font-size:14px">'+(isFungal1?'Antifungals (S / I / R)':'Antibiotics (S / I / R)')+'</b>'+
           '<input type="text" data-f="filter" value="'+esc(c.filter||'')+'" placeholder="Search antibiotic..." style="width:200px">'+
@@ -3234,6 +3364,7 @@ function renderEditor(){
           '<button type="button" class="kb-btn'+(state.zoneMode?' on':'')+'" data-act="toggleZoneMode" title="Enter disk diffusion zone diameter (mm) to auto-calculate S / I / R per CLSI">&#128207; Zone (mm): '+(state.zoneMode?'ON':'OFF')+'</button>'+
           '<label class="hint-check" style="font-size:12px;color:#0F766E"><input type="checkbox" data-f="showEgyptRef"'+(c.showEgyptRef!==false?' checked':'')+'> Egyptian Trade Names (S only)</label>'+
           '<label class="hint-check" style="font-size:12px;color:#1D4ED8" title="Order Sensitive (S) drugs from safest first-line to broad-spectrum/reserve based on sample type, age &amp; pregnancy"><input type="checkbox" data-f="smartSortS"'+(c.smartSortS!==false?' checked':'')+'> Smart Clinical Order (S)</label>'+
+          '<label class="hint-check" style="font-size:12px;color:#4338CA" title="Auto-hide clinically inappropriate or reserve antibiotics on printed reports per CLSI M100 selective &amp; cascade reporting rules"><input type="checkbox" data-f="clsiCascade"'+(c.clsiCascade!==false?' checked':'')+'> CLSI Cascade &amp; Suppression</label>'+
           '<span class="sum" id="activeSum"><span class="sir-pills"><span class="sir-pill s">S: '+cnt.S+'</span><span class="sir-pill i">I: '+cnt.I+'</span><span class="sir-pill r">R: '+cnt.R+'</span></span></span></div>'+
           '<div class="kb-hint'+(state.kbMode?' show':'')+'" id="kbHint">Keyboard Mode Active: Press <b>S</b>, <b>I</b>, or <b>R</b> to classify &amp; auto-advance &bull; <b>&uarr;/&darr;</b> to move &bull; <b>Backspace</b> to clear &bull; <b>Esc</b> to exit</div>'+
           '<div class="zone-hint'+(state.zoneMode?' show':'')+'" id="zoneHint">'+
@@ -3257,6 +3388,7 @@ function renderEditor(){
               '<div class="pheno-box" id="phenoBox2"></div>'+
               '<div class="ir-box" id="irBox2"></div>'+
               '<div class="cr-box" id="crBox2"></div>'+
+              '<div class="cascade-box" id="cascadeBox2"></div>'+
               '<div class="abxgrid">'+rows2+crow2+'</div>'+
               '<div class="row" style="margin-top:8px"><input type="text" data-f="customname2" placeholder="Add unlisted antibiotic for Organism 2" style="width:300px;max-width:100%"> <button type="button" class="mini sec" data-act="addcustom2">Add Antibiotic</button> <button type="button" class="mini sec" data-act="clearabx2">Clear Org 2</button></div>'+
             '</div>'+
@@ -3280,7 +3412,7 @@ function renderEditor(){
   renderIntrinsicWarnings();
   renderCrossResistanceWarnings();
   renderPhenotypeSuggestions();
-  renderSafetySummary(); renderDiskPanelRecommender(); renderContamDetector(); renderCriticalAlert(); renderIntelDockPills();
+  renderSafetySummary(); renderDiskPanelRecommender(); renderContamDetector(); renderCriticalAlert(); renderCascadeSummary(); renderIntelDockPills();
   renderPatientHistory($('editorHistBox'),c.name,state.editingId);
   if(state.kbMode) highlightKbRow();
 }
@@ -3346,7 +3478,7 @@ $('editorHost').addEventListener('input',function(e){
   }
   save(); updateActiveSum(isO2);
   renderIntrinsicWarnings(); renderCrossResistanceWarnings(); renderPhenotypeSuggestions();
-  if(!isO2){renderSafetySummary(); renderDiskPanelRecommender(); renderContamDetector(); renderCriticalAlert(); renderIntelDockPills();}
+  if(!isO2){renderSafetySummary(); renderDiskPanelRecommender(); renderContamDetector(); renderCriticalAlert(); renderCascadeSummary(); renderIntelDockPills();}
 });
 
 $('editorHost').addEventListener('change',function(e){
@@ -3390,7 +3522,13 @@ $('editorHost').addEventListener('change',function(e){
   }
   if(f==='smartSortS'){
     c.smartSortS=e.target.checked;
-    save();
+    save(); updateStickyBarSummary();
+    return;
+  }
+  if(f==='clsiCascade'){
+    c.clsiCascade=e.target.checked;
+    save(); renderCascadeSummary(); renderIntelDockPills();
+    showToast(c.clsiCascade?'CLSI Cascade & Suppression ON':'CLSI Cascade & Suppression OFF (all tested drugs will print)');
     return;
   }
   if(f==='diskPanelGroup'){
@@ -3519,6 +3657,20 @@ $('editorHost').addEventListener('click',function(e){
     renderIntelDockPills();
     return;
   }
+  if(act==='toggleCascadeOverride'){
+    var cKey=b.dataset.ckey;
+    if(!c.cascadeOverrides) c.cascadeOverrides={};
+    if(c.cascadeOverrides[cKey]) delete c.cascadeOverrides[cKey];
+    else c.cascadeOverrides[cKey]=true;
+    save(); renderCascadeSummary(); renderIntelDockPills();
+    return;
+  }
+  if(act==='resetCascadeOverrides'){
+    c.cascadeOverrides={};
+    save(); renderCascadeSummary(); renderIntelDockPills();
+    showToast('CLSI Cascade overrides cleared — all rules active');
+    return;
+  }
   if(act==='togglePanelFilter'){
     state.panelFilterOn=!state.panelFilterOn;
     renderDiskPanelRecommender();
@@ -3596,7 +3748,7 @@ $('editorHost').addEventListener('click',function(e){
     var nv2=(cur2===r2)?'':r2;
     if(isC2) c.custom2[+b.dataset.ci].r=nv2; else if(nv2) c.abx2[lab2]=nv2; else delete c.abx2[lab2];
     b.parentNode.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x.dataset.r===nv2);});
-    save(); updateActiveSum(true); renderIntrinsicWarnings(); renderCrossResistanceWarnings(); renderPhenotypeSuggestions();
+    save(); updateActiveSum(true); renderIntrinsicWarnings(); renderCrossResistanceWarnings(); renderPhenotypeSuggestions(); renderCascadeSummary();
     return;
   }
   if(act==='addcustom2'){
@@ -3621,7 +3773,7 @@ $('editorHost').addEventListener('click',function(e){
     var nv=(cur===r)?'':r;
     if(isC) c.custom[+b.dataset.ci].r=nv; else if(nv) c.abx[lab]=nv; else delete c.abx[lab];
     b.parentNode.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x.dataset.r===nv);});
-    save(); updateActiveSum(false); renderIntrinsicWarnings(); renderCrossResistanceWarnings(); renderPhenotypeSuggestions(); renderSafetySummary(); renderDiskPanelRecommender(); renderContamDetector(); renderCriticalAlert(); renderIntelDockPills(); renderDiskPanelRecommender(); renderContamDetector(); renderCriticalAlert(); renderIntelDockPills();
+    save(); updateActiveSum(false); renderIntrinsicWarnings(); renderCrossResistanceWarnings(); renderPhenotypeSuggestions(); renderSafetySummary(); renderDiskPanelRecommender(); renderContamDetector(); renderCriticalAlert(); renderCascadeSummary(); renderIntelDockPills();
   }
   if(act==='addcustom'){
     var inp=$('activeCaseCard').querySelector('[data-f=customname]');
@@ -4026,22 +4178,33 @@ function pageHTML(c){
   if(isDual){
     sens+='<div class="ab-org-sub">Organism 1: '+esc(c.org.trim())+'</div>';
   }
+  var cascOn=(c.clsiCascade!==false);
+  var sup1=cascOn?evaluateCascadeSuppression(c,c.org,c.abx,c.custom,'o1'):{activeMap:{},activeCount:0};
+  var sup2=(cascOn&&isDual)?evaluateCascadeSuppression(c,c.org2,c.abx2,c.custom2,'o2'):{activeMap:{},activeCount:0};
+  var S_rep=cascOn?S.filter(function(a){return !sup1.activeMap[a];}):S;
+  var I_rep=cascOn?I.filter(function(a){return !sup1.activeMap[a];}):I;
+  var R_rep=cascOn?R.filter(function(a){return !sup1.activeMap[a];}):R;
+  var S2_rep=cascOn?S2.filter(function(a){return !sup2.activeMap[a];}):S2;
+  var I2_rep=cascOn?I2.filter(function(a){return !sup2.activeMap[a];}):I2;
+  var R2_rep=cascOn?R2.filter(function(a){return !sup2.activeMap[a];}):R2;
+  var totalSuppressed=(sup1.activeCount||0)+(sup2.activeCount||0);
   var smartS=(c.smartSortS!==false);
-  var S_ord=smartS?sortSensitiveByClinicalPriority(S,c):S;
-  var S2_ord=smartS?sortSensitiveByClinicalPriority(S2,c):S2;
+  var S_ord=smartS?sortSensitiveByClinicalPriority(S_rep,c):S_rep;
+  var S2_ord=smartS?sortSensitiveByClinicalPriority(S2_rep,c):S2_rep;
   var showEg=(c.showEgyptRef!==false);
   var thS=showEg?'<th class="s" style="width:48%">Sensitive (S)</th><th class="i" style="width:24%">Intermediate (I)</th><th class="r" style="width:28%">Resistant (R)</th>':'<th class="s">Sensitive (S)</th><th class="i">Intermediate / Moderate (I)</th><th class="r">Resistant (R)</th>';
   sens+='<table class="ab"><tr>'+thS+'</tr>'+
-   '<tr><td>'+sensitiveListHTML(S_ord,showEg)+'</td><td>'+list(I)+'</td><td>'+list(R)+'</td></tr></table>';
-  if(isDual&&(S2.length||I2.length||R2.length)){
+   '<tr><td>'+sensitiveListHTML(S_ord,showEg)+'</td><td>'+list(I_rep)+'</td><td>'+list(R_rep)+'</td></tr></table>';
+  if(isDual&&(S2_rep.length||I2_rep.length||R2_rep.length)){
     sens+='<div class="ab-org-sub" style="color:#6D28D9">Organism 2: '+esc(c.org2.trim())+'</div>'+
      '<table class="ab"><tr>'+thS+'</tr>'+
-     '<tr><td>'+sensitiveListHTML(S2_ord,showEg)+'</td><td>'+list(I2)+'</td><td>'+list(R2)+'</td></tr></table>';
+     '<tr><td>'+sensitiveListHTML(S2_ord,showEg)+'</td><td>'+list(I2_rep)+'</td><td>'+list(R2_rep)+'</td></tr></table>';
   }
-  if(S.length||S2.length){
+  if(S_rep.length||S2_rep.length||totalSuppressed>0){
     var notes=[];
-    if(smartS) notes.push('Sensitive (S) agents are ordered by clinical stewardship priority (preferred first-line options first &rarr; broad-spectrum/reserve last), adapted to sample type &amp; patient safety.');
-    if(showEg) notes.push('Egyptian market trade names &amp; dosage forms (Tab / Syr / Inj) are shown as a physician reference only.');
+    if(totalSuppressed>0) notes.push('Selective &amp; cascade antimicrobial reporting applied per CLSI M100 stewardship guidelines ('+totalSuppressed+' agent'+(totalSuppressed===1?'':'s')+' suppressed from print; full panel available upon physician request).');
+    if(smartS&&(S_rep.length||S2_rep.length)) notes.push('Sensitive (S) agents are ordered by clinical stewardship priority (preferred first-line options first &rarr; broad-spectrum/reserve last), adapted to sample type &amp; patient safety.');
+    if(showEg&&(S_rep.length||S2_rep.length)) notes.push('Egyptian market trade names &amp; dosage forms (Tab / Syr / Inj) are shown as a physician reference only.');
     if(notes.length) sens+='<div class="eg-note">* '+notes.join(' ')+'</div>';
   }
   var comm=c.comments.trim()?'<div class="comm"><b>Comments &amp; Recommendations:</b>'+esc(c.comments.trim())+'</div>':'';
@@ -5056,11 +5219,211 @@ function updateStickyBarSummary(){
       var S=[];
       ABX.concat(ANTIFUNGALS).forEach(function(a){if((c.abx||{})[a]==='S') S.push(a);});
       (c.custom||[]).forEach(function(x){if(x.r==='S') S.push(x.n);});
+      if(c.clsiCascade!==false){
+        var supS=evaluateCascadeSuppression(c,c.org,c.abx,c.custom,'o1');
+        S=S.filter(function(a){return !supS.activeMap[a];});
+      }
       var top3=sortSensitiveByClinicalPriority(S,c).slice(0,3).map(function(n){return n.replace(/\s*\([^)]+\)/,'');});
       ts.textContent=top3.length?('Top Preferred (S): '+top3.join(' \u2192 ')):'Select Sensitive (S) drugs to see clinical priority order';
     }
   }
 }
+
+/* ---------------- CLSI M100 Cascade & Selective Reporting Engine ---------------- */
+function evaluateCascadeSuppression(c,orgName,abxMap,customArr,orgKey){
+  var out={items:[],activeMap:{},activeCount:0,overrideCount:0};
+  if(!c||c.nogrowth) return out;
+  var oKey=orgKey||'o1';
+  var overrides=(c.cascadeOverrides||{});
+  var tt=String((c.ttype||c.tcustom)||'').toLowerCase();
+  var st=String(c.stype||'').toLowerCase();
+  var org=String(orgName||'').toLowerCase();
+  var note=String((oKey==='o2'?c.org2note:c.orgnote)||'').toLowerCase();
+  if(isFungalOrganism(orgName)) return out;
+
+  var isUrine=tt.indexOf('urine')>=0||st.indexOf('urine')>=0;
+  var isBlood=tt.indexOf('blood')>=0||st.indexOf('blood')>=0;
+  var isCSF=tt.indexOf('csf')>=0||st.indexOf('csf')>=0;
+  var isFluid=tt.indexOf('body fluid')>=0||st.indexOf('fluid')>=0;
+  var isResp=tt.indexOf('sputum')>=0||tt.indexOf('bal')>=0||tt.indexOf('ett')>=0||tt.indexOf('respirat')>=0||st.indexOf('sputum')>=0||st.indexOf('bal')>=0||st.indexOf('tracheal')>=0;
+
+  var tested={};
+  Object.keys(abxMap||{}).forEach(function(k){if(abxMap[k]) tested[k]=abxMap[k];});
+  (customArr||[]).forEach(function(x){if(x&&x.n&&x.r) tested[x.n]=x.r;});
+  var testedKeys=Object.keys(tested);
+  if(!testedKeys.length) return out;
+
+  var found={};
+  function addRule(drug,cat,reason){
+    if(found[drug]) return;
+    found[drug]={drug:drug,status:tested[drug],cat:cat,reason:reason};
+  }
+  function hasKey(drug,patterns){
+    var dl=drug.toLowerCase();
+    return patterns.some(function(p){return dl.indexOf(p)>=0;});
+  }
+
+  var isStaph=org.indexOf('staphylococcus')>=0||org.indexOf('staph')>=0;
+  var isEntero=org.indexOf('enterococcus')>=0;
+  var isSalmShig=org.indexOf('salmonella')>=0||org.indexOf('shigella')>=0;
+  var isColistinIntrinsic=['proteus','providencia','morganella','serratia','burkholderia'].some(function(k){return org.indexOf(k)>=0;});
+  var oxRes=(tested['Oxacillin (OX)']==='R'||tested['Cefoxitin (FOX)']==='R');
+  var isMRSA=(note.indexOf('mrsa')>=0)||(isStaph&&oxRes);
+  var phenos=(typeof detectPhenotypes==='function')?detectPhenotypes(orgName,abxMap,customArr,oKey==='o2'?c.org2note:c.orgnote):[];
+  var isESBL=(note.indexOf('esbl')>=0)||phenos.some(function(p){return (p.tag||p.code||'').toUpperCase()==='ESBL';});
+
+  // 1. SITE-SPECIFIC SELECTIVE SUPPRESSION (CLSI M100)
+  testedKeys.forEach(function(drug){
+    if(!isUrine && hasKey(drug,['nitrofurantoin','fosfomycin','norfloxacin'])){
+      addRule(drug,'site','Urinary-only agent — does not reach therapeutic systemic/tissue levels outside the urinary tract (CLSI M100).');
+    }
+    if(isResp && hasKey(drug,['daptomycin'])){
+      addRule(drug,'site','Inactivated by pulmonary surfactant — clinically ineffective in pneumonia/respiratory infections (CLSI M100).');
+    }
+    if(isUrine && hasKey(drug,['tigecycline'])){
+      addRule(drug,'site','Minimal renal excretion — unreliable for urinary tract infections (CLSI M100).');
+    }
+    if(isCSF && hasKey(drug,['cephalexin','cefadroxil','cefixime','cefuroxime','clindamycin','erythromycin','azithromycin','doxycycline','tetracycline','nitrofurantoin','fosfomycin','norfloxacin','fusidic'])){
+      addRule(drug,'site','Poor blood-brain barrier penetration — inappropriate for CSF/CNS infections (CLSI M100).');
+    }
+    if((isBlood||isCSF||isFluid||tt.indexOf('cvl')>=0||st.indexOf('cvl')>=0) && hasKey(drug,['fusidic'])){
+      addRule(drug,'site','Not recommended as monotherapy for invasive bloodstream or sterile body fluid infections.');
+    }
+  });
+
+  // 2. ORGANISM & PHENOTYPE SUPPRESSION (CLSI M100)
+  var BETA_LACTAM_PATS=['penicillin','ampicillin','amoxicillin','piperacillin','cephalexin','cefadroxil','cefuroxime','cefotaxime','ceftriaxone','ceftazidime','cefepime','cefixime','cefoperazone','imipenem','meropenem','ertapenem'];
+  var ESBL_SUPP_PATS=['ampicillin (amp)','cephalexin','cefadroxil','cefuroxime','cefixime','cefotaxime','ceftriaxone','ceftazidime','aztreonam'];
+  var CEPH_PATS=['cephalexin','cefadroxil','cefuroxime','cefotaxime','ceftriaxone','ceftazidime','cefepime','cefixime','cefoperazone','cefoxitin'];
+  var CEPH12_PATS=['cephalexin','cefadroxil','cefuroxime','cefoxitin'];
+  var AMINO_PATS=['gentamicin','amikacin','tobramycin'];
+
+  testedKeys.forEach(function(drug){
+    var r=tested[drug];
+    if(r!=='S'&&r!=='I') return;
+    if(isMRSA && hasKey(drug,BETA_LACTAM_PATS)){
+      addRule(drug,'pheno','MRSA detected — clinically resistant to all Beta-Lactams regardless of in-vitro zone (CLSI M100).');
+    }
+    if(isESBL && r==='S' && hasKey(drug,ESBL_SUPP_PATS)){
+      addRule(drug,'pheno','ESBL producer — avoid reporting Penicillins, 1st–3rd gen Cephalosporins, or Aztreonam as S.');
+    }
+    if(isEntero && (hasKey(drug,CEPH_PATS)||hasKey(drug,['trimethoprim','clindamycin'])||hasKey(drug,AMINO_PATS))){
+      addRule(drug,'pheno','Enterococcus spp. — Cephalosporins, SXT, Clindamycin & monotherapy Aminoglycosides fail in vivo (CLSI M100).');
+    }
+    if(isSalmShig && (hasKey(drug,CEPH12_PATS)||hasKey(drug,AMINO_PATS))){
+      addRule(drug,'pheno','Salmonella/Shigella — 1st/2nd-gen Cephalosporins & Aminoglycosides are clinically inactive in vivo (CLSI M100).');
+    }
+    if(isColistinIntrinsic && hasKey(drug,['colistin'])){
+      addRule(drug,'pheno','Intrinsically resistant to Colistin — do not report as S/I (CLSI M100).');
+    }
+  });
+
+  // 3. STEWARDSHIP CASCADE REPORTING (Hide Reserve S Drugs when >=2 Effective First-Line S Drugs Exist)
+  var GNB_RESERVE=['meropenem','imipenem','ertapenem','colistin','tigecycline'];
+  var STAPH_RESERVE=['vancomycin','teicoplanin','linezolid'];
+  var effectiveFirstLine=testedKeys.filter(function(drug){
+    if(tested[drug]!=='S') return false;
+    if(found[drug]) return false;
+    if(hasKey(drug,GNB_RESERVE)||hasKey(drug,STAPH_RESERVE)) return false;
+    return true;
+  });
+
+  if(effectiveFirstLine.length>=2){
+    testedKeys.forEach(function(drug){
+      if(tested[drug]!=='S'||found[drug]) return;
+      if(!isStaph && !isEntero && hasKey(drug,GNB_RESERVE)){
+        addRule(drug,'steward','Stewardship Cascade (CLSI) — Reserve agent suppressed because '+effectiveFirstLine.length+' narrower/first-line agents are Sensitive (S).');
+      }
+      if(isStaph && !isMRSA && hasKey(drug,STAPH_RESERVE)){
+        addRule(drug,'steward','Stewardship Cascade (CLSI) — Anti-MRSA reserve drug suppressed because MSSA is Sensitive to '+effectiveFirstLine.length+' first-line agents.');
+      }
+    });
+  }
+
+  Object.keys(found).forEach(function(drug){
+    var item=found[drug];
+    var cKey=oKey+'|'+drug;
+    var isOver=!!overrides[cKey];
+    item.cKey=cKey;
+    item.overridden=isOver;
+    out.items.push(item);
+    if(isOver) out.overrideCount++;
+    else{
+      out.activeMap[drug]=item;
+      out.activeCount++;
+    }
+  });
+  return out;
+}
+
+function renderCascadeSummaryFor(boxId,orgName,abxMap,customArr,orgKey){
+  var box=$(boxId), c=state.draft;
+  if(!box||!c||c.nogrowth) return;
+  var cascOn=(c.clsiCascade!==false);
+  var res=evaluateCascadeSuppression(c,orgName,abxMap,customArr,orgKey);
+  if(!res.items.length){
+    box.classList.remove('show');
+    box.innerHTML='';
+    return;
+  }
+  box.classList.add('show');
+  var tagLabel={site:'Site Rule',pheno:'CLSI Phenotype',steward:'Stewardship Cascade'};
+  box.innerHTML=
+    '<div class="casc-hdr">'+
+      '<div class="casc-title"><span class="casc-badge">CLSI CASCADE</span> '+
+        (cascOn
+          ?(res.activeCount+' agent'+(res.activeCount===1?'':'s')+' auto-hidden from print'+(res.overrideCount?' ('+res.overrideCount+' manually included)':''))
+          :('Cascade OFF — '+res.items.length+' rule'+(res.items.length===1?'':'s')+' detected (all drugs will print)'))+
+      '</div>'+
+      (cascOn&&res.overrideCount?'<button type="button" class="mini sec" data-act="resetCascadeOverrides">Re-Apply All Rules</button>':'')+
+    '</div>'+
+    '<div class="casc-list">'+
+      res.items.map(function(it){
+        var showOverrideBtn=cascOn;
+        return '<div class="casc-item'+(it.overridden||!cascOn?' overridden':'')+'">'+
+          '<div class="casc-meta">'+
+            '<span class="casc-tag '+it.cat+'">'+tagLabel[it.cat]+'</span>'+
+            '<b>'+esc(it.drug)+'</b> <span style="font-weight:800;color:#475569">['+esc(it.status)+']</span>'+
+            '<span class="casc-reason">&mdash; '+esc(it.reason)+'</span>'+
+          '</div>'+
+          (showOverrideBtn
+            ?'<button type="button" class="mini '+(it.overridden?'go':'sec')+'" data-act="toggleCascadeOverride" data-ckey="'+esc(it.cKey)+'">'+(it.overridden?'Included (Re-Hide)':'Show on Print')+'</button>'
+            :'')+
+        '</div>';
+      }).join('')+
+    '</div>';
+}
+
+function renderCascadeSummary(){
+  var c=state.draft;
+  if(!c||c.nogrowth) return;
+  renderCascadeSummaryFor('cascadeBox1',c.org,c.abx,c.custom,'o1');
+  if(c.hasOrg2) renderCascadeSummaryFor('cascadeBox2',c.org2,c.abx2,c.custom2,'o2');
+  var card=$('activeCaseCard');
+  if(!card) return;
+  var cascOn=(c.clsiCascade!==false);
+  var sup1=cascOn?evaluateCascadeSuppression(c,c.org,c.abx,c.custom,'o1').activeMap:{};
+  card.querySelectorAll('.ab').forEach(function(row){
+    var ab=row.dataset.ab;
+    var isSup=!!(ab&&sup1[ab]&&!row.closest('.org2-panel'));
+    row.classList.toggle('casc-suppressed',isSup);
+    var existing=row.querySelector('.casc-row-badge');
+    if(isSup&&!existing){
+      var lbl=row.querySelector('.abn');
+      if(lbl){
+        var sp=document.createElement('span');
+        sp.className='casc-row-badge';
+        sp.textContent='Hidden on Print';
+        sp.title=sup1[ab].reason;
+        lbl.appendChild(sp);
+      }
+    }else if(!isSup&&existing){
+      existing.remove();
+    }
+  });
+  updateStickyBarSummary();
+}
+
 function renderIntelDockPills(){
   var host=$('intelDockPills'), c=state.draft;
   if(!host||!c||c.nogrowth) return;
@@ -5071,6 +5434,9 @@ function renderIntelDockPills(){
   var irN=getIntrinsicWarningsFor(c.org,c.abx,c.custom).length;
   var crN=getCrossResistanceWarnings(c.org,c.abx,c.custom).length;
   var clsiN=irN+crN;
+  var cascOn=(c.clsiCascade!==false);
+  var cascRes=evaluateCascadeSuppression(c,c.org,c.abx,c.custom,'o1');
+  var cascN=cascOn?cascRes.activeCount:0;
   var rec=getRecommendedDiskPanel(c);
   host.innerHTML=
     '<button type="button" class="dock-pill '+(state.showDiskPanel!==false?'blue':'')+'" data-act="toggleDiskDock">Disk Panel ('+rec.disks.length+') '+(state.showDiskPanel!==false?'&#9662;':'&#9656;')+'</button>'+
@@ -5078,7 +5444,8 @@ function renderIntelDockPills(){
     '<button type="button" class="dock-pill '+(contN?'amber':'ok')+'" data-act="focusDockBox" data-target="contamBox1">'+(contN?('Contamination ('+contN+')'):'Specimen: Clean')+'</button>'+
     '<button type="button" class="dock-pill '+(phenoN?'teal':'')+'" data-act="focusDockBox" data-target="phenoBox1">'+(phenoN?('Phenotype ('+phenoN+')'):'Phenotype: --')+'</button>'+
     '<button type="button" class="dock-pill '+(safeN?'pink':'ok')+'" data-act="focusDockBox" data-target="safetyBox1">'+(safeN?('Safety ('+safeN+')'):'Safety: OK')+'</button>'+
-    '<button type="button" class="dock-pill '+(clsiN?'purple':'ok')+'" data-act="focusDockBox" data-target="irBox1">'+(clsiN?('CLSI Alerts ('+clsiN+')'):'CLSI: OK')+'</button>';
+    '<button type="button" class="dock-pill '+(clsiN?'purple':'ok')+'" data-act="focusDockBox" data-target="irBox1">'+(clsiN?('CLSI Alerts ('+clsiN+')'):'CLSI: OK')+'</button>'+
+    '<button type="button" class="dock-pill '+(cascN?'indigo':(cascOn?'ok':''))+'" data-act="focusDockBox" data-target="cascadeBox1">'+(!cascOn?'Cascade: OFF':(cascN?('Cascade: '+cascN+' Hidden'):'Cascade: 0'))+'</button>';
   var dp=$('diskPanelBox');
   if(dp) dp.style.display=(state.showDiskPanel!==false)?'block':'none';
   updateStickyBarSummary();
@@ -5168,7 +5535,7 @@ document.addEventListener('keydown',function(e){
     var nv=(k==='Backspace'||k==='0')?'':ku;
     if(isC) c.custom[+row.dataset.ci].r=nv; else if(nv) c.abx[lab]=nv; else delete c.abx[lab];
     row.querySelectorAll('.sir button').forEach(function(btn){btn.classList.toggle('on',btn.dataset.r===nv);});
-    save(); updateActiveSum(false); renderIntrinsicWarnings(); renderCrossResistanceWarnings(); renderPhenotypeSuggestions(); renderSafetySummary(); renderDiskPanelRecommender(); renderContamDetector(); renderCriticalAlert(); renderIntelDockPills();
+    save(); updateActiveSum(false); renderIntrinsicWarnings(); renderCrossResistanceWarnings(); renderPhenotypeSuggestions(); renderSafetySummary(); renderDiskPanelRecommender(); renderContamDetector(); renderCriticalAlert(); renderCascadeSummary(); renderIntelDockPills();
     if(nv&&state.kbIndex<rows.length-1) state.kbIndex++;
     highlightKbRow();
   }
@@ -5335,6 +5702,7 @@ function renderInventory(){
     return;
   }
 
+  if(typeof refreshHandoverBadge==='function') refreshHandoverBadge();
   $('invList').innerHTML=list.map(function(it){
     var st=getInvStatus(it);
     var cls=st.expired?'inv-exp':((st.expSoon||st.low)?'inv-low':'');
@@ -5423,50 +5791,364 @@ $('btnExportInvCsv').addEventListener('click',function(){
   downloadCSV('lab-inventory-'+new Date().toISOString().slice(0,10)+'.csv',rows);
 });
 
-/* ---------------- Export Report Page as High-Res PNG Image (#6) ---------------- */
-function exportPageElementToPNG(pageEl,fileName){
-  var styleText=document.querySelector('style').textContent;
-  var cloneEl=pageEl.cloneNode(true);
-  cloneEl.style.margin='0';
-  cloneEl.style.boxShadow='none';
-  var w=794, h=Math.max(1123,pageEl.scrollHeight||1123);
-  var xhtml=new XMLSerializer().serializeToString(cloneEl);
-  var svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'" height="'+h+'">'+
-    '<foreignObject width="100%" height="100%">'+
-    '<div xmlns="http://www.w3.org/1999/xhtml" style="background:#fff;width:'+w+'px;min-height:'+h+'px">'+
-    '<style>'+styleText+'</style>'+xhtml+
-    '</div></foreignObject></svg>';
-  var img=new Image();
-  var svgUrl='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
-  img.onload=function(){
-    try{
-      var scale=2;
-      var canvas=document.createElement('canvas');
-      canvas.width=w*scale; canvas.height=h*scale;
-      var ctx=canvas.getContext('2d');
-      ctx.fillStyle='#FFFFFF';
-      ctx.fillRect(0,0,canvas.width,canvas.height);
-      ctx.scale(scale,scale);
-      ctx.drawImage(img,0,0);
-      var pngUrl=canvas.toDataURL('image/png');
-      var a=document.createElement('a');
-      a.href=pngUrl; a.download=fileName;
-      document.body.appendChild(a); a.click(); document.body.removeChild(a);
-      showToast('PNG image downloaded: '+fileName);
-    }catch(err){
-      showToast('Image export blocked by browser — use Print / Save PDF');
-    }
-  };
-  img.onerror=function(){showToast('Could not render PNG — use Print / Save PDF');};
-  img.src=svgUrl;
+/* ---------------- Export Report Page as High-Res PNG Image (2-Tier Bulletproof Renderer) ---------------- */
+var pngExportItems=[];
+
+function sanitizePngFilename(str){
+  return String(str||'Report').trim().replace(/[\\/:*?"<>|]+/g,'').replace(/\s+/g,'_').slice(0,48)||'Report';
 }
-$('btnDownloadImg').addEventListener('click',function(){
-  var pages=$('pages').querySelectorAll('.page');
-  if(!pages.length) return;
-  pages.forEach(function(pg,idx){
-    var fn='Culture_Report_'+(idx+1)+'_'+new Date().toISOString().slice(0,10)+'.png';
-    setTimeout(function(){exportPageElementToPNG(pg,fn);},idx*300);
+
+function getPagePatientLabel(pageEl,idx){
+  var td=pageEl.querySelector('.info td.v, .ng-info td.nv');
+  var name=(td&&td.textContent||'').trim();
+  return name||('Report_'+(idx+1));
+}
+
+function triggerBlobDownload(blob,fileName){
+  var url=URL.createObjectURL(blob);
+  var a=document.createElement('a');
+  a.href=url;
+  a.download=fileName;
+  a.style.display='none';
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(function(){
+    if(a.parentNode) a.parentNode.removeChild(a);
+    URL.revokeObjectURL(url);
+  },2500);
+}
+
+function isCanvasNonBlank(canvas){
+  try{
+    var ctx=canvas.getContext('2d');
+    var w=canvas.width, h=canvas.height;
+    var stepX=Math.max(1,Math.floor(w/24)), stepY=Math.max(1,Math.floor(h/24));
+    for(var y=stepY;y<h;y+=stepY){
+      for(var x=stepX;x<w;x+=stepX){
+        var px=ctx.getImageData(x,y,1,1).data;
+        if(px[3]>0 && (px[0]<245 || px[1]<245 || px[2]<245)) return true;
+      }
+    }
+    return false;
+  }catch(e){
+    return false;
+  }
+}
+
+function renderPageFallbackCanvas(pageEl){
+  var w=794, scale=2;
+  var h=Math.max(1123,Math.ceil(pageEl.scrollHeight||1123));
+  var canvas=document.createElement('canvas');
+  canvas.width=w*scale; canvas.height=h*scale;
+  var ctx=canvas.getContext('2d');
+  ctx.scale(scale,scale);
+  ctx.fillStyle='#FFFFFF';
+  ctx.fillRect(0,0,w,h);
+
+  var pad=38, y=42, maxW=w-pad*2;
+  function wrapText(text,x,startY,maxWidth,lineH,font,color){
+    ctx.font=font; ctx.fillStyle=color;
+    var words=String(text||'').split(/\s+/), line='', curY=startY;
+    for(var i=0;i<words.length;i++){
+      var test=line?(line+' '+words[i]):words[i];
+      if(ctx.measureText(test).width>maxWidth && line){
+        ctx.fillText(line,x,curY);
+        line=words[i]; curY+=lineH;
+      }else line=test;
+    }
+    if(line){ctx.fillText(line,x,curY); curY+=lineH;}
+    return curY;
+  }
+
+  // Title & Subtitle
+  var titleEl=pageEl.querySelector('.rtitle, .ng-title');
+  var subEl=pageEl.querySelector('.rsub, .ng-sub');
+  if(titleEl){
+    ctx.font='800 19px Segoe UI, Arial, sans-serif';
+    ctx.fillStyle='#0F172A';
+    ctx.fillText(titleEl.textContent.trim(),pad,y);
+    y+=20;
+  }
+  if(subEl){
+    ctx.font='600 11px Segoe UI, Arial, sans-serif';
+    ctx.fillStyle='#475569';
+    ctx.fillText(subEl.textContent.trim(),pad,y);
+    y+=12;
+  }
+  ctx.fillStyle='#0F766E';
+  ctx.fillRect(pad,y,maxW,2.5);
+  y+=16;
+
+  // Info Table
+  var infoRows=pageEl.querySelectorAll('.info tr, .ng-info tr');
+  infoRows.forEach(function(tr){
+    var cells=tr.querySelectorAll('td');
+    ctx.fillStyle='#F8FAFC';
+    ctx.fillRect(pad,y,maxW,24);
+    ctx.strokeStyle='#CBD5E1';
+    ctx.strokeRect(pad,y,maxW,24);
+    var colW=maxW/Math.max(1,cells.length);
+    cells.forEach(function(td,ci){
+      ctx.font=(ci%2===0?'700':'600')+' 11.5px Segoe UI, Arial, sans-serif';
+      ctx.fillStyle=(ci%2===0?'#334155':'#0F172A');
+      ctx.fillText(td.textContent.trim().slice(0,42),pad+ci*colW+8,y+16);
+    });
+    y+=24;
   });
+  y+=16;
+
+  // Culture / Microscopy / No-Growth sections
+  var sections=pageEl.querySelectorAll('h2, .ng-sec, .cult-tbl tr, .micro-tbl tr, .ng-finding, .comm');
+  sections.forEach(function(el){
+    if(el.tagName==='H2'||el.classList.contains('ng-sec')){
+      y+=6;
+      ctx.font='800 12.5px Segoe UI, Arial, sans-serif';
+      ctx.fillStyle='#0F172A';
+      ctx.fillText(el.textContent.trim(),pad,y);
+      y+=14;
+    }else if(el.tagName==='TR'){
+      var tds=el.querySelectorAll('td');
+      if(tds.length>=2){
+        ctx.fillStyle='#FFFFFF';
+        ctx.fillRect(pad,y,maxW,22);
+        ctx.strokeStyle='#E2E8F0';
+        ctx.strokeRect(pad,y,maxW,22);
+        ctx.font='700 11px Segoe UI, Arial, sans-serif';
+        ctx.fillStyle='#334155';
+        ctx.fillText(tds[0].textContent.trim().slice(0,28),pad+8,y+15);
+        ctx.font='600 11px Segoe UI, Arial, sans-serif';
+        ctx.fillStyle='#0F172A';
+        ctx.fillText(tds[1].textContent.trim().slice(0,75),pad+175,y+15);
+        y+=22;
+      }
+    }else if(el.classList.contains('ng-finding')){
+      ctx.fillStyle='#F0FDF4';
+      ctx.fillRect(pad,y,maxW,44);
+      ctx.strokeStyle='#86EFAC';
+      ctx.strokeRect(pad,y,maxW,44);
+      y=wrapText(el.textContent.trim(),pad+12,y+18,maxW-24,15,'700 12px Segoe UI, Arial, sans-serif','#166534')+12;
+    }else if(el.classList.contains('comm')){
+      y+=8;
+      y=wrapText(el.textContent.trim(),pad,y,maxW,15,'600 11px Segoe UI, Arial, sans-serif','#334155')+8;
+    }
+  });
+
+  // Susceptibility Tables (S / I / R)
+  var abTables=pageEl.querySelectorAll('table.ab');
+  abTables.forEach(function(tbl){
+    y+=6;
+    var colW=maxW/3;
+    var hdrs=[['Sensitive (S)','#166534'],['Intermediate (I)','#B45309'],['Resistant (R)','#991B1B']];
+    hdrs.forEach(function(hd,ci){
+      ctx.fillStyle=hd[1];
+      ctx.fillRect(pad+ci*colW,y,colW,24);
+      ctx.font='700 11.5px Segoe UI, Arial, sans-serif';
+      ctx.fillStyle='#FFFFFF';
+      ctx.fillText(hd[0],pad+ci*colW+8,y+16);
+    });
+    y+=24;
+    var bodyTds=tbl.querySelectorAll('tr:nth-child(2) td');
+    var maxColY=y+20;
+    bodyTds.forEach(function(td,ci){
+      var cy=y+15;
+      var lines=td.innerText.split('\n').map(function(s){return s.trim();}).filter(Boolean);
+      lines.forEach(function(ln){
+        cy=wrapText(ln,pad+ci*colW+7,cy,colW-14,13,'600 10px Segoe UI, Arial, sans-serif','#0F172A');
+      });
+      if(cy>maxColY) maxColY=cy;
+    });
+    ctx.strokeStyle='#CBD5E1';
+    ctx.strokeRect(pad,y,maxW,maxColY-y+8);
+    y=maxColY+14;
+  });
+
+  var egNote=pageEl.querySelector('.eg-note');
+  if(egNote){
+    y=wrapText(egNote.textContent.trim(),pad,y,maxW,13,'italic 9.5px Segoe UI, Arial, sans-serif','#475569')+8;
+  }
+
+  // Footer
+  var ftr=pageEl.querySelector('.ftr, .ng-ftr');
+  if(ftr){
+    ctx.font='600 10px Segoe UI, Arial, sans-serif';
+    ctx.fillStyle='#64748B';
+    ctx.fillText(ftr.textContent.trim(),pad,h-24);
+  }
+  return canvas;
+}
+
+function renderPageElementToBlob(pageEl){
+  return new Promise(function(resolve){
+    var rawStyle=(document.querySelector('style')||{}).textContent||'';
+    var safeStyle=rawStyle.replace(/\]\]>/g,']]]]><![CDATA[>');
+    // Inline computed theme variables so SVG renders exact active theme colors
+    var cs=getComputedStyle(document.documentElement);
+    var vars=['--navy','--navy2','--accent','--accent2','--ink','--muted','--line','--bg'].map(function(v){
+      var val=cs.getPropertyValue(v).trim();
+      return val?(v+':'+val+';'):'';
+    }).join('');
+    var cloneEl=pageEl.cloneNode(true);
+    cloneEl.style.margin='0';
+    cloneEl.style.boxShadow='none';
+    cloneEl.style.width='794px';
+    cloneEl.style.maxWidth='794px';
+    var w=794;
+    var h=Math.max(1123,Math.ceil(pageEl.scrollHeight||1123));
+    var xhtml=new XMLSerializer().serializeToString(cloneEl);
+    var svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'" height="'+h+'">'+
+      '<foreignObject width="100%" height="100%">'+
+      '<div xmlns="http://www.w3.org/1999/xhtml" style="'+vars+'background:#fff;width:'+w+'px;min-height:'+h+'px;box-sizing:border-box">'+
+      '<style><![CDATA['+safeStyle+']]></style>'+xhtml+
+      '</div></foreignObject></svg>';
+
+    function useFallback(){
+      var fbCanvas=renderPageFallbackCanvas(pageEl);
+      fbCanvas.toBlob(function(blob){resolve({blob:blob,mode:'canvas'});},'image/png');
+    }
+
+    var svgBlob=new Blob([svg],{type:'image/svg+xml;charset=utf-8'});
+    var svgUrl=URL.createObjectURL(svgBlob);
+    var img=new Image();
+    var settled=false;
+    var timer=setTimeout(function(){
+      if(settled) return;
+      settled=true;
+      URL.revokeObjectURL(svgUrl);
+      useFallback();
+    },4500);
+
+    img.onload=function(){
+      if(settled) return;
+      settled=true;
+      clearTimeout(timer);
+      try{
+        var scale=2;
+        var canvas=document.createElement('canvas');
+        canvas.width=w*scale; canvas.height=h*scale;
+        var ctx=canvas.getContext('2d');
+        ctx.fillStyle='#FFFFFF';
+        ctx.fillRect(0,0,canvas.width,canvas.height);
+        ctx.scale(scale,scale);
+        ctx.drawImage(img,0,0);
+        URL.revokeObjectURL(svgUrl);
+        if(!isCanvasNonBlank(canvas)){
+          useFallback();
+          return;
+        }
+        canvas.toBlob(function(blob){
+          if(blob && blob.size>1000) resolve({blob:blob,mode:'svg'});
+          else useFallback();
+        },'image/png');
+      }catch(err){
+        URL.revokeObjectURL(svgUrl);
+        useFallback();
+      }
+    };
+    img.onerror=function(){
+      if(settled) return;
+      settled=true;
+      clearTimeout(timer);
+      URL.revokeObjectURL(svgUrl);
+      useFallback();
+    };
+    img.src=svgUrl;
+  });
+}
+
+function clearPngExportItems(){
+  pngExportItems.forEach(function(it){if(it.url) URL.revokeObjectURL(it.url);});
+  pngExportItems=[];
+}
+
+$('pngClose').addEventListener('click',function(){
+  $('pngExportBackdrop').classList.remove('open');
+  clearPngExportItems();
+});
+$('pngExportBackdrop').addEventListener('click',function(e){
+  if(e.target===$('pngExportBackdrop')){
+    $('pngExportBackdrop').classList.remove('open');
+    clearPngExportItems();
+  }
+});
+$('pngDownloadAll').addEventListener('click',function(){
+  if(!pngExportItems.length) return;
+  pngExportItems.forEach(function(it,idx){
+    setTimeout(function(){triggerBlobDownload(it.blob,it.fileName);},idx*450);
+  });
+  showToast('Downloading '+pngExportItems.length+' PNG image(s)...');
+});
+
+$('pngExportGrid').addEventListener('click',function(e){
+  var b=e.target.closest('button[data-pact]');
+  if(!b) return;
+  var idx=+b.dataset.pidx;
+  var it=pngExportItems[idx];
+  if(!it) return;
+  if(b.dataset.pact==='dl'){
+    triggerBlobDownload(it.blob,it.fileName);
+    showToast('Saved PNG: '+it.fileName);
+  }else if(b.dataset.pact==='share'){
+    var file=new File([it.blob],it.fileName,{type:'image/png'});
+    if(navigator.canShare && navigator.canShare({files:[file]}) && navigator.share){
+      navigator.share({files:[file],title:it.patientName,text:'Culture Report — '+it.patientName}).catch(function(){});
+    }else{
+      triggerBlobDownload(it.blob,it.fileName);
+      showToast('PNG downloaded — attach it directly in WhatsApp');
+    }
+  }
+});
+
+$('btnDownloadImg').addEventListener('click',function(){
+  var pages=Array.prototype.slice.call($('pages').querySelectorAll('.page'));
+  if(!pages.length){showToast('No report pages to export');return;}
+  clearPngExportItems();
+  var grid=$('pngExportGrid');
+  var status=$('pngExportStatus');
+  var dlAllBtn=$('pngDownloadAll');
+  grid.innerHTML='<div style="grid-column:1/-1;text-align:center;padding:28px;color:#475569;font-weight:700">Generating '+pages.length+' high-resolution PNG image(s)...</div>';
+  status.textContent='Rendering 0 / '+pages.length+'...';
+  dlAllBtn.style.display='none';
+  $('pngExportBackdrop').classList.add('open');
+
+  var dateStr=new Date().toISOString().slice(0,10);
+  var idx=0;
+  function next(){
+    if(idx>=pages.length){
+      status.textContent=pngExportItems.length+' PNG image'+(pngExportItems.length===1?'':'s')+' ready (2x HD Resolution)';
+      if(pngExportItems.length>1){
+        dlAllBtn.textContent='Download All ('+pngExportItems.length+' PNGs)';
+        dlAllBtn.style.display='inline-flex';
+      }
+      grid.innerHTML=pngExportItems.map(function(it,i){
+        return '<div class="png-card">'+
+          '<div class="png-thumb-wrap"><img src="'+it.url+'" alt="'+esc(it.patientName)+'"></div>'+
+          '<div class="png-name" dir="auto" title="'+esc(it.patientName)+'">'+esc(it.patientName)+'</div>'+
+          '<div class="png-sub">Report #'+(i+1)+' &bull; '+Math.round(it.blob.size/1024)+' KB PNG</div>'+
+          '<div class="png-acts">'+
+            '<button type="button" class="mini go" data-pact="dl" data-pidx="'+i+'">Download PNG</button>'+
+            '<button type="button" class="mini info-btn" data-pact="share" data-pidx="'+i+'">Share (WhatsApp)</button>'+
+          '</div>'+
+        '</div>';
+      }).join('');
+      if(pngExportItems.length===1){
+        triggerBlobDownload(pngExportItems[0].blob,pngExportItems[0].fileName);
+        showToast('PNG downloaded: '+pngExportItems[0].fileName);
+      }
+      return;
+    }
+    var curIdx=idx;
+    var pg=pages[curIdx];
+    var pat=getPagePatientLabel(pg,curIdx);
+    var fn='Culture_Report_'+sanitizePngFilename(pat)+'_'+dateStr+'.png';
+    status.textContent='Rendering '+(curIdx+1)+' / '+pages.length+' ('+pat+')...';
+    renderPageElementToBlob(pg).then(function(res){
+      var url=URL.createObjectURL(res.blob);
+      pngExportItems.push({patientName:pat,fileName:fn,blob:res.blob,url:url,mode:res.mode});
+      idx++;
+      next();
+    });
+  }
+  next();
 });
 
 /* ---------------- Bulk Batch Intake (#1) ---------------- */
@@ -6518,6 +7200,7 @@ function parseQuickBlock(blockText){
     else if(/\bsemen\b|سائل منوي/.test(lowBlob)){ttype='Semen Culture & Sensitivity';stype='Semen Specimen';}
     else if(/\bascitic\b|\bpleural\b|\bsynovial\b|body\s*fluid/.test(lowBlob)){ttype='Body Fluid Culture & Sensitivity';stype='Sterile Body Fluid';}
     else if(/\bbal\b|\bett\b|bronchoalveolar/.test(lowBlob)){ttype='BAL / ETT Aspirate Culture & Sensitivity';stype='BAL / ETT Aspirate';}
+    else if(/\bcvl\b|central\s*(?:venous\s*)?line/.test(lowBlob)){ttype='CVL Culture & Sensitivity';stype='Central Venous Line (CVL) Tip';}
     else if(/catheter\s*tip/.test(lowBlob)){ttype='Catheter Tip Culture & Sensitivity';stype='Catheter Tip';}
     else if(/\bbiopsy\b|\btissue\b/.test(lowBlob)){ttype='Tissue / Biopsy Culture & Sensitivity';stype='Tissue / Biopsy Specimen';}
     else if(/prostatic|urethral\s*secretion/.test(lowBlob)){ttype='Prostatic / Urethral Secretion Culture & Sensitivity';stype='Prostatic / Urethral Secretion';}
@@ -7286,6 +7969,295 @@ setInterval(function(){
     syncWithFirebase(false);
   }
 },6000);
+
+/* ---------------- Shift Handover Board (#10) ---------------- */
+var hoLang='ar';
+function collectHandoverData(branchFilter){
+  var now=Date.now();
+  var br=(branchFilter||'').trim().toLowerCase();
+  var awaiting=[], overdue=[], dueSoon=[], bloodDue=[], readyDeliver=[];
+  var savedRegIds={};
+  (state.savedReports||[]).forEach(function(r){if(r&&r.regId) savedRegIds[r.regId]=true;});
+
+  (state.registered||[]).forEach(function(item){
+    if(br && String(item.branch||'').trim().toLowerCase()!==br) return;
+    var st=getRegStatus(item,now);
+    if(st==='awaiting') awaiting.push(item);
+    else if(st==='overdue') overdue.push(item);
+    else if(st==='soon') dueSoon.push(item);
+    if(!item.done && savedRegIds[item.id]) readyDeliver.push(item);
+    var bInfo=getBloodSubInfo(item,now);
+    if(bInfo && !bInfo.closed && bInfo.dueToday){
+      bloodDue.push({item:item,steps:bInfo.dueSteps});
+    }
+  });
+
+  var stockAlerts=[];
+  (state.inventory||[]).forEach(function(it){
+    var st=getInvStatus(it);
+    if(st.expired||st.expSoon||st.low){
+      stockAlerts.push({item:it,st:st});
+    }
+  });
+
+  return {
+    now:now,
+    awaiting:awaiting,
+    overdue:overdue,
+    dueSoon:dueSoon,
+    urgent:overdue.concat(dueSoon),
+    bloodDue:bloodDue,
+    readyDeliver:readyDeliver,
+    stockAlerts:stockAlerts,
+    totalCount:awaiting.length+overdue.length+dueSoon.length+bloodDue.length+stockAlerts.length
+  };
+}
+
+function refreshHandoverBadge(){
+  var el=$('hoBadgeCnt');
+  if(!el) return;
+  var d=collectHandoverData('');
+  if(d.totalCount>0){
+    el.textContent=d.totalCount;
+    el.style.display='inline-flex';
+  }else{
+    el.style.display='none';
+  }
+}
+
+function buildHandoverMessage(d,lang){
+  var shiftSel=$('hoShift')?$('hoShift').value:'morning';
+  var br=$('hoBranch')?$('hoBranch').value:'';
+  var by=($('hoBy')?$('hoBy').value:'').trim();
+  var note=($('hoNote')?$('hoNote').value:'').trim();
+  var labName=(state.branding&&state.branding.name)?state.branding.name:'Micro Lab';
+  var dt=new Date(d.now);
+  var dtStr=dt.toLocaleDateString('en-GB')+' '+dt.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
+  var shiftMapAr={morning:'الشيفت الصباحي',evening:'الشيفت المسائي',night:'الشيفت الليلي'};
+  var shiftMapEn={morning:'Morning Shift',evening:'Evening Shift',night:'Night Shift'};
+
+  function plateTxt(it){return it.plateNo?(' [Plate #'+it.plateNo+']'):'';}
+  function shortTest(it){return (it.ttype==='Other'?(it.tcustom||'Culture'):it.ttype).replace(/\s*&\s*Sensitivity/i,'');}
+
+  var lines=[];
+  if(lang==='ar'){
+    lines.push('📋 *تسليم شيفت — '+labName+'*');
+    lines.push('🕒 '+dtStr+' | '+shiftMapAr[shiftSel]+(br?' | فرع: '+br:''));
+    if(by) lines.push('👤 تسليم من: '+by);
+    lines.push('');
+    lines.push('🧪 *عينات لم تُزرع بعد ('+d.awaiting.length+'):*');
+    if(d.awaiting.length){
+      d.awaiting.slice(0,12).forEach(function(it){lines.push('• '+it.name+' — '+shortTest(it));});
+      if(d.awaiting.length>12) lines.push('  ... و '+(d.awaiting.length-12)+' حالات أخرى');
+    }else lines.push('• لا يوجد (كل العينات مزروعة ✓)');
+
+    lines.push('');
+    lines.push('⏰ *حالات متأخرة (>48س) أو تسليمها خلال 12 ساعة ('+d.urgent.length+'):*');
+    if(d.urgent.length){
+      d.overdue.forEach(function(it){lines.push('• 🔴 متأخرة: '+it.name+plateTxt(it)+' — '+shortTest(it));});
+      d.dueSoon.forEach(function(it){lines.push('• 🟡 خلال 12س: '+it.name+plateTxt(it)+' — '+shortTest(it));});
+    }else lines.push('• لا يوجد حالات متأخرة أو عاجلة ✓');
+
+    lines.push('');
+    lines.push('🩸 *مزارع دم مستحق لها Subculture اليوم ('+d.bloodDue.length+'):*');
+    if(d.bloodDue.length){
+      d.bloodDue.forEach(function(b){
+        var stLbl=b.steps.map(function(s){return s.lbl;}).join(' + ');
+        lines.push('• '+b.item.name+plateTxt(b.item)+' — '+stLbl);
+      });
+    }else lines.push('• لا يوجد Subculture مستحق اليوم ✓');
+
+    if(d.readyDeliver.length){
+      lines.push('');
+      lines.push('✅ *تقارير جاهزة بانتظار التسليم ('+d.readyDeliver.length+'):*');
+      d.readyDeliver.slice(0,8).forEach(function(it){lines.push('• '+it.name+plateTxt(it)+' — '+shortTest(it));});
+    }
+
+    lines.push('');
+    lines.push('📦 *تنبيهات مخزن الأقراص والميديا ('+d.stockAlerts.length+'):*');
+    if(d.stockAlerts.length){
+      d.stockAlerts.forEach(function(x){
+        var tags=[];
+        if(x.st.expired) tags.push('منتهي الصلاحية');
+        else if(x.st.expSoon) tags.push('قرب انتهاء الصلاحية');
+        if(x.st.low) tags.push('رصيد منخفض: '+x.item.qty);
+        lines.push('• '+x.item.name+' ('+tags.join(' / ')+')');
+      });
+    }else lines.push('• المخزن سليم ولا توجد نواقص ✓');
+
+    if(note){
+      lines.push('');
+      lines.push('📝 *ملاحظات الشيفت:* '+note);
+    }
+    lines.push('');
+    lines.push('— تم التوليد تلقائياً من Micro Lab');
+  }else{
+    lines.push('📋 *SHIFT HANDOVER — '+labName+'*');
+    lines.push('🕒 '+dtStr+' | '+shiftMapEn[shiftSel]+(br?' | Branch: '+br:''));
+    if(by) lines.push('👤 Handed over by: '+by);
+    lines.push('');
+    lines.push('🧪 *Awaiting Culture ('+d.awaiting.length+'):*');
+    if(d.awaiting.length){
+      d.awaiting.slice(0,12).forEach(function(it){lines.push('• '+it.name+' — '+shortTest(it));});
+      if(d.awaiting.length>12) lines.push('  ... and '+(d.awaiting.length-12)+' more');
+    }else lines.push('• None (all specimens plated ✓)');
+
+    lines.push('');
+    lines.push('⏰ *Overdue (>48h) & Due <=12h ('+d.urgent.length+'):*');
+    if(d.urgent.length){
+      d.overdue.forEach(function(it){lines.push('• 🔴 OVERDUE: '+it.name+plateTxt(it)+' — '+shortTest(it));});
+      d.dueSoon.forEach(function(it){lines.push('• 🟡 DUE SOON: '+it.name+plateTxt(it)+' — '+shortTest(it));});
+    }else lines.push('• None ✓');
+
+    lines.push('');
+    lines.push('🩸 *Blood Culture Subcultures Due Today ('+d.bloodDue.length+'):*');
+    if(d.bloodDue.length){
+      d.bloodDue.forEach(function(b){
+        var stLbl=b.steps.map(function(s){return s.lbl;}).join(' + ');
+        lines.push('• '+b.item.name+plateTxt(b.item)+' — '+stLbl);
+      });
+    }else lines.push('• None due today ✓');
+
+    if(d.readyDeliver.length){
+      lines.push('');
+      lines.push('✅ *Reports Saved & Ready for Delivery ('+d.readyDeliver.length+'):*');
+      d.readyDeliver.slice(0,8).forEach(function(it){lines.push('• '+it.name+plateTxt(it)+' — '+shortTest(it));});
+    }
+
+    lines.push('');
+    lines.push('📦 *Disks & Media Stock Alerts ('+d.stockAlerts.length+'):*');
+    if(d.stockAlerts.length){
+      d.stockAlerts.forEach(function(x){
+        var tags=[];
+        if(x.st.expired) tags.push('EXPIRED');
+        else if(x.st.expSoon) tags.push('Expiring <=30d');
+        if(x.st.low) tags.push('Low Qty: '+x.item.qty);
+        lines.push('• '+x.item.name+' ('+tags.join(' / ')+')');
+      });
+    }else lines.push('• All stock OK ✓');
+
+    if(note){
+      lines.push('');
+      lines.push('📝 *Shift Note:* '+note);
+    }
+    lines.push('');
+    lines.push('— Generated automatically by Micro Lab');
+  }
+  return lines.join('\n');
+}
+
+function renderHandoverModal(){
+  var br=$('hoBranch')?$('hoBranch').value:'';
+  var d=collectHandoverData(br);
+  $('hoKpiAwait').textContent=d.awaiting.length;
+  $('hoKpiUrg').textContent=d.urgent.length;
+  $('hoKpiBlood').textContent=d.bloodDue.length;
+  $('hoKpiStock').textContent=d.stockAlerts.length;
+  $('hoCntAwait').textContent=d.awaiting.length;
+  $('hoCntUrg').textContent=d.urgent.length;
+  $('hoCntBlood').textContent=d.bloodDue.length;
+  $('hoCntStock').textContent=d.stockAlerts.length;
+
+  var rStrip=$('hoReadyStrip');
+  if(d.readyDeliver.length){
+    rStrip.classList.add('show');
+    rStrip.innerHTML='<b>&#10003; Ready for Delivery ('+d.readyDeliver.length+'):</b> '+d.readyDeliver.slice(0,5).map(function(it){return esc(it.name)+(it.plateNo?' (Plate #'+esc(it.plateNo)+')':'');}).join(' &bull; ')+(d.readyDeliver.length>5?' &bull; +'+(d.readyDeliver.length-5)+' more':'');
+  }else{
+    rStrip.classList.remove('show');
+    rStrip.innerHTML='';
+  }
+
+  function shortT(it){return (it.ttype==='Other'?(it.tcustom||'Culture'):it.ttype).replace(/\s*&\s*Sensitivity/i,'');}
+
+  $('hoListAwait').innerHTML=d.awaiting.length
+    ?d.awaiting.map(function(it){return '<div class="ho-item"><span><b>'+esc(it.name)+'</b> &mdash; '+esc(shortT(it))+'</span><span style="font-size:11px;color:#2563EB;font-weight:700">Pending</span></div>';}).join('')
+    :'<div class="ho-empty">All received specimens are cultured.</div>';
+
+  $('hoListUrg').innerHTML=d.urgent.length
+    ?d.overdue.map(function(it){return '<div class="ho-item"><span><b>'+esc(it.name)+'</b>'+(it.plateNo?' <span class="plate-badge" style="font-size:10px;padding:1px 5px">Plate #'+esc(it.plateNo)+'</span>':'')+' &mdash; '+esc(shortT(it))+'</span><span style="font-size:11px;color:#DC2626;font-weight:800">OVERDUE</span></div>';}).join('')+
+     d.dueSoon.map(function(it){return '<div class="ho-item"><span><b>'+esc(it.name)+'</b>'+(it.plateNo?' <span class="plate-badge" style="font-size:10px;padding:1px 5px">Plate #'+esc(it.plateNo)+'</span>':'')+' &mdash; '+esc(shortT(it))+'</span><span style="font-size:11px;color:#D97706;font-weight:800">Due &le;12h</span></div>';}).join('')
+    :'<div class="ho-empty">No overdue or due-soon cases.</div>';
+
+  $('hoListBlood').innerHTML=d.bloodDue.length
+    ?d.bloodDue.map(function(b){return '<div class="ho-item"><span><b>'+esc(b.item.name)+'</b>'+(b.item.plateNo?' <span class="plate-badge" style="font-size:10px;padding:1px 5px">Plate #'+esc(b.item.plateNo)+'</span>':'')+'</span><span style="font-size:11px;color:#E11D48;font-weight:800">'+esc(b.steps.map(function(s){return s.lbl;}).join(' + '))+'</span></div>';}).join('')
+    :'<div class="ho-empty">No blood culture subcultures due today.</div>';
+
+  $('hoListStock').innerHTML=d.stockAlerts.length
+    ?d.stockAlerts.map(function(x){
+      var statusTxt=x.st.expired?'Expired':(x.st.low?('Qty: '+x.item.qty):'Expiring');
+      var col=x.st.expired?'#DC2626':'#D97706';
+      return '<div class="ho-item"><span><b>'+esc(x.item.name)+'</b> <span style="color:#64748B;font-size:11px">('+esc(x.item.cat)+')</span></span><span style="font-size:11px;color:'+col+';font-weight:800">'+esc(statusTxt)+'</span></div>';
+    }).join('')
+    :'<div class="ho-empty">Disks &amp; media inventory is healthy.</div>';
+
+  $('hoMsgPreview').value=buildHandoverMessage(d,hoLang);
+}
+
+function openHandoverModal(){
+  var hr=new Date().getHours();
+  if($('hoShift')) $('hoShift').value=(hr>=6&&hr<14)?'morning':((hr>=14&&hr<22)?'evening':'night');
+  var savedBy='';
+  try{savedBy=localStorage.getItem('micro_lab_handover_by')||'';}catch(e){}
+  if($('hoBy')&&!$('hoBy').value) $('hoBy').value=savedBy||(state.branding&&state.branding.doctor)||'';
+  // Populate branch dropdown
+  var brSel=$('hoBranch');
+  if(brSel){
+    var curBr=brSel.value;
+    var brSet={};
+    (state.registered||[]).forEach(function(it){if(it.branch&&it.branch.trim()) brSet[it.branch.trim()]=true;});
+    var opts='<option value="">All Branches</option>'+Object.keys(brSet).sort().map(function(b){return '<option value="'+esc(b)+'">'+esc(b)+'</option>';}).join('');
+    brSel.innerHTML=opts;
+    if(curBr&&brSet[curBr]) brSel.value=curBr;
+  }
+  var dt=new Date();
+  $('hoSubDate').textContent='Live snapshot as of '+dt.toLocaleDateString('en-GB')+' '+dt.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
+  renderHandoverModal();
+  $('handoverBackdrop').classList.add('open');
+}
+
+if($('btnShiftHandover')) $('btnShiftHandover').addEventListener('click',openHandoverModal);
+if($('hoClose')) $('hoClose').addEventListener('click',function(){$('handoverBackdrop').classList.remove('open');});
+if($('handoverBackdrop')) $('handoverBackdrop').addEventListener('click',function(e){if(e.target===$('handoverBackdrop')) $('handoverBackdrop').classList.remove('open');});
+['hoShift','hoBranch'].forEach(function(id){if($(id)) $(id).addEventListener('change',renderHandoverModal);});
+['hoBy','hoNote'].forEach(function(id){
+  if($(id)) $(id).addEventListener('input',function(){
+    if(id==='hoBy'){try{localStorage.setItem('micro_lab_handover_by',$('hoBy').value.trim());}catch(e){}}
+    renderHandoverModal();
+  });
+});
+document.querySelectorAll('[data-holang]').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    hoLang=btn.dataset.holang;
+    document.querySelectorAll('[data-holang]').forEach(function(x){x.classList.toggle('on',x.dataset.holang===hoLang);});
+    renderHandoverModal();
+  });
+});
+if($('hoCopy')) $('hoCopy').addEventListener('click',function(){
+  var txt=$('hoMsgPreview').value;
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(function(){showToast('Shift handover copied for WhatsApp!');});
+  }else{
+    $('hoMsgPreview').select(); document.execCommand('copy');
+    showToast('Shift handover copied!');
+  }
+});
+if($('hoSendWa')) $('hoSendWa').addEventListener('click',function(){
+  var txt=$('hoMsgPreview').value.trim();
+  if(!txt) return;
+  window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank','noopener');
+  showToast('Opening WhatsApp to share Shift Handover');
+});
+if($('hoPrint')) $('hoPrint').addEventListener('click',function(){
+  var txt=$('hoMsgPreview').value;
+  var w=window.open('','_blank','width=780,height=900');
+  if(!w){showToast('Allow pop-ups to print handover sheet');return;}
+  w.document.write('<!DOCTYPE html><html><head><meta charset="utf-8"><title>Shift Handover — Micro Lab</title><style>body{font-family:Segoe UI,Tahoma,sans-serif;padding:28px;color:#0F172A;line-height:1.7}pre{white-space:pre-wrap;font-family:inherit;font-size:14px;background:#F8FAFC;border:1px solid #CBD5E1;border-radius:10px;padding:18px}</style></head><body dir="auto"><pre>'+esc(txt)+'</pre><script>window.onload=function(){window.print();};<\/script></body></html>');
+  w.document.close();
+});
+
+// Keep badge fresh on load and periodically
+refreshHandoverBadge();
+setInterval(refreshHandoverBadge,15000);
 
 })();
 </script>
