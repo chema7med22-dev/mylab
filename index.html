@@ -668,6 +668,14 @@
   .png-acts{display:flex;gap:6px;flex-wrap:wrap}
   .png-acts button{flex:1;min-width:90px}
   body.preview #bar{width:100%;min-width:100%;box-sizing:border-box}
+  .plate-quick-btn{background:#FEF3C7!important;color:#92400E!important;border:1.5px dashed #D97706!important;font-weight:800!important}
+  .plate-quick-btn:hover{background:#FDE68A!important}
+  .plate-quick-btn.filled{background:#0F172A!important;color:#fff!important;border:1.5px solid #0F172A!important}
+  .plate-inline-pop{display:none;grid-column:1/-1;background:#F8FAFC;border:1px solid #CBD5E1;border-radius:10px;padding:8px 11px;margin-top:6px;align-items:center;gap:8px;flex-wrap:wrap}
+  .plate-inline-pop.open{display:flex}
+  .plate-inline-pop input{width:110px;padding:6px 9px;border:1.5px solid #94A3B8;border-radius:7px;font-size:13px;font-weight:800;color:#0F172A;background:#fff}
+  .plate-inline-pop input:focus{outline:none;border-color:#0F766E}
+  .label-plate-pill{background:#0F172A;color:#fff;padding:1px 6px;border-radius:4px;font-size:9.5px;font-weight:800;letter-spacing:.2px}
   .editor-sticky-bar{
     position:sticky;bottom:10px;z-index:22;margin-top:16px;
     background:linear-gradient(90deg,#0F172A,#1E293B);color:#F8FAFC;
@@ -947,7 +955,7 @@
   table.cult-tbl tr.org-row td.cv{background:#FFF9F9}
   .c-org{font-size:11.2pt;font-weight:bold;font-style:italic;color:#9B2C2C}
   .c-note{display:inline-block;margin-left:2mm;background:#9B2C2C;color:#fff;font-size:8.2pt;font-weight:bold;padding:.5mm 2.2mm;border-radius:3px;vertical-align:middle}
-  table.ab{width:100%;border-collapse:collapse;border:.7pt solid var(--line);table-layout:fixed}
+  table.ab{display:table;width:100%;padding:0;gap:0;border-collapse:collapse;border:.7pt solid var(--line);table-layout:fixed}
   table.ab th{color:#fff;font-size:9.5pt;text-align:left;padding:2.6mm 3mm}
   table.ab th.s{background:#2F6B4F} table.ab th.i{background:#E07020} table.ab th.r{background:#9B2C2C}
   table.ab td{vertical-align:top;border:.7pt solid var(--line);padding:2.6mm 3mm;font-size:9.6pt;line-height:1.95}
@@ -1008,10 +1016,13 @@
     .reg-actions{justify-content:flex-start}
   }
   @page{size:A4;margin:0}
+  *,*::before,*::after{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important;color-adjust:exact!important}
+  @page{size:A4 portrait;margin:0}
   @media print{
-    body{background:#fff}
-    #bar,.app-footer{display:none}
-    .page{margin:0;box-shadow:none}
+    html,body{background:#fff!important;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important;color-adjust:exact!important}
+    #bar,.app-footer,.modal-backdrop,.toast{display:none!important}
+    .page{margin:0!important;box-shadow:none!important;page-break-after:always;break-after:page;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+    .page:last-child{page-break-after:auto;break-after:auto}
   }
 </style>
 </head>
@@ -2863,11 +2874,19 @@ function renderRegistered(){
       '<div class="reg-actions">'+
         '<button type="button" class="mini" data-ract="report">'+(savedRep?'Edit Report':'Create Report')+'</button>'+
         '<button type="button" class="mini '+(item.cultured?'sec':'info-btn')+'" data-ract="culture">'+(item.cultured?'Cultured &#10003;':'Mark Cultured')+'</button>'+
+        '<button type="button" class="mini plate-quick-btn'+(item.plateNo?' filled':'')+'" data-ract="togglePlatePop" title="Add or edit Plate / Logbook Number">'+(item.plateNo?('Plate #'+esc(item.plateNo)+' &#9998;'):'+ Plate No.')+'</button>'+
         '<button type="button" class="mini '+(item.done?'sec':'ok-btn')+'" data-ract="toggle">'+(item.done?'Reopen':'Mark Delivered')+'</button>'+
         '<button type="button" class="mini lbl-btn" data-ract="label">Label</button>'+
         '<button type="button" class="mini wa-btn" data-ract="wa">WhatsApp</button>'+
         '<button type="button" class="mini sec" data-ract="editReg">Edit</button>'+
         '<button type="button" class="mini danger-btn" data-ract="del">Delete</button>'+
+      '</div>'+
+      '<div class="plate-inline-pop" data-plate-pop="'+item.id+'">'+
+        '<b style="font-size:12px;color:#0F172A">Plate No.:</b>'+
+        '<input type="text" class="plate-inline-inp" value="'+esc(item.plateNo||'')+'" placeholder="e.g. 34">'+
+        '<button type="button" class="mini info-btn" data-ract="suggestInlinePlate">Suggest Next</button>'+
+        '<button type="button" class="mini go" data-ract="saveInlinePlate">Save</button>'+
+        '<button type="button" class="mini sec" data-ract="closeInlinePlate">Cancel</button>'+
       '</div>'+
     '</div>';
   }).join('');
@@ -2939,7 +2958,50 @@ $('regFilters').addEventListener('click',function(e){
   renderRegistered();
 });
 
+$('regList').addEventListener('keydown',function(e){
+  if(e.key==='Enter' && e.target.classList.contains('plate-inline-inp')){
+    e.preventDefault();
+    var pop=e.target.closest('.plate-inline-pop');
+    var saveBtn=pop&&pop.querySelector('[data-ract="saveInlinePlate"]');
+    if(saveBtn) saveBtn.click();
+  }
+});
 $('regList').addEventListener('click',function(e){
+  var bPop=e.target.closest('button[data-ract]');
+  if(bPop){
+    var rAct=bPop.dataset.ract;
+    var rCard=bPop.closest('.reg-item');
+    var rId=rCard&&rCard.dataset.id;
+    var rItem=rId&&state.registered.filter(function(x){return x.id===rId;})[0];
+    if(rItem && (rAct==='togglePlatePop'||rAct==='suggestInlinePlate'||rAct==='saveInlinePlate'||rAct==='closeInlinePlate')){
+      var popEl=rCard.querySelector('.plate-inline-pop');
+      var inpEl=popEl&&popEl.querySelector('.plate-inline-inp');
+      if(rAct==='togglePlatePop'){
+        var isOpen=popEl.classList.toggle('open');
+        if(isOpen){
+          var sugBtn=popEl.querySelector('[data-ract="suggestInlinePlate"]');
+          if(sugBtn && typeof getNextSuggestedPlateNo==='function') sugBtn.textContent='Suggest #'+getNextSuggestedPlateNo();
+          if(inpEl){inpEl.focus(); inpEl.select();}
+        }
+        return;
+      }
+      if(rAct==='closeInlinePlate'){popEl.classList.remove('open'); return;}
+      if(rAct==='suggestInlinePlate'){
+        var nxt=(typeof getNextSuggestedPlateNo==='function')?getNextSuggestedPlateNo():'1';
+        if(inpEl){inpEl.value=nxt; inpEl.focus();}
+        return;
+      }
+      if(rAct==='saveInlinePlate'){
+        var nv=(inpEl?inpEl.value:'').trim();
+        rItem.plateNo=nv;
+        stampSyncRecord(rItem);
+        save();
+        renderRegistered();
+        showToast(nv?('Plate #'+nv+' saved for '+rItem.name):('Plate # cleared for '+rItem.name));
+        return;
+      }
+    }
+  }
   var b=e.target.closest('button'); if(!b) return;
   var row=b.closest('.reg-item'); if(!row) return;
   var id=row.dataset.id, act=b.dataset.ract;
@@ -4268,14 +4330,16 @@ function buildBarcodeSVG(code){
   return '<svg viewBox="0 0 '+Math.ceil(x+4)+' 34" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">'+bars+'</svg>';
 }
 function buildLabelHTML(item){
-  var code=autoLabRef(item);
+  var baseCode=autoLabRef(item);
+  var plateStr=(item.plateNo&&String(item.plateNo).trim())?String(item.plateNo).trim():'';
+  var displayCode=plateStr?(baseCode+' | Plate #'+plateStr):baseCode;
   var testShort=(item.ttype==='Other'?(item.tcustom||'Culture'):item.ttype).replace(/\s*&\s*Sensitivity/i,'');
   var labTop=(state.branding&&state.branding.name)?state.branding.name:'MICROBIOLOGY LAB';
   return '<div class="label-sticker">'+
-    '<div class="label-top"><span>'+esc(labTop)+'</span><span>'+esc(fmtReportDate(item.culturedAt||item.regAt))+'</span></div>'+
+    '<div class="label-top"><span>'+esc(labTop)+'</span>'+(plateStr?'<span class="label-plate-pill">Plate #'+esc(plateStr)+'</span>':'<span>'+esc(fmtReportDate(item.culturedAt||item.regAt))+'</span>')+'</div>'+
     '<div class="label-name" dir="auto">'+esc(item.name)+'</div>'+
-    '<div class="label-meta"><b>'+esc(testShort)+'</b> &bull; '+esc(item.stype)+' &bull; '+esc(item.age)+(item.refDoctor?'<br>Ref: '+esc(item.refDoctor):'')+'</div>'+
-    '<div class="label-bc">'+buildBarcodeSVG(code)+'<div class="label-code">'+esc(code)+'</div></div>'+
+    '<div class="label-meta"><b>'+esc(testShort)+'</b> &bull; '+esc(item.stype)+' &bull; '+esc(item.age)+(plateStr?' &bull; '+esc(fmtReportDate(item.culturedAt||item.regAt)):'')+(item.refDoctor?'<br>Ref: '+esc(item.refDoctor):'')+'</div>'+
+    '<div class="label-bc">'+buildBarcodeSVG(plateStr?(baseCode+'-P'+plateStr):baseCode)+'<div class="label-code">'+esc(displayCode)+'</div></div>'+
   '</div>';
 }
 function openLabelModal(item){
@@ -5994,10 +6058,11 @@ function renderPageElementToBlob(pageEl){
     cloneEl.style.maxWidth='794px';
     var w=794;
     var h=Math.max(1123,Math.ceil(pageEl.scrollHeight||1123));
+    cloneEl.style.minHeight=h+'px';
     var xhtml=new XMLSerializer().serializeToString(cloneEl);
     var svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'" height="'+h+'">'+
       '<foreignObject width="100%" height="100%">'+
-      '<div xmlns="http://www.w3.org/1999/xhtml" style="'+vars+'background:#fff;width:'+w+'px;min-height:'+h+'px;box-sizing:border-box">'+
+      '<div xmlns="http://www.w3.org/1999/xhtml" style="'+vars+'background:#fff;width:'+w+'px;min-height:'+h+'px;box-sizing:border-box;font-family:Segoe UI,Tahoma,Arial,sans-serif">'+
       '<style><![CDATA['+safeStyle+']]></style>'+xhtml+
       '</div></foreignObject></svg>';
 
@@ -6006,14 +6071,13 @@ function renderPageElementToBlob(pageEl){
       fbCanvas.toBlob(function(blob){resolve({blob:blob,mode:'canvas'});},'image/png');
     }
 
-    var svgBlob=new Blob([svg],{type:'image/svg+xml;charset=utf-8'});
-    var svgUrl=URL.createObjectURL(svgBlob);
+    // Use data:image/svg+xml (NOT blob: URL) so Chrome/Android NEVER taints the canvas!
+    var svgUrl='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
     var img=new Image();
     var settled=false;
     var timer=setTimeout(function(){
       if(settled) return;
       settled=true;
-      URL.revokeObjectURL(svgUrl);
       useFallback();
     },4500);
 
@@ -6030,7 +6094,6 @@ function renderPageElementToBlob(pageEl){
         ctx.fillRect(0,0,canvas.width,canvas.height);
         ctx.scale(scale,scale);
         ctx.drawImage(img,0,0);
-        URL.revokeObjectURL(svgUrl);
         if(!isCanvasNonBlank(canvas)){
           useFallback();
           return;
@@ -6040,7 +6103,6 @@ function renderPageElementToBlob(pageEl){
           else useFallback();
         },'image/png');
       }catch(err){
-        URL.revokeObjectURL(svgUrl);
         useFallback();
       }
     };
@@ -6048,7 +6110,6 @@ function renderPageElementToBlob(pageEl){
       if(settled) return;
       settled=true;
       clearTimeout(timer);
-      URL.revokeObjectURL(svgUrl);
       useFallback();
     };
     img.src=svgUrl;
