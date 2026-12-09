@@ -1305,7 +1305,7 @@
         <button type="button" class="pill" data-filter="soon">Due Soon</button>
         <button type="button" class="pill" data-filter="overdue">Overdue</button>
         <button type="button" class="pill bc-due-pill" data-filter="bc_due" id="pillBcDue">Blood Sub (<span id="bcDueCount">0</span>)</button>
-        <button type="button" class="pill" data-filter="done">Delivered</button>
+        <button type="button" class="pill" data-filter="done">Received at Lab</button>
       </div>
       <button type="button" class="mini sec" id="btnToggleIntakeTools" title="Branch, Dates, Worklist, Guide &amp; CSV">Tools &#9662;</button>
     </div>
@@ -2790,8 +2790,12 @@ function fmtDuration(ms){
   if(days>0) return days+'d '+pad(hrs)+'h '+pad(mins)+'m';
   return pad(hrs)+'h '+pad(mins)+'m '+pad(secs)+'s';
 }
+function hasSavedReportFor(item){
+  if(!item) return false;
+  return (state.savedReports||[]).some(function(r){return r&&r.regId===item.id;});
+}
 function getRegStatus(item,now){
-  if(item.done) return 'done';
+  if(hasSavedReportFor(item)) return 'done';
   if(!item.cultured||!item.dueAt) return 'awaiting';
   var diff=item.dueAt-now;
   if(diff<=0) return 'overdue';
@@ -2975,7 +2979,7 @@ function updateKPIs(now){
 
 function countdownHTML(item,now){
   var st=getRegStatus(item,now);
-  if(st==='done') return '<span class="countdown-badge done">&#10003; Completed / Delivered</span>';
+  if(st==='done') return '<span class="countdown-badge done">&#10003; Report Completed</span>';
   if(st==='awaiting') return '<span class="countdown-badge awaiting">&#9203; Awaiting Culture</span>';
   var diff=item.dueAt-now;
   if(st==='overdue') return '<span class="countdown-badge overdue"><span class="pulse-dot"></span>Overdue by '+fmtDuration(diff)+'</span>';
@@ -2993,6 +2997,7 @@ function renderRegistered(){
     var st=getRegStatus(item,now);
     if(flt==='cultured'){if(!item.cultured) return false;}
     else if(flt==='pending'){if(st!=='pending'&&st!=='awaiting') return false;}
+    else if(flt==='done'){if(!item.done) return false;}
     else if(flt==='bc_due'){if(!isBloodSubcultureDue(item,now)) return false;}
     else if(flt!=='all'&&st!==flt) return false;
     var rd=new Date(item.regAt||0).toISOString().slice(0,10);
@@ -3022,7 +3027,7 @@ function renderRegistered(){
     var savedRep=state.savedReports.filter(function(r){return r.regId===item.id;})[0];
     return '<div class="reg-item '+cls+'" data-id="'+item.id+'">'+
       '<div>'+
-        '<div class="reg-patient">'+(item.accession?'<span class="acc-badge">#'+esc(item.accession)+'</span> ':'')+esc(item.name)+' <span style="font-size:12px;font-weight:600;color:var(--muted);background:#F1F5F9;padding:2px 8px;border-radius:999px">'+esc(item.age)+'</span>'+(item.branch?' <span class="branch-badge">'+esc(item.branch)+'</span>':'')+(item.plateNo?' <button type="button" class="plate-badge" data-ract="editPlate" title="Click to edit Logbook / Plate #">Plate #'+esc(item.plateNo)+'</button>':'')+(item.cultured?' <span style="font-size:11px;font-weight:700;color:#1E40AF;background:#DBEAFE;padding:2px 8px;border-radius:999px">Cultured</span>':'')+(savedRep?' <span style="font-size:11px;font-weight:700;color:#166534;background:#DCFCE7;padding:2px 8px;border-radius:999px">Report Saved</span>':'')+'</div>'+
+        '<div class="reg-patient">'+(item.accession?'<span class="acc-badge">#'+esc(item.accession)+'</span> ':'')+esc(item.name)+' <span style="font-size:12px;font-weight:600;color:var(--muted);background:#F1F5F9;padding:2px 8px;border-radius:999px">'+esc(item.age)+'</span>'+(item.branch?' <span class="branch-badge">'+esc(item.branch)+'</span>':'')+(item.plateNo?' <button type="button" class="plate-badge" data-ract="editPlate" title="Click to edit Logbook / Plate #">Plate #'+esc(item.plateNo)+'</button>':'')+(item.done?' <span style="font-size:11px;font-weight:700;color:#047857;background:#ECFDF5;border:1px solid #A7F3D0;padding:2px 8px;border-radius:999px">&#10003; Sample Received</span>':'')+(item.cultured?' <span style="font-size:11px;font-weight:700;color:#1E40AF;background:#DBEAFE;padding:2px 8px;border-radius:999px">Cultured</span>':'')+(savedRep?' <span style="font-size:11px;font-weight:700;color:#166534;background:#DCFCE7;padding:2px 8px;border-radius:999px">Report Saved</span>':'')+'</div>'+
         '<div class="reg-meta" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:5px"><span class="spec-badge '+specBadgeClass(item.ttype)+'">'+esc(testLabel)+'</span><span>'+esc(item.stype)+'</span>'+(item.refDoctor?'<span style="color:#1D4ED8;font-weight:600">&bull; Ref: '+esc(item.refDoctor)+'</span>':'')+(item.phone?'<span>&bull; '+esc(item.phone)+'</span>':'')+(item.notes?'<span>&bull; <em>'+esc(item.notes)+'</em></span>':'')+'</div>'+
       '</div>'+
       '<div class="reg-times">'+
@@ -3035,7 +3040,7 @@ function renderRegistered(){
         '<button type="button" class="mini" data-ract="report">'+(savedRep?'Edit Report':'Create Report')+'</button>'+
         '<button type="button" class="mini '+(item.cultured?'sec':'info-btn')+'" data-ract="culture">'+(item.cultured?'Cultured &#10003;':'Mark Cultured')+'</button>'+
         '<button type="button" class="mini plate-quick-btn'+(item.plateNo?' filled':'')+'" data-ract="togglePlatePop" title="Add or edit Plate / Logbook Number">'+(item.plateNo?('Plate #'+esc(item.plateNo)+' &#9998;'):'+ Plate No.')+'</button>'+
-        '<button type="button" class="mini '+(item.done?'sec':'ok-btn')+'" data-ract="toggle">'+(item.done?'Reopen':'Mark Delivered')+'</button>'+
+        '<button type="button" class="mini '+(item.done?'sec':'ok-btn')+'" data-ract="toggle" title="Mark that the physical specimen has arrived at the lab">'+(item.done?'&#10003; Received at Lab':'Sample Received')+'</button>'+
         '<button type="button" class="mini lbl-btn" data-ract="label">Label</button>'+
         '<button type="button" class="mini wa-btn" data-ract="wa">WhatsApp</button>'+
         '<button type="button" class="mini sec" data-ract="editReg">Edit</button>'+
@@ -3075,7 +3080,7 @@ function checkUrgentAlerts(now){
   var urgent=[];
   var shouldChime=false;
   state.registered.forEach(function(item){
-    if(item.done||!item.cultured||!item.dueAt) return;
+    if(hasSavedReportFor(item)||!item.cultured||!item.dueAt) return;
     var diff=item.dueAt-now;
     if(diff<=HOURS_6_MS){
       urgent.push({item:item,overdue:diff<=0});
@@ -3190,10 +3195,11 @@ $('regList').addEventListener('click',function(e){
   }
   if(act==='toggle'){
     item.done=!item.done;
+    item.receivedAt=item.done?Date.now():null;
     stampSyncRecord(item);
     save();
     renderRegistered();
-    showToast(item.done?'Case marked as delivered':'Case reopened');
+    showToast(item.done?'Specimen marked as Received at Lab':'Sample received mark removed');
   }
   if(act==='bcStep'){
     var step=b.dataset.step;
@@ -7279,6 +7285,7 @@ function confirmCultureModal(){
     cmTargetItem.cultured=true;
     cmTargetItem.culturedAt=Date.now();
     cmTargetItem.dueAt=cmTargetItem.culturedAt+HOURS_48_MS;
+    if(!cmTargetItem.done){cmTargetItem.done=true; cmTargetItem.receivedAt=cmTargetItem.culturedAt;}
   }
   stampSyncRecord(cmTargetItem);
   save(); renderRegistered();
@@ -7407,7 +7414,6 @@ var BC_SUB_STEPS=[
 ];
 function isBloodCaseClosed(item){
   if(!item) return true;
-  if(item.done) return true;
   return state.savedReports.some(function(r){return r.regId===item.id;});
 }
 function getBloodSubInfo(item,now){
@@ -8492,17 +8498,16 @@ function collectHandoverData(branchFilter){
   (state.registered||[]).forEach(function(item){
     if(!item) return;
     if(br && String(item.branch||'').trim().toLowerCase()!==br) return;
-    var isDone=!!item.done;
     var isPlated=!!(item.cultured && item.dueAt);
-    if(!isDone && !isPlated){
+    var hasRep=!!savedRegIds[item.id];
+    if(!hasRep && !isPlated){
       awaiting.push(item);
-    }else{
+    }else if(!hasRep){
       var st=getRegStatus(item,now);
       if(st==='overdue') overdue.push(item);
       else if(st==='soon') dueSoon.push(item);
       else if(st==='pending') incubating.push(item);
     }
-    if(!isDone && savedRegIds[item.id]) readyDeliver.push(item);
     var bInfo=getBloodSubInfo(item,now);
     if(bInfo && !bInfo.closed && bInfo.dueToday){
       bloodDue.push({item:item,steps:bInfo.dueSteps});
@@ -8565,7 +8570,7 @@ function buildHandoverMessage(d,lang){
     lines.push('');
     lines.push('🧪 *عينات لم تُزرع بعد ('+d.awaiting.length+'):*');
     if(d.awaiting.length){
-      d.awaiting.slice(0,12).forEach(function(it){lines.push('• '+it.name+' — '+shortTest(it));});
+      d.awaiting.slice(0,12).forEach(function(it){lines.push('• '+it.name+' — '+shortTest(it)+(it.done?' (وصلت المعمل ✓)':' (لم تصل المعمل بعد)'));});
       if(d.awaiting.length>12) lines.push('  ... و '+(d.awaiting.length-12)+' حالات أخرى');
     }else lines.push('• لا يوجد (كل العينات مزروعة ✓)');
 
@@ -8705,7 +8710,8 @@ function renderHandoverModal(){
   $('hoListAwait').innerHTML=d.awaiting.length
     ?d.awaiting.map(function(it){
       var ageStr=it.regAt?fmtShortDur(Date.now()-it.regAt)+' ago':'Pending';
-      return '<div class="ho-item"><span><b>'+esc(it.name)+'</b> &mdash; '+esc(shortT(it))+' <span style="font-size:10.5px;color:#64748B">('+esc(ageStr)+')</span></span><button type="button" class="mini go" data-ho-culture="'+esc(it.id)+'" style="padding:2px 7px;font-size:11px">Mark Cultured</button></div>';
+      var recvTag=it.done?'<span style="font-size:10px;padding:1px 6px;border-radius:999px;background:#ECFDF5;color:#047857;border:1px solid #A7F3D0;font-weight:800;margin-left:4px">&#10003; In Lab</span>':'<span style="font-size:10px;padding:1px 6px;border-radius:999px;background:#FEF3C7;color:#92400E;border:1px solid #FDE68A;font-weight:800;margin-left:4px">In Transit</span>';
+      return '<div class="ho-item"><span><b>'+esc(it.name)+'</b>'+recvTag+' &mdash; '+esc(shortT(it))+' <span style="font-size:10.5px;color:#64748B">('+esc(ageStr)+')</span></span><button type="button" class="mini go" data-ho-culture="'+esc(it.id)+'" style="padding:2px 7px;font-size:11px">Mark Cultured</button></div>';
     }).join('')
     :'<div class="ho-empty">All received specimens are cultured.</div>';
 
