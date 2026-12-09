@@ -632,6 +632,35 @@
   .casc-tag.steward{background:#E0E7FF;color:#3730A3}
   .casc-reason{color:#475569;font-size:11.5px}
   .ab.casc-suppressed{background:#F5F3FF;border-color:#C7D2FE;border-style:dashed}
+  .dock-pill.rose{background:#FFF1F2;border-color:#FDA4AF;color:#BE123C}
+  .intel-dock .delta-box{margin:6px 0 0}
+  .delta-box{display:none;background:#F8FAFC;border:1px solid #CBD5E1;border-left:4px solid #0284C7;border-radius:10px;padding:10px 12px;font-size:12.5px;color:#0F172A;margin:6px 0}
+  .delta-box.show{display:block}
+  .delta-box.delta-esc{background:#FFF1F2;border-color:#FECDD3;border-left-color:#E11D48;color:#881337}
+  .delta-box.delta-shift{background:#FFFBEB;border-color:#FDE68A;border-left-color:#D97706;color:#78350F}
+  .delta-box.delta-rec{background:#EFF6FF;border-color:#BFDBFE;border-left-color:#2563EB;color:#1E3A8A}
+  .delta-box.delta-ok{background:#ECFDF5;border-color:#A7F3D0;border-left-color:#059669;color:#065F46}
+  .delta-hdr{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+  .delta-title{font-weight:800;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .delta-badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:10.5px;font-weight:800;letter-spacing:.3px;color:#fff;background:#0284C7}
+  .delta-esc .delta-badge{background:#E11D48}
+  .delta-shift .delta-badge{background:#D97706}
+  .delta-rec .delta-badge{background:#2563EB}
+  .delta-ok .delta-badge{background:#059669}
+  .delta-chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+  .delta-chip{display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:6px;font-size:11.5px;font-weight:700;background:#fff;border:1px solid #E2E8F0;color:#334155}
+  .delta-chip.s2r{background:#FFE4E6;border-color:#FDA4AF;color:#9F1239}
+  .delta-chip.r2s{background:#CCFBF1;border-color:#5EEAD4;color:#115E59}
+  .delta-chip.pheno{background:#FEF3C7;border-color:#FCD34D;color:#92400E}
+  .delta-prior-pills{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+  .delta-prior-pill{padding:5px 10px;border-radius:8px;border:1px solid #CBD5E1;background:#F8FAFC;font-size:12px;font-weight:700;color:#334155;cursor:pointer}
+  .delta-prior-pill.active{background:#0F172A;color:#fff;border-color:#0F172A}
+  .delta-tbl{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:6px}
+  .delta-tbl th,.delta-tbl td{padding:7px 9px;border-bottom:1px solid #E2E8F0;text-align:left}
+  .delta-tbl th{background:#F1F5F9;color:#334155;font-size:11.5px;text-transform:uppercase;letter-spacing:.3px}
+  .delta-tbl tr.row-esc{background:#FFF1F2}
+  .delta-tbl tr.row-imp{background:#F0FDFA}
+  .delta-note-box{margin-top:10px;padding:9px 11px;border-radius:8px;background:#F8FAFC;border:1px dashed #94A3B8;font-size:12px;color:#334155}
   .casc-row-badge{display:inline-block;margin-left:5px;padding:1px 6px;border-radius:999px;font-size:9.5px;font-weight:800;background:#4F46E5;color:#fff;vertical-align:middle}
   .top-btn.ho-btn{background:linear-gradient(135deg,#0F766E,#0D9488);color:#fff;border-color:#0F766E;font-weight:700}
   .top-btn.ho-btn:hover{filter:brightness(1.06)}
@@ -676,6 +705,39 @@
   .plate-inline-pop input{width:110px;padding:6px 9px;border:1.5px solid #94A3B8;border-radius:7px;font-size:13px;font-weight:800;color:#0F172A;background:#fff}
   .plate-inline-pop input:focus{outline:none;border-color:#0F766E}
   .label-plate-pill{background:#0F172A;color:#fff;padding:1px 6px;border-radius:4px;font-size:9.5px;font-weight:800;letter-spacing:.2px}
+  .mp-tiles{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:12px}
+  @media(max-width:1050px){.mp-tiles{grid-template-columns:repeat(3,1fr)}}
+  @media(max-width:640px){.mp-tiles{grid-template-columns:repeat(2,1fr)}}
+  .mp-tile{background:#F8FAFC;border:1.5px solid #E2E8F0;border-radius:11px;padding:8px 10px;cursor:pointer;display:flex;align-items:center;gap:8px;transition:.15s;text-align:left}
+  .mp-tile:hover{border-color:#94A3B8}
+  .mp-tile.on{border-color:#0F766E;background:#F0FDFA;box-shadow:0 3px 10px rgba(15,118,110,.14)}
+  .mp-dot{width:24px;height:24px;border-radius:50%;flex-shrink:0;border:2px solid rgba(255,255,255,.85);box-shadow:0 0 0 1.5px rgba(15,23,42,.15)}
+  .mp-tile b{font-size:12px;display:block;color:#0F172A;line-height:1.2}
+  .mp-tile span{font-size:10px;color:#64748B}
+  .mp-ctrl{background:#F8FAFC;border:1px solid #CBD5E1;border-radius:11px;padding:10px 13px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+  .mp-slider-grp{flex:1.5;min-width:200px;display:flex;align-items:center;gap:10px}
+  .mp-slider-grp input[type=range]{flex:1;accent-color:#0F766E}
+  .mp-num-mini{display:flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;color:#475569}
+  .mp-num-mini input{width:66px;padding:5px 7px;border:1.5px solid #CBD5E1;border-radius:7px;font-size:12.5px;font-weight:800;color:#0F172A;background:#fff}
+  .mp-kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;align-items:stretch}
+  @media(max-width:860px){.mp-kpis{grid-template-columns:repeat(2,1fr)}}
+  .mp-kpi{background:var(--navy);color:#fff;border-radius:10px;padding:8px 11px;display:flex;flex-direction:column;justify-content:center}
+  .mp-kpi.soft{background:#F8FAFC;color:#0F172A;border:1px solid #CBD5E1}
+  .mp-kpi span{font-size:10px;text-transform:uppercase;letter-spacing:.35px;opacity:.8;font-weight:700}
+  .mp-kpi b{font-size:16px;font-weight:900;margin-top:2px}
+  .mp-split{display:grid;grid-template-columns:1.25fr 1fr;gap:14px;margin-top:14px}
+  @media(max-width:960px){.mp-split{grid-template-columns:1fr}}
+  table.mp-btbl{width:100%;border-collapse:collapse;font-size:12px;border:1px solid #CBD5E1;border-radius:10px;overflow:hidden}
+  table.mp-btbl th{background:var(--navy);color:#fff;padding:7px 9px;text-align:left;font-size:10.5px;text-transform:uppercase;letter-spacing:.3px}
+  table.mp-btbl td{padding:7px 9px;border-bottom:1px solid #E2E8F0;font-weight:600;vertical-align:middle}
+  table.mp-btbl input[type=number]{width:56px;padding:4px 6px;border:1.5px solid #CBD5E1;border-radius:6px;font-weight:800;font-size:12px}
+  .mp-tot-strip{margin-top:10px;background:#ECFDF5;border:1px solid #A7F3D0;border-radius:10px;padding:9px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px;font-weight:800;color:#065F46}
+  .mp-steps{display:flex;flex-direction:column;gap:8px}
+  .mp-step{background:#F8FAFC;border:1px solid #CBD5E1;border-radius:10px;padding:9px 11px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+  .mp-step.done{background:#F0FDF4;border-color:#86EFAC}
+  .mp-step label{display:flex;align-items:center;gap:8px;cursor:pointer;font-size:12.5px;font-weight:700;color:#0F172A;flex:1}
+  .mp-step input[type=checkbox]{width:16px;height:16px;accent-color:#0F766E}
+  .mp-timer-pill{font-family:monospace;font-size:13.5px;font-weight:900;background:#FEF3C7;color:#92400E;border:1px solid #FCD34D;padding:3px 10px;border-radius:7px}
   .editor-sticky-bar{
     position:sticky;bottom:10px;z-index:22;margin-top:16px;
     background:linear-gradient(90deg,#0F172A,#1E293B);color:#F8FAFC;
@@ -1073,6 +1135,10 @@
         <span class="nav-tab-l"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3h6"/><path d="M10 3v6l-4.5 7.5A2 2 0 0 0 7.2 20h9.6a2 2 0 0 0 1.7-3.5L14 9V3"/></svg><span class="nav-lbl">Disks &amp; Media Stock</span></span>
         <span class="tab-badge" id="badgeInv">0</span>
       </button>
+      <button type="button" class="nav-tab" data-tab="mediaprep" title="Media Prep Calculator, Morning Batch Planner &amp; Autoclave Timer">
+        <span class="nav-tab-l"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2h12"/><path d="M9 2v6l-4 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-4-9V2"/><path d="M7 15h10"/></svg><span class="nav-lbl">Media Prep</span></span>
+        <span class="tab-badge" id="badgeMediaPrep" style="display:none">0</span>
+      </button>
       <button type="button" class="nav-tab" data-tab="timers" title="Gram Stain Bottles &amp; Lab Bench Timers">
         <span class="nav-tab-l"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M9 2h6"/></svg><span class="nav-lbl">Gram Stain &amp; Timers</span></span>
         <span class="tab-badge" id="badgeTimers" style="display:none">0</span>
@@ -1421,6 +1487,72 @@
   </section>
 
   <!-- VIEW 6: GRAM STAIN & BENCH TIMERS -->
+  <section class="view" id="view-mediaprep">
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px">
+        <div>
+          <h3 style="margin:0;color:var(--navy)">1. Pick Agar Media &amp; Plate Count</h3>
+          <div id="mpActiveHint" style="font-size:12px;color:#0F766E;font-weight:700;margin-top:3px">Oxoid CM0055/CM0271: 40.0 g/L (Columbia: 39.0 g/L) &bull; Autoclave 121&deg;C / 15 min &bull; Cool to 45&ndash;50&deg;C, add 5% sterile blood</div>
+        </div>
+        <span id="mpBatchCode" style="background:#EEF2FF;color:#3730A3;border:1px solid #C7D2FE;padding:4px 10px;border-radius:999px;font-size:11.5px;font-weight:800">Batch #M-000000</span>
+      </div>
+      <div class="mp-tiles" id="mpTileGrid"></div>
+      <div class="mp-ctrl">
+        <div class="mp-slider-grp">
+          <b style="font-size:12.5px;white-space:nowrap">Plates / Tubes: <span id="mpPlVal" style="color:#0F766E;font-size:15px">40</span></b>
+          <input type="range" id="mpPlRange" min="5" max="200" step="5" value="40">
+        </div>
+        <label class="mp-num-mini">Exact Count: <input type="number" id="mpPlNum" value="40" min="1" max="500"></label>
+        <label class="mp-num-mini" title="Always verify g/L printed on your manufacturer bottle label">g/L (Bottle): <input type="number" id="mpInGL" value="40" step="0.1" min="1"></label>
+        <label class="mp-num-mini">mL/Unit: <input type="number" id="mpInML" value="20" min="5" max="100"></label>
+      </div>
+      <div class="mp-kpis">
+        <div class="mp-kpi"><span>Powder Weight</span><b id="mpOutPow">32.0 g</b></div>
+        <div class="mp-kpi soft"><span>Distilled Water</span><b id="mpOutWat">800 mL</b></div>
+        <div class="mp-kpi soft"><span>5% Blood Add</span><b id="mpOutSup">40 mL</b></div>
+        <div class="mp-kpi soft"><span>Flask Size</span><b id="mpOutFlk">1 L Flask</b></div>
+        <button type="button" class="go" id="mpBtnAddBatch" style="font-size:13px">+ Add to Batch</button>
+      </div>
+      <div style="margin-top:8px;font-size:11px;color:#64748B">* Standard Oxoid / HiMedia dehydrated weights are pre-loaded; always verify the exact <b>g/L</b> printed on your bottle label and adjust <b>g/L (Bottle)</b> if your brand differs.</div>
+    </div>
+
+    <div class="mp-split">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px">
+          <h3 style="margin:0;color:var(--navy)">2. Today's Morning Batch List</h3>
+          <div style="display:flex;gap:6px;flex-wrap:wrap">
+            <button type="button" class="mini sec" id="mpBtnClearBatch">Clear</button>
+            <button type="button" class="mini info-btn" id="mpBtnPrintBatch">Print Batch Sheet</button>
+          </div>
+        </div>
+        <table class="mp-btbl">
+          <thead><tr><th>Media</th><th>Plates</th><th>Powder</th><th>Water</th><th>Blood</th><th>Flask</th><th></th></tr></thead>
+          <tbody id="mpBatchBody"></tbody>
+        </table>
+        <div class="mp-tot-strip">
+          <span id="mpBatchTotals">No media added to today's batch yet.</span>
+          <button type="button" class="mini go" id="mpBtnAddStock">+ Add All to Stock</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px">
+          <h3 style="margin:0;color:var(--navy)">3. Prep Checklist &amp; Autoclave Timer</h3>
+          <div style="display:flex;align-items:center;gap:6px">
+            <span class="mp-timer-pill" id="mpAcTimer">15:00</span>
+            <button type="button" class="mini sec" id="mpBtnAcReset" title="Reset 15-min timer">Reset</button>
+          </div>
+        </div>
+        <div class="mp-steps">
+          <div class="mp-step"><label><input type="checkbox" class="mp-chk"> 1. Weigh powder accurately &amp; dissolve in distilled water (heat to dissolve agar)</label></div>
+          <div class="mp-step"><label><input type="checkbox" class="mp-chk"> 2. Autoclave at 121&deg;C (15 psi) for 15 min (skip for XLD / SS — boil only)</label><button type="button" class="mini warn-btn" id="mpBtnAcStart" style="background:#D97706;color:#fff">&#9201; Start 15m</button></div>
+          <div class="mp-step"><label><input type="checkbox" class="mp-chk"> 3. Cool water-bath to 45&ndash;50&deg;C &amp; add 5% sterile blood (75&ndash;80&deg;C for Chocolate)</label></div>
+          <div class="mp-step"><label><input type="checkbox" class="mp-chk"> 4. Pour plates aseptically, label Batch ID &amp; incubate 1 QC plate 24h for sterility</label></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="view" id="view-timers">
     <div class="card" style="margin-bottom:14px">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px">
@@ -1877,6 +2009,27 @@
 </div>
 
 <div class="toast" id="toast"></div>
+<!-- Patient Delta & Resistance Comparison Modal -->
+<div class="modal-backdrop" id="deltaModalBackdrop" role="dialog" aria-modal="true">
+  <div class="modal" style="max-width:740px;width:96%">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px">
+      <h4 style="margin:0;color:#0F172A">&#128200; Patient Delta &amp; Resistance Tracker</h4>
+      <button type="button" class="mini sec" id="btnCloseDeltaModal">&times; Close</button>
+    </div>
+    <p id="deltaModalSub" style="margin:0 0 10px;font-size:12.5px;color:#475569"></p>
+    <div class="delta-prior-pills" id="deltaPriorPills"></div>
+    <div id="deltaModalBody" style="max-height:52vh;overflow:auto"></div>
+    <div class="delta-note-box" id="deltaModalNotePreview"></div>
+    <div class="modal-actions" style="margin-top:12px;justify-content:space-between;flex-wrap:wrap">
+      <button type="button" class="sec" id="btnDeltaCumPrint">Print Cumulative History</button>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button type="button" class="go" id="btnDeltaInsertNote">+ Add Delta Note to Report</button>
+        <button type="button" class="sec" id="btnDeltaDone">Done</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 
 <script>
 (function(){
@@ -2670,6 +2823,7 @@ var PAGE_META={
   saved:['Reports Archive','Search, filter by date or branch, export CSV/PNG, print today\'s batch, or view cumulative patient history.'],
   analytics:['Antibiogram & Lab Statistics','Track monthly organism prevalence, MDR rates, and antibiotic susceptibility percentages across branches.'],
   inventory:['Disks & Media Stock','Monitor antibiotic disks, culture media plates, quantities, and 30-day expiry alerts.'],
+  mediaprep:['Media Prep Studio & Batch Calculator','Calculate verified Oxoid/HiMedia powder weights, plan multi-media morning batches, run the 15-min autoclave timer, and auto-add plates to stock.'],
   timers:['Gram Stain & Bench Timers','Interactive animated Gram stain reagent bottles and quick lab countdown timers.'],
   biochem:['Biochemical Identification Bench','Select Gram stain and biochemical reactions to identify organisms and send directly to the report editor.'],
   clsi:['CLSI M100 & Bench SOP Guide','Offline reference for CLSI disk diffusion breakpoints, intrinsic resistance rules, and specimen culture protocols.']
@@ -2682,6 +2836,7 @@ function switchTab(tab){
   if(pm&&$('phTitle')){$('phTitle').textContent=pm[0];$('phSub').textContent=pm[1];}
   if(tab==='analytics') renderAnalytics();
   if(tab==='inventory') renderInventory();
+  if(tab==='mediaprep') renderMediaPrep();
   if(tab==='timers'){renderGramBottles(); renderBenchTimers();}
   if(tab==='biochem'){renderBioControls(); renderBioResults();}
   if(tab==='clsi'){renderClsiGuide();}
@@ -3361,6 +3516,7 @@ function renderEditor(){
         '<label class="f" style="width:145px">Lab Ref (opt.)<input type="text" data-f="labRef" value="'+esc(c.labRef||'')+'" placeholder="Auto"></label>'+
       '</div>'+
       '<div class="hist-box" id="editorHistBox"></div>'+
+      '<div class="delta-box" id="deltaBox1"></div>'+
       '<div class="row" style="margin-top:10px">'+
         '<label class="f" style="flex:1.2;min-width:220px">Test Type *<select data-f="ttype">'+typeOpts+'</select></label>'+
         '<label class="f" style="flex:1;min-width:170px">Sample Type *<input type="text" data-f="stype" value="'+esc(c.stype)+'"></label>'+
@@ -3474,8 +3630,9 @@ function renderEditor(){
   renderIntrinsicWarnings();
   renderCrossResistanceWarnings();
   renderPhenotypeSuggestions();
-  renderSafetySummary(); renderDiskPanelRecommender(); renderContamDetector(); renderCriticalAlert(); renderCascadeSummary(); renderIntelDockPills();
+  renderSafetySummary(); renderDiskPanelRecommender(); renderContamDetector(); renderCriticalAlert(); renderCascadeSummary(); renderPatientDelta(); renderIntelDockPills();
   renderPatientHistory($('editorHistBox'),c.name,state.editingId);
+  renderPatientDelta();
   if(state.kbMode) highlightKbRow();
 }
 
@@ -3504,7 +3661,7 @@ $('editorHost').addEventListener('input',function(e){
   if(f==='ageNum') state.draft.age=formatAge(state.draft.ageNum,state.draft.ageUnit||'Years');
   save();
   if(f==='filter'||f==='filter2') applyAbxFilter();
-  if(f==='name'){renderPatientHistory($('editorHistBox'),state.draft.name,state.editingId); renderPatientSuggestMenu($('edNameSuggest'),state.draft.name);}
+  if(f==='name'){renderPatientHistory($('editorHistBox'),state.draft.name,state.editingId); renderPatientDelta(); renderIntelDockPills(); renderPatientSuggestMenu($('edNameSuggest'),state.draft.name);}
   if(f==='org'||f==='org2') renderIntrinsicWarnings();
   if(f==='cond'){
     var sel=$('activeCaseCard')&&$('activeCaseCard').querySelector('[data-f=condPreset]');
@@ -3540,7 +3697,7 @@ $('editorHost').addEventListener('input',function(e){
   }
   save(); updateActiveSum(isO2);
   renderIntrinsicWarnings(); renderCrossResistanceWarnings(); renderPhenotypeSuggestions();
-  if(!isO2){renderSafetySummary(); renderDiskPanelRecommender(); renderContamDetector(); renderCriticalAlert(); renderCascadeSummary(); renderIntelDockPills();}
+  if(!isO2){renderSafetySummary(); renderDiskPanelRecommender(); renderContamDetector(); renderCriticalAlert(); renderCascadeSummary(); renderPatientDelta(); renderIntelDockPills();}
 });
 
 $('editorHost').addEventListener('change',function(e){
@@ -3589,7 +3746,7 @@ $('editorHost').addEventListener('change',function(e){
   }
   if(f==='clsiCascade'){
     c.clsiCascade=e.target.checked;
-    save(); renderCascadeSummary(); renderIntelDockPills();
+    save(); renderCascadeSummary(); renderPatientDelta(); renderIntelDockPills();
     showToast(c.clsiCascade?'CLSI Cascade & Suppression ON':'CLSI Cascade & Suppression OFF (all tested drugs will print)');
     return;
   }
@@ -3655,6 +3812,17 @@ $('editorHost').addEventListener('click',function(e){
   var b=e.target.closest('button'); if(!b) return;
   var act=b.dataset.act, c=state.draft;
 
+  if(act==='addDeltaNote'){
+    var dl=computePatientDelta(c,findPatientPriorReports(c,state.editingId));
+    if(dl&&dl.suggestedComment){
+      insertDeltaNoteIntoDraft(dl.suggestedComment);
+    }
+    return;
+  }
+  if(act==='openDeltaModal'){
+    openDeltaModal(b.dataset.pid||null);
+    return;
+  }
   if(act==='toggleKb'){
     state.kbMode=!state.kbMode;
     state.kbIndex=0;
@@ -3724,12 +3892,12 @@ $('editorHost').addEventListener('click',function(e){
     if(!c.cascadeOverrides) c.cascadeOverrides={};
     if(c.cascadeOverrides[cKey]) delete c.cascadeOverrides[cKey];
     else c.cascadeOverrides[cKey]=true;
-    save(); renderCascadeSummary(); renderIntelDockPills();
+    save(); renderCascadeSummary(); renderPatientDelta(); renderIntelDockPills();
     return;
   }
   if(act==='resetCascadeOverrides'){
     c.cascadeOverrides={};
-    save(); renderCascadeSummary(); renderIntelDockPills();
+    save(); renderCascadeSummary(); renderPatientDelta(); renderIntelDockPills();
     showToast('CLSI Cascade overrides cleared — all rules active');
     return;
   }
@@ -3835,7 +4003,7 @@ $('editorHost').addEventListener('click',function(e){
     var nv=(cur===r)?'':r;
     if(isC) c.custom[+b.dataset.ci].r=nv; else if(nv) c.abx[lab]=nv; else delete c.abx[lab];
     b.parentNode.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x.dataset.r===nv);});
-    save(); updateActiveSum(false); renderIntrinsicWarnings(); renderCrossResistanceWarnings(); renderPhenotypeSuggestions(); renderSafetySummary(); renderDiskPanelRecommender(); renderContamDetector(); renderCriticalAlert(); renderCascadeSummary(); renderIntelDockPills();
+    save(); updateActiveSum(false); renderIntrinsicWarnings(); renderCrossResistanceWarnings(); renderPhenotypeSuggestions(); renderSafetySummary(); renderDiskPanelRecommender(); renderContamDetector(); renderCriticalAlert(); renderCascadeSummary(); renderPatientDelta(); renderIntelDockPills();
   }
   if(act==='addcustom'){
     var inp=$('activeCaseCard').querySelector('[data-f=customname]');
@@ -4948,6 +5116,269 @@ $('intakeHistBox').addEventListener('click',function(e){
   }
 });
 
+
+/* ---------------- Patient Delta & Resistance Tracker (#5) ---------------- */
+function normPatientName(s){
+  return String(s||'').trim().toLowerCase()
+    .replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي')
+    .replace(/\s+/g,' ');
+}
+function normPhoneDigits(s){
+  return String(s||'').replace(/\D+/g,'');
+}
+function findPatientPriorReports(c,excludeId){
+  if(!c) return [];
+  var qName=normPatientName(c.name);
+  var qPhone=normPhoneDigits(c.phone);
+  if(qName.length<3 && qPhone.length<7) return [];
+  var list=(state.savedReports||[]).filter(function(r){
+    if(excludeId && r.id===excludeId) return false;
+    var rName=normPatientName(r.name);
+    var rPhone=normPhoneDigits(r.phone);
+    var nameMatch=(qName.length>=3 && rName && (rName===qName || rName.indexOf(qName)>=0 || qName.indexOf(rName)>=0));
+    var phoneMatch=(qPhone.length>=7 && rPhone.length>=7 && rPhone.slice(-8)===qPhone.slice(-8));
+    return nameMatch || phoneMatch;
+  });
+  list.sort(function(a,b){return new Date(b.savedAt||0).getTime()-new Date(a.savedAt||0).getTime();});
+  return list;
+}
+function buildAbxLookup(abxMap,customArr){
+  var map={};
+  Object.keys(abxMap||{}).forEach(function(k){
+    var v=abxMap[k];
+    if(v==='S'||v==='I'||v==='R'){
+      var key=k.toLowerCase().trim();
+      map[key]={name:k,res:v};
+    }
+  });
+  (customArr||[]).forEach(function(x){
+    if(x&&x.n&&(x.r==='S'||x.r==='I'||x.r==='R')){
+      var key=x.n.toLowerCase().trim();
+      map[key]={name:x.n,res:x.r};
+    }
+  });
+  return map;
+}
+function fmtDaysAgo(isoStr){
+  if(!isoStr) return '';
+  var diffMs=Date.now()-new Date(isoStr).getTime();
+  var days=Math.max(0,Math.floor(diffMs/86400000));
+  if(days===0) return 'Today';
+  if(days===1) return 'Yesterday';
+  return days+' days ago';
+}
+function computePatientDelta(c,priorList,selectedPriorId){
+  if(!c||!priorList||!priorList.length) return null;
+  var prior=null;
+  if(selectedPriorId){
+    prior=priorList.filter(function(r){return r.id===selectedPriorId;})[0]||null;
+  }
+  if(!prior){
+    var posSameType=priorList.filter(function(r){return !r.nogrowth && r.ttype===c.ttype;})[0];
+    var posAny=priorList.filter(function(r){return !r.nogrowth;})[0];
+    prior=posSameType||posAny||priorList[0];
+  }
+  var daysLabel=fmtDaysAgo(prior.savedAt);
+  var dateStr=fmtReportDate(prior.savedAt);
+  var priorType=tname(prior);
+  var curOrg=String(c.org||'').trim();
+  var prevOrg=String(prior.org||'').trim();
+  var sameOrg=!!(curOrg && prevOrg && curOrg.toLowerCase()===prevOrg.toLowerCase());
+
+  var escalations=[], improvements=[], unchangedCount=0, allRows=[];
+  var curMap=buildAbxLookup(c.abx,c.custom);
+  var prevMap=buildAbxLookup(prior.abx,prior.custom);
+
+  if(!c.nogrowth && !prior.nogrowth){
+    var allKeys={};
+    Object.keys(prevMap).forEach(function(k){allKeys[k]=1;});
+    Object.keys(curMap).forEach(function(k){allKeys[k]=1;});
+    Object.keys(allKeys).sort().forEach(function(k){
+      var p=prevMap[k], cu=curMap[k];
+      if(p && cu){
+        var change='same';
+        if((p.res==='S'&&(cu.res==='R'||cu.res==='I'))||(p.res==='I'&&cu.res==='R')){
+          change='esc';
+          escalations.push({drug:cu.name,from:p.res,to:cu.res});
+        }else if((p.res==='R'&&(cu.res==='S'||cu.res==='I'))||(p.res==='I'&&cu.res==='S')){
+          change='imp';
+          improvements.push({drug:cu.name,from:p.res,to:cu.res});
+        }else{
+          unchangedCount++;
+        }
+        allRows.push({drug:cu.name,prev:p.res,cur:cu.res,change:change});
+      }else if(cu){
+        allRows.push({drug:cu.name,prev:'—',cur:cu.res,change:'new'});
+      }else if(p){
+        allRows.push({drug:p.name,prev:p.res,cur:'—',change:'old'});
+      }
+    });
+  }
+
+  // Phenotype escalation check (e.g., acquired ESBL / MRSA / CRE / MDR)
+  var phenoGained=[];
+  if(!c.nogrowth && !prior.nogrowth && typeof detectPhenotypes==='function'){
+    var prevPh=detectPhenotypes(prior.org,prior.abx,prior.custom,prior.orgnote).map(function(x){return x.tok||x.tag||'';}).filter(Boolean);
+    var curPh=detectPhenotypes(c.org,c.abx,c.custom,c.orgnote).map(function(x){return x.tok||x.tag||'';}).filter(Boolean);
+    curPh.forEach(function(tag){
+      if(prevPh.indexOf(tag)<0) phenoGained.push(tag);
+    });
+  }
+
+  var kind='stable', badge='PRIOR HISTORY', headline='', suggestedComment='';
+  if(c.nogrowth && !prior.nogrowth){
+    kind='cleared';
+    badge='CLEARED / NEGATIVE';
+    headline='Follow-up culture is negative after previous '+prevOrg+' ('+dateStr+', '+daysLabel+').';
+    suggestedComment='Delta Note: Follow-up '+tname(c)+' shows no bacterial growth compared to previous '+prevOrg+' isolated on '+dateStr+'.';
+  }else if(!c.nogrowth && prior.nogrowth){
+    kind='new_pos';
+    badge='NEW POSITIVE';
+    headline=(curOrg||'Positive growth')+' isolated after prior negative '+priorType+' ('+dateStr+', '+daysLabel+').';
+    suggestedComment='Delta Note: New isolation of '+(curOrg||'organism')+' following previous negative '+priorType+' on '+dateStr+'.';
+  }else if(!c.nogrowth && !prior.nogrowth){
+    if(sameOrg && (escalations.length || phenoGained.length)){
+      kind='escalation';
+      badge='RESISTANCE SHIFT';
+      var escNames=escalations.slice(0,4).map(function(e){return e.drug.replace(/\s*\([^)]*\)/,'')+' ('+e.from+'→'+e.to+')';}).join(', ');
+      headline='Same organism ('+curOrg+') from '+daysLabel+' ('+dateStr+') — '+(escalations.length?('lost sensitivity to '+escalations.length+' agent'+(escalations.length===1?'':'s')):('acquired '+phenoGained.join(', ')))+'.';
+      suggestedComment='Delta Note: Recurrent '+curOrg+' compared to '+priorType+' on '+dateStr+' ('+daysLabel+'). '+
+        (escalations.length?('Acquired resistance detected to '+escNames+(escalations.length>4?' (+'+(escalations.length-4)+' more)':'')+'. '):'')+
+        (phenoGained.length?('Newly detected resistance phenotype: '+phenoGained.join(', ')+'. '):'')+
+        'Antimicrobial therapy review is recommended.';
+    }else if(curOrg && prevOrg && !sameOrg){
+      kind='org_shift';
+      badge='ORGANISM SHIFT';
+      headline='Organism changed from '+prevOrg+' ('+dateStr+', '+daysLabel+') to '+curOrg+'.';
+      suggestedComment='Delta Note: Organism shift noted from '+prevOrg+' ('+priorType+', '+dateStr+') to '+curOrg+'. Please review antimicrobial coverage accordingly.';
+    }else if(sameOrg){
+      kind='recurrent';
+      badge='RECURRENT ISOLATE';
+      headline='Persistent/recurrent '+curOrg+' ('+daysLabel+', '+dateStr+')'+(improvements.length?(' — '+improvements.length+' agent(s) regained sensitivity (possible new strain)'):' — comparable susceptibility profile')+'.';
+      suggestedComment='Delta Note: Recurrent '+curOrg+' isolated ('+daysLabel+' after '+priorType+' on '+dateStr+') with '+(improvements.length?'altered':'comparable')+' susceptibility profile.';
+    }else{
+      kind='stable';
+      badge='PRIOR CULTURE';
+      headline='Previous '+priorType+' on '+dateStr+' ('+daysLabel+'): '+(prevOrg||'Positive')+'.';
+      suggestedComment='Delta Note: Compared with previous '+priorType+' on '+dateStr+' ('+(prevOrg||'Positive')+').';
+    }
+  }else{
+    kind='stable';
+    badge='PRIOR NEGATIVE';
+    headline='Previous '+priorType+' on '+dateStr+' ('+daysLabel+') was also negative.';
+    suggestedComment='Delta Note: Repeated negative culture following previous '+priorType+' on '+dateStr+'.';
+  }
+
+  return {
+    kind:kind, badge:badge, headline:headline, suggestedComment:suggestedComment,
+    prior:prior, priorList:priorList, priorCount:priorList.length,
+    daysLabel:daysLabel, dateStr:dateStr, priorType:priorType,
+    sameOrg:sameOrg, escalations:escalations, improvements:improvements,
+    unchangedCount:unchangedCount, phenoGained:phenoGained, allRows:allRows
+  };
+}
+function insertDeltaNoteIntoDraft(noteText){
+  var c=state.draft; if(!c||!noteText) return;
+  var cur=String(c.comments||'').trim();
+  if(cur.indexOf(noteText)>=0){showToast('Delta note already included in comments');return;}
+  c.comments=cur?(cur+'\n'+noteText):noteText;
+  var ta=document.querySelector('#editorHost textarea[data-f="comments"]');
+  if(ta) ta.value=c.comments;
+  save();
+  showToast('Delta note added to report comments');
+}
+function renderPatientDelta(){
+  var box=$('deltaBox1'), c=state.draft;
+  if(!box||!c) return;
+  var priorList=findPatientPriorReports(c,state.editingId);
+  var dl=computePatientDelta(c,priorList);
+  if(!dl){
+    box.className='delta-box';
+    box.innerHTML='';
+    return;
+  }
+  var clsMap={escalation:'delta-esc',org_shift:'delta-shift',recurrent:'delta-rec',cleared:'delta-ok',new_pos:'delta-shift',stable:'delta-rec'};
+  box.className='delta-box show '+(clsMap[dl.kind]||'');
+  var chips='';
+  dl.escalations.forEach(function(e){
+    chips+='<span class="delta-chip s2r">&#9888; '+esc(e.drug.replace(/\s*\([^)]*\)/,''))+' '+e.from+' &rarr; '+e.to+'</span>';
+  });
+  dl.phenoGained.forEach(function(p){
+    chips+='<span class="delta-chip pheno">&#129516; New '+esc(p)+'</span>';
+  });
+  dl.improvements.forEach(function(im){
+    chips+='<span class="delta-chip r2s">&#10003; '+esc(im.drug.replace(/\s*\([^)]*\)/,''))+' '+im.from+' &rarr; '+im.to+'</span>';
+  });
+  if(dl.unchangedCount>0){
+    chips+='<span class="delta-chip">'+dl.unchangedCount+' unchanged</span>';
+  }
+  box.innerHTML=
+    '<div class="delta-hdr">'+
+      '<div class="delta-title"><span class="delta-badge">'+dl.badge+'</span> <span>'+esc(dl.headline)+'</span></div>'+
+      '<div style="display:flex;gap:6px;flex-wrap:wrap">'+
+        '<button type="button" class="mini go" data-act="addDeltaNote">+ Add Delta Note</button>'+
+        '<button type="button" class="mini sec" data-act="openDeltaModal" data-pid="'+esc(dl.prior.id)+'">Full Compare ('+dl.priorCount+')</button>'+
+      '</div>'+
+    '</div>'+
+    (chips?'<div class="delta-chips">'+chips+'</div>':'');
+}
+var deltaModalSelectedId=null;
+function openDeltaModal(priorId){
+  var c=state.draft;
+  var priorList=findPatientPriorReports(c,state.editingId);
+  if(!priorList.length){showToast('No previous reports found for this patient');return;}
+  deltaModalSelectedId=priorId||priorList[0].id;
+  renderDeltaModalContent();
+  $('deltaModalBackdrop').classList.add('open');
+}
+function renderDeltaModalContent(){
+  var c=state.draft;
+  var priorList=findPatientPriorReports(c,state.editingId);
+  var dl=computePatientDelta(c,priorList,deltaModalSelectedId);
+  if(!dl) return;
+  $('deltaModalSub').innerHTML='Comparing <b>'+esc(c.name||'Current Patient')+'</b> ('+esc(tname(c))+' &bull; '+(c.nogrowth?'No growth':esc(c.org||'Current'))+') against <b>'+esc(dl.dateStr)+'</b> ('+esc(dl.daysLabel)+')';
+  $('deltaPriorPills').innerHTML=priorList.slice(0,6).map(function(r){
+    var active=(r.id===dl.prior.id)?' active':'';
+    var orgLbl=r.nogrowth?'No growth':(r.org||'Positive');
+    return '<button type="button" class="delta-prior-pill'+active+'" data-dpid="'+esc(r.id)+'">'+esc(fmtReportDate(r.savedAt))+' &bull; '+esc(orgLbl)+'</button>';
+  }).join('');
+  var rowsHtml='';
+  if(dl.allRows.length){
+    rowsHtml='<table class="delta-tbl"><thead><tr><th>Antibiotic</th><th>Prior ('+esc(dl.dateStr)+')</th><th>Current</th><th>Delta Status</th></tr></thead><tbody>'+
+      dl.allRows.map(function(row){
+        var trCls=row.change==='esc'?'row-esc':(row.change==='imp'?'row-imp':'');
+        var stLbl=row.change==='esc'?'<b style="color:#BE123C">&#9888; Lost Sensitivity</b>':
+                  (row.change==='imp'?'<b style="color:#0F766E">&#10003; Regained Sensitivity</b>':
+                  (row.change==='same'?'<span style="color:#64748B">Unchanged</span>':
+                  (row.change==='new'?'<span style="color:#2563EB">Newly Tested</span>':'<span style="color:#94A3B8">Not Retested</span>')));
+        return '<tr class="'+trCls+'"><td><b>'+esc(row.drug)+'</b></td><td><b>'+esc(row.prev)+'</b></td><td><b>'+esc(row.cur)+'</b></td><td>'+stLbl+'</td></tr>';
+      }).join('')+'</tbody></table>';
+  }else{
+    rowsHtml='<div style="padding:12px;background:#F8FAFC;border-radius:8px;color:#475569;font-size:13px">'+esc(dl.headline)+'</div>';
+  }
+  $('deltaModalBody').innerHTML=rowsHtml;
+  $('deltaModalNotePreview').innerHTML='<b>Suggested Clinical Delta Note:</b><br>'+esc(dl.suggestedComment);
+  $('btnDeltaInsertNote').dataset.note=dl.suggestedComment;
+  $('btnDeltaCumPrint').dataset.pname=dl.prior.name;
+}
+if($('btnCloseDeltaModal')) $('btnCloseDeltaModal').addEventListener('click',function(){$('deltaModalBackdrop').classList.remove('open');});
+if($('btnDeltaDone')) $('btnDeltaDone').addEventListener('click',function(){$('deltaModalBackdrop').classList.remove('open');});
+if($('deltaModalBackdrop')) $('deltaModalBackdrop').addEventListener('click',function(e){if(e.target===$('deltaModalBackdrop')) $('deltaModalBackdrop').classList.remove('open');});
+if($('deltaPriorPills')) $('deltaPriorPills').addEventListener('click',function(e){
+  var b=e.target.closest('button[data-dpid]'); if(!b) return;
+  deltaModalSelectedId=b.dataset.dpid;
+  renderDeltaModalContent();
+});
+if($('btnDeltaInsertNote')) $('btnDeltaInsertNote').addEventListener('click',function(){
+  insertDeltaNoteIntoDraft(this.dataset.note||'');
+  $('deltaModalBackdrop').classList.remove('open');
+});
+if($('btnDeltaCumPrint')) $('btnDeltaCumPrint').addEventListener('click',function(){
+  var pn=this.dataset.pname;
+  $('deltaModalBackdrop').classList.remove('open');
+  if(pn) openCumulativeHistory(pn);
+});
+
 /* ---------------- Auto-Resistance Phenotype Detector (#1) ---------------- */
 var ENTERO_LIST=['escherichia','klebsiella','proteus','enterobacter','serratia','citrobacter','morganella','providencia','salmonella','shigella'];
 function detectPhenotypes(orgName,abxMap,customArr,curNote){
@@ -5509,7 +5940,16 @@ function renderIntelDockPills(){
     '<button type="button" class="dock-pill '+(phenoN?'teal':'')+'" data-act="focusDockBox" data-target="phenoBox1">'+(phenoN?('Phenotype ('+phenoN+')'):'Phenotype: --')+'</button>'+
     '<button type="button" class="dock-pill '+(safeN?'pink':'ok')+'" data-act="focusDockBox" data-target="safetyBox1">'+(safeN?('Safety ('+safeN+')'):'Safety: OK')+'</button>'+
     '<button type="button" class="dock-pill '+(clsiN?'purple':'ok')+'" data-act="focusDockBox" data-target="irBox1">'+(clsiN?('CLSI Alerts ('+clsiN+')'):'CLSI: OK')+'</button>'+
-    '<button type="button" class="dock-pill '+(cascN?'indigo':(cascOn?'ok':''))+'" data-act="focusDockBox" data-target="cascadeBox1">'+(!cascOn?'Cascade: OFF':(cascN?('Cascade: '+cascN+' Hidden'):'Cascade: 0'))+'</button>';
+    '<button type="button" class="dock-pill '+(cascN?'indigo':(cascOn?'ok':''))+'" data-act="focusDockBox" data-target="cascadeBox1">'+(!cascOn?'Cascade: OFF':(cascN?('Cascade: '+cascN+' Hidden'):'Cascade: 0'))+'</button>'+
+    (function(){
+      var dl=computePatientDelta(c,findPatientPriorReports(c,state.editingId));
+      if(!dl) return '<button type="button" class="dock-pill" data-act="focusDockBox" data-target="deltaBox1">Delta: New Pt</button>';
+      if(dl.kind==='escalation') return '<button type="button" class="dock-pill rose" data-act="focusDockBox" data-target="deltaBox1">Delta: S&rarr;R ('+(dl.escalations.length+(dl.phenoGained.length?1:0))+')</button>';
+      if(dl.kind==='org_shift') return '<button type="button" class="dock-pill amber" data-act="focusDockBox" data-target="deltaBox1">Delta: Org Shift</button>';
+      if(dl.kind==='recurrent') return '<button type="button" class="dock-pill blue" data-act="focusDockBox" data-target="deltaBox1">Delta: Recurrent ('+dl.priorCount+')</button>';
+      if(dl.kind==='cleared') return '<button type="button" class="dock-pill ok" data-act="focusDockBox" data-target="deltaBox1">Delta: Cleared</button>';
+      return '<button type="button" class="dock-pill teal" data-act="focusDockBox" data-target="deltaBox1">Delta: '+dl.priorCount+' Prior</button>';
+    })();
   var dp=$('diskPanelBox');
   if(dp) dp.style.display=(state.showDiskPanel!==false)?'block':'none';
   updateStickyBarSummary();
@@ -5599,7 +6039,7 @@ document.addEventListener('keydown',function(e){
     var nv=(k==='Backspace'||k==='0')?'':ku;
     if(isC) c.custom[+row.dataset.ci].r=nv; else if(nv) c.abx[lab]=nv; else delete c.abx[lab];
     row.querySelectorAll('.sir button').forEach(function(btn){btn.classList.toggle('on',btn.dataset.r===nv);});
-    save(); updateActiveSum(false); renderIntrinsicWarnings(); renderCrossResistanceWarnings(); renderPhenotypeSuggestions(); renderSafetySummary(); renderDiskPanelRecommender(); renderContamDetector(); renderCriticalAlert(); renderCascadeSummary(); renderIntelDockPills();
+    save(); updateActiveSum(false); renderIntrinsicWarnings(); renderCrossResistanceWarnings(); renderPhenotypeSuggestions(); renderSafetySummary(); renderDiskPanelRecommender(); renderContamDetector(); renderCriticalAlert(); renderCascadeSummary(); renderPatientDelta(); renderIntelDockPills();
     if(nv&&state.kbIndex<rows.length-1) state.kbIndex++;
     highlightKbRow();
   }
@@ -8319,6 +8759,226 @@ if($('hoPrint')) $('hoPrint').addEventListener('click',function(){
 // Keep badge fresh on load and periodically
 refreshHandoverBadge();
 setInterval(refreshHandoverBadge,15000);
+
+/* ---------------- Media Prep Studio (Merged Designs 2 + 3 + 4 — Verified Oxoid/HiMedia Weights) ---------------- */
+var MEDIA_FORMULAS=[
+  {id:'blood',name:'Blood Agar (+5% Blood)',short:'Blood Agar',gl:40.0,ml:20,blood:true,color:'#B91C1C',sub:'40.0 g/L + 5% Blood',hint:'Oxoid CM0055/CM0271: 40.0 g/L (Columbia: 39.0 g/L) • Autoclave 121°C / 15 min • Cool to 45–50°C, add 5% sterile blood'},
+  {id:'mac',name:'MacConkey Agar',short:'MacConkey',gl:51.5,ml:20,blood:false,color:'#DB2777',sub:'51.5 g/L • 20 mL',hint:'Oxoid CM0115 No.3: 51.5 g/L (HiMedia M081: 49.5 g/L) • Autoclave 121°C / 15 min • Pour at 50°C (pH 7.1)'},
+  {id:'cled',name:'CLED Agar',short:'CLED Agar',gl:36.2,ml:20,blood:false,color:'#0D9488',sub:'36.2 g/L • 20 mL',hint:'Oxoid CM0301 / HiMedia M792: 36.2 g/L • Autoclave 121°C / 15 min • Urine quantitative plates (pH 7.3)'},
+  {id:'mha',name:'Mueller-Hinton Agar (MHA)',short:'Mueller-Hinton',gl:38.0,ml:25,blood:false,color:'#D97706',sub:'38.0 g/L • 25 mL',hint:'Oxoid CM0337 / HiMedia M173: 38.0 g/L • Autoclave 121°C / 15 min • Pour 25 mL/plate for 4 mm CLSI M02 depth'},
+  {id:'choc',name:'Chocolate Agar',short:'Chocolate',gl:40.0,ml:20,blood:true,color:'#78350F',sub:'40.0 g/L + 75–80°C',hint:'Blood Agar Base: 40.0 g/L (Columbia: 39.0 g/L) • Autoclave base • Add 5% blood & heat gently at 75–80°C for 10 min'},
+  {id:'sda',name:'Sabouraud Dextrose (SDA)',short:'SDA Fungal',gl:65.0,ml:20,blood:false,color:'#CA8A04',sub:'65.0 g/L • 20 mL',hint:'Oxoid CM0041 / HiMedia M063: 65.0 g/L • Autoclave 121°C / 15 min • Fungal culture (pH 5.6)'},
+  {id:'xld',name:'XLD Agar',short:'XLD Agar',gl:53.0,ml:20,blood:false,color:'#DC2626',sub:'53.0 g/L • Boil only',hint:'Oxoid CM0469: 53.0 g/L (HiMedia M031: 56.7 g/L) • DO NOT AUTOCLAVE • Boil gently with agitation, cool to 50°C'},
+  {id:'ss',name:'SS Agar (Salmonella-Shigella)',short:'SS Agar',gl:63.0,ml:20,blood:false,color:'#E11D48',sub:'63.0 g/L • Boil only',hint:'Oxoid CM0099 / HiMedia M108: 63.0 g/L • DO NOT AUTOCLAVE • Boil gently with agitation, cool to 50°C'},
+  {id:'na',name:'Nutrient Agar',short:'Nutrient Agar',gl:28.0,ml:20,blood:false,color:'#EAB308',sub:'28.0 g/L • 20 mL',hint:'Oxoid CM0003 / HiMedia M001: 28.0 g/L • Autoclave 121°C / 15 min • General purpose (pH 7.4)'},
+  {id:'bhi',name:'BHI Broth (Tubes/Bottles)',short:'BHI Broth',gl:37.0,ml:10,blood:false,color:'#2563EB',sub:'37.0 g/L • 10 mL',hint:'Oxoid CM1135 / HiMedia M210: 37.0 g/L • Autoclave 121°C / 15 min • Dispense 10 mL/tube or 50 mL/bottle'}
+];
+
+var mpActiveIdx=0;
+var mpBatch=[];
+var mpAcSec=900, mpAcInt=null;
+
+function mpTodayBatchCode(){
+  var d=new Date();
+  var yy=String(d.getFullYear()).slice(-2);
+  var mm=('0'+(d.getMonth()+1)).slice(-2);
+  var dd=('0'+d.getDate()).slice(-2);
+  return 'M-'+yy+mm+dd;
+}
+function mpFlaskFor(wat){
+  if(wat<=300) return '500 mL';
+  if(wat<=750) return '1 L';
+  if(wat<=1500) return '2 L';
+  return Math.ceil(wat/800)+'x 1 L';
+}
+function mpUpdateLive(){
+  var m=MEDIA_FORMULAS[mpActiveIdx]||MEDIA_FORMULAS[0];
+  var pl=Math.max(1,parseInt($('mpPlNum').value,10)||40);
+  var gl=Math.max(0.1,parseFloat($('mpInGL').value)||m.gl);
+  var ml=Math.max(1,parseInt($('mpInML').value,10)||m.ml);
+  var wat=pl*ml;
+  var pow=(gl*wat/1000);
+  var sup=m.blood?Math.round(wat*0.05):0;
+  $('mpPlVal').textContent=pl;
+  $('mpOutPow').textContent=pow.toFixed(1)+' g';
+  $('mpOutWat').textContent=wat+' mL';
+  $('mpOutSup').textContent=m.blood?(sup+' mL'):'None';
+  $('mpOutFlk').textContent=mpFlaskFor(wat)+' Flask';
+}
+function mpRenderBatch(){
+  var tb=$('mpBatchBody');
+  var totEl=$('mpBatchTotals');
+  var bdg=$('badgeMediaPrep');
+  if(bdg){
+    if(mpBatch.length){bdg.textContent=mpBatch.length; bdg.style.display='inline-flex';}
+    else bdg.style.display='none';
+  }
+  if(!tb) return;
+  if(!mpBatch.length){
+    tb.innerHTML='<tr><td colspan="7" style="text-align:center;color:#64748B;padding:16px;font-style:italic">Pick a media above and click <b>+ Add to Batch</b> to build today\'s morning prep sheet.</td></tr>';
+    totEl.textContent='No media added to today\'s batch yet.';
+    return;
+  }
+  var totP=0, totW=0, totB=0;
+  tb.innerHTML=mpBatch.map(function(b,i){
+    var w=b.plates*b.ml, p=(b.gl*w/1000).toFixed(1), bl=b.blood?Math.round(w*0.05):0;
+    totP+=b.plates; totW+=w; totB+=bl;
+    return '<tr>'+
+      '<td><b>'+esc(b.name)+'</b><div style="font-size:10px;color:#64748B">'+b.gl+' g/L &bull; '+b.ml+' mL/u</div></td>'+
+      '<td><input type="number" min="1" value="'+b.plates+'" data-mpbidx="'+i+'" class="mp-bqty"></td>'+
+      '<td><b>'+p+' g</b></td>'+
+      '<td>'+w+' mL</td>'+
+      '<td>'+(bl?(bl+' mL'):'--')+'</td>'+
+      '<td>'+mpFlaskFor(w)+'</td>'+
+      '<td><button type="button" class="mini danger-btn" data-mpdel="'+i+'">&times;</button></td>'+
+    '</tr>';
+  }).join('');
+  totEl.innerHTML='Total Batch: '+totP+' Units &bull; '+totW.toLocaleString()+' mL Water'+(totB?(' &bull; '+totB+' mL Blood'):'');
+}
+function renderMediaPrep(){
+  var grid=$('mpTileGrid');
+  if(!grid) return;
+  if($('mpBatchCode')) $('mpBatchCode').textContent='Batch #'+mpTodayBatchCode();
+  grid.innerHTML=MEDIA_FORMULAS.map(function(m,idx){
+    return '<button type="button" class="mp-tile'+(idx===mpActiveIdx?' on':'')+'" data-mpidx="'+idx+'">'+
+      '<span class="mp-dot" style="background:'+m.color+'"></span>'+
+      '<div><b>'+esc(m.short)+'</b><span>'+esc(m.sub)+'</span></div>'+
+    '</button>';
+  }).join('');
+  var cur=MEDIA_FORMULAS[mpActiveIdx];
+  $('mpActiveHint').textContent=cur.hint;
+  $('mpInGL').value=cur.gl;
+  $('mpInML').value=cur.ml;
+  mpUpdateLive();
+  mpRenderBatch();
+}
+
+if($('mpTileGrid')){
+  $('mpTileGrid').addEventListener('click',function(e){
+    var b=e.target.closest('[data-mpidx]');
+    if(!b) return;
+    mpActiveIdx=+b.dataset.mpidx;
+    renderMediaPrep();
+  });
+}
+if($('mpPlRange')){
+  $('mpPlRange').addEventListener('input',function(){
+    $('mpPlNum').value=$('mpPlRange').value;
+    mpUpdateLive();
+  });
+}
+if($('mpPlNum')){
+  $('mpPlNum').addEventListener('input',function(){
+    var v=Math.max(1,Math.min(200,parseInt($('mpPlNum').value,10)||1));
+    $('mpPlRange').value=v;
+    mpUpdateLive();
+  });
+}
+['mpInGL','mpInML'].forEach(function(id){if($(id)) $(id).addEventListener('input',mpUpdateLive);});
+
+if($('mpBtnAddBatch')){
+  $('mpBtnAddBatch').addEventListener('click',function(){
+    var m=MEDIA_FORMULAS[mpActiveIdx];
+    var pl=Math.max(1,parseInt($('mpPlNum').value,10)||40);
+    var gl=Math.max(0.1,parseFloat($('mpInGL').value)||m.gl);
+    var ml=Math.max(1,parseInt($('mpInML').value,10)||m.ml);
+    mpBatch.push({name:m.name,plates:pl,gl:gl,ml:ml,blood:m.blood});
+    mpRenderBatch();
+    showToast('Added '+pl+'x '+m.short+' to morning batch');
+  });
+}
+if($('mpBatchBody')){
+  $('mpBatchBody').addEventListener('input',function(e){
+    if(e.target.classList.contains('mp-bqty')){
+      var idx=+e.target.dataset.mpbidx;
+      if(mpBatch[idx]){mpBatch[idx].plates=Math.max(1,parseInt(e.target.value,10)||1); mpRenderBatch();}
+    }
+  });
+  $('mpBatchBody').addEventListener('click',function(e){
+    var b=e.target.closest('[data-mpdel]');
+    if(!b) return;
+    mpBatch.splice(+b.dataset.mpdel,1);
+    mpRenderBatch();
+  });
+}
+if($('mpBtnClearBatch')){
+  $('mpBtnClearBatch').addEventListener('click',function(){
+    if(!mpBatch.length) return;
+    mpBatch=[];
+    mpRenderBatch();
+    showToast('Batch list cleared');
+  });
+}
+if($('mpBtnAddStock')){
+  $('mpBtnAddStock').addEventListener('click',function(){
+    if(!mpBatch.length){showToast('Add at least one media to the batch first');return;}
+    var lot=mpTodayBatchCode();
+    var expDate=new Date(Date.now()+14*86400000).toISOString().slice(0,10);
+    var added=0;
+    mpBatch.forEach(function(b){
+      var item={id:uid(),name:b.name,cat:'Agar Media',qty:b.plates,min:10,lot:lot,exp:expDate};
+      stampSyncRecord(item);
+      state.inventory.unshift(item);
+      added++;
+    });
+    save();
+    renderInventory();
+    showToast('Added '+added+' media batch(es) to Disks & Media Stock (Lot '+lot+')');
+  });
+}
+if($('mpBtnPrintBatch')){
+  $('mpBtnPrintBatch').addEventListener('click',function(){
+    if(!mpBatch.length){showToast('Add at least one media to print the batch sheet');return;}
+    var lot=mpTodayBatchCode();
+    var labName=(state.branding&&state.branding.name)?state.branding.name:'Micro Lab';
+    var totP=0, totW=0, totB=0;
+    var rows=mpBatch.map(function(b){
+      var w=b.plates*b.ml, p=(b.gl*w/1000).toFixed(1), bl=b.blood?Math.round(w*0.05):0;
+      totP+=b.plates; totW+=w; totB+=bl;
+      return '<tr><td><b>'+esc(b.name)+'</b> ('+b.gl+' g/L)</td><td>'+b.plates+'</td><td><b>'+p+' g</b></td><td>'+w+' mL</td><td>'+(bl?(bl+' mL'):'--')+'</td><td>'+mpFlaskFor(w)+'</td></tr>';
+    }).join('');
+    var w=window.open('','_blank','width=820,height=900');
+    if(!w){showToast('Allow pop-ups to print batch sheet');return;}
+    w.document.write('<!DOCTYPE html><html><head><meta charset="utf-8"><title>Media Prep Batch #'+lot+'</title><style>body{font-family:Segoe UI,Arial,sans-serif;padding:26px;color:#0F172A}h2{margin:0 0 4px;color:#0B1F3A}table{width:100%;border-collapse:collapse;margin-top:14px;font-size:13px}th{background:#0B1F3A;color:#fff;padding:8px;text-align:left}td{padding:8px;border:1px solid #CBD5E1}.tot{margin-top:12px;padding:10px;background:#ECFDF5;border:1px solid #86EFAC;font-weight:800}</style></head><body><h2>'+esc(labName)+' — Media Prep Batch Sheet</h2><div>Batch Lot: <b>'+lot+'</b> &bull; Date: '+new Date().toLocaleDateString('en-GB')+'</div><table><tr><th>Media</th><th>Plates</th><th>Powder (g)</th><th>Distilled Water</th><th>5% Blood</th><th>Flask</th></tr>'+rows+'</table><div class="tot">Totals: '+totP+' Plates &bull; '+totW.toLocaleString()+' mL Distilled Water'+(totB?(' &bull; '+totB+' mL Sterile Blood'):'')+'</div><p style="margin-top:18px;font-size:12px">Prepared By: _______________________ &nbsp;&nbsp; Sterility QC (24h @ 37&deg;C): [ ] Pass &nbsp; [ ] Fail</p><script>window.onload=function(){window.print();};<\/script></body></html>');
+    w.document.close();
+  });
+}
+
+document.querySelectorAll('.mp-chk').forEach(function(chk){
+  chk.addEventListener('change',function(){chk.closest('.mp-step').classList.toggle('done',chk.checked);});
+});
+function mpFmtAc(){
+  var m=Math.floor(mpAcSec/60), s=mpAcSec%60;
+  if($('mpAcTimer')) $('mpAcTimer').textContent=(m<10?'0':'')+m+':'+(s<10?'0':'')+s;
+}
+if($('mpBtnAcStart')){
+  $('mpBtnAcStart').addEventListener('click',function(){
+    if(mpAcInt){
+      clearInterval(mpAcInt); mpAcInt=null;
+      $('mpBtnAcStart').innerHTML='&#9201; Resume';
+      return;
+    }
+    if(mpAcSec<=0) mpAcSec=900;
+    $('mpBtnAcStart').innerHTML='&#9208; Pause';
+    mpAcInt=setInterval(function(){
+      if(mpAcSec>0) mpAcSec--;
+      mpFmtAc();
+      if(mpAcSec===0){
+        clearInterval(mpAcInt); mpAcInt=null;
+        $('mpBtnAcStart').innerHTML='&#10003; Done!';
+        if(state.soundEnabled && typeof playAlertChime==='function') playAlertChime();
+        showToast('Autoclave 15-min cycle complete! Cool to 45–50°C before pouring.');
+      }
+    },1000);
+  });
+}
+if($('mpBtnAcReset')){
+  $('mpBtnAcReset').addEventListener('click',function(){
+    if(mpAcInt){clearInterval(mpAcInt); mpAcInt=null;}
+    mpAcSec=900; mpFmtAc();
+    if($('mpBtnAcStart')) $('mpBtnAcStart').innerHTML='&#9201; Start 15m';
+  });
+}
 
 })();
 </script>
