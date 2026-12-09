@@ -1204,83 +1204,44 @@
   /* ---------- Reception Delivery Desk Overrides ---------- */
   body{background:#F1F5F9}
   .desk-shell{max-width:980px;margin:0 auto;padding:16px 14px 48px}
+  @keyframes deskPulseGreen{0%{box-shadow:0 0 0 0 rgba(16,185,129,.52)}70%{box-shadow:0 0 0 7px rgba(16,185,129,0)}100%{box-shadow:0 0 0 0 rgba(16,185,129,0)}}
+  @keyframes deskSpin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
   .desk-hdr{
-    background:linear-gradient(135deg,#0F2942 0%,#1E3A5F 100%);
-    color:#fff;border-radius:16px;padding:16px 18px;margin-bottom:14px;
-    display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
-    box-shadow:0 8px 24px rgba(15,41,66,.16);
+    background:#fff;border:1px solid #E2E8F0;border-top:4px solid #0F2942;
+    border-radius:16px;padding:13px 15px 11px;margin-bottom:13px;
+    box-shadow:0 6px 20px rgba(15,23,42,.07);
   }
-  .desk-brand{display:flex;align-items:center;gap:12px}
-  .desk-title{font-size:19px;font-weight:800;letter-spacing:-.2px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-  .desk-role-pill{
-    font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px;
-    background:rgba(56,189,248,.18);border:1px solid rgba(125,211,252,.38);color:#BAE6FD;
+  .desk-hdr-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .desk-brand{display:flex;align-items:center;gap:10px}
+  .desk-title{font-size:18px;font-weight:800;color:#0F2942;line-height:1.15;letter-spacing:-.2px}
+  .desk-role{font-size:10.5px;font-weight:800;color:#0284C7;letter-spacing:.35px;margin-top:2px;text-transform:uppercase}
+  .desk-cloud-btn{
+    display:inline-flex;align-items:center;gap:8px;border:1.5px solid #6EE7B7;
+    background:#ECFDF5;color:#065F46;border-radius:999px;padding:5px 12px 5px 6px;
+    cursor:pointer;font-family:inherit;font-size:12px;font-weight:800;
+    box-shadow:0 2px 9px rgba(16,185,129,.16);transition:transform .12s,background .15s;
+    white-space:nowrap;
   }
-  .desk-sub{font-size:12px;color:#CBD5E1;margin-top:2px}
-  .desk-credit{
-    margin-top:5px;display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;
-    font-size:11.5px;font-weight:700;color:#FEF08A;
-    background:rgba(255,255,255,.10);border:1px solid rgba(254,240,138,.28);
-    padding:3px 10px;border-radius:999px;
+  .desk-cloud-btn:hover{background:#D1FAE5}
+  .desk-cloud-btn:active{transform:scale(.97)}
+  .desk-cloud-btn.busy{border-color:#FCD34D;background:#FFFBEB;color:#92400E}
+  .desk-cloud-btn.busy .desk-cloud-ico{background:#D97706;animation:none}
+  .desk-cloud-btn.busy .desk-cloud-ico svg{animation:deskSpin .9s linear infinite}
+  .desk-cloud-btn.err{border-color:#FCA5A5;background:#FEF2F2;color:#991B1B}
+  .desk-cloud-btn.err .desk-cloud-ico{background:#DC2626;animation:none}
+  .desk-cloud-ico{
+    width:29px;height:29px;border-radius:50%;background:#10B981;color:#fff;
+    display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;
+    animation:deskPulseGreen 2.2s infinite;
   }
-  .desk-credit a{color:#fff;text-decoration:none;font-weight:800}
-  .desk-pickup-box{
-    display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
-    padding:8px 11px;border-radius:10px;font-size:12px;font-weight:800;
+  .desk-credit-bar{
+    margin-top:10px;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:10px;
+    padding:6px 11px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
+    font-size:11.5px;color:#334155;font-weight:700;
   }
-  .desk-pickup-box.ready{background:#ECFDF5;border:1px solid #A7F3D0;color:#065F46}
-  .desk-pickup-box.ast{background:#F5F3FF;border:1px solid #DDD6FE;border-left:4px solid #7C3AED;color:#4C1D95}
-  .desk-pickup-box.inc{background:#EFF6FF;border:1px solid #BFDBFE;border-left:4px solid #2563EB;color:#1E40AF}
-  .desk-pickup-box.await{background:#FFFBEB;border:1px solid #FDE68A;border-left:4px solid #D97706;color:#92400E}
-  .desk-pickup-box.over{background:#FEF2F2;border:1px solid #FECACA;border-left:4px solid #DC2626;color:#991B1B}
-  .desk-ast-note{font-size:11.2px;font-weight:700;opacity:.92}
-  /* Read-Only Blood Culture 3-Stage Subculture Schedule on Reception Desk */
-  .bc-box{background:#F8FAFC;border:1px solid #CBD5E1;border-radius:11px;padding:9px 10px}
-  .bc-box-hdr{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-bottom:7px;font-size:11.5px;font-weight:800;color:#0F2942}
-  .bc-track{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
-  .bc-node{
-    display:flex;flex-direction:column;align-items:center;text-align:center;
-    background:#fff;border:1.5px solid #E2E8F0;border-radius:10px;
-    padding:7px 4px 6px;cursor:default;
-  }
-  .bc-node.active{border-color:#2563EB;background:#EFF6FF}
-  .bc-node.due{border-color:#DC2626;background:#FEF2F2}
-  .bc-node.plated{border-color:#D97706;background:#FFFBEB}
-  .bc-node.ng{border-color:#10B981;background:#ECFDF5}
-  .bc-node.pos{border-color:#7C3AED;background:#F5F3FF}
-  .bc-circle{
-    width:24px;height:24px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;
-    font-size:11.5px;font-weight:800;border:2px solid #CBD5E1;background:#F8FAFC;color:#64748B;margin-bottom:3px;
-  }
-  .bc-node.active .bc-circle{border-color:#2563EB;background:#2563EB;color:#fff}
-  .bc-node.due .bc-circle{border-color:#DC2626;background:#DC2626;color:#fff}
-  .bc-node.plated .bc-circle{border-color:#D97706;background:#D97706;color:#fff}
-  .bc-node.ng .bc-circle{border-color:#10B981;background:#10B981;color:#fff}
-  .bc-node.pos .bc-circle{border-color:#7C3AED;background:#7C3AED;color:#fff}
-  .bc-title{font-size:10.8px;font-weight:800;color:#0F172A;line-height:1.15}
-  .bc-date{font-size:9.5px;font-weight:700;color:#64748B;margin-top:2px;line-height:1.15}
-  .bc-status{
-    margin-top:4px;font-size:9.5px;font-weight:800;padding:2px 6px;border-radius:999px;
-    background:#F1F5F9;color:#475569;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
-  }
-  .bc-node.active .bc-status{background:#DBEAFE;color:#1D4ED8}
-  .bc-node.due .bc-status{background:#FEE2E2;color:#B91C1C}
-  .bc-node.plated .bc-status{background:#FEF3C7;color:#92400E}
-  .bc-node.ng .bc-status{background:#D1FAE5;color:#065F46}
-  .bc-node.pos .bc-status{background:#EDE9FE;color:#5B21B6}
-  .desk-hdr-acts{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-  .desk-sync-pill{
-    display:inline-flex;align-items:center;white-space:nowrap;
-    font-size:11.5px;font-weight:700;padding:5px 11px;border-radius:999px;
-    background:rgba(16,185,129,.16);border:1px solid rgba(52,211,153,.38);color:#A7F3D0;
-  }
-  .desk-sync-pill.busy{background:rgba(245,158,11,.18);border-color:rgba(251,191,36,.4);color:#FDE68A}
-  .desk-sync-pill.err{background:rgba(239,68,68,.18);border-color:rgba(248,113,113,.4);color:#FECACA}
-  .desk-refresh-btn{
-    border:1px solid rgba(255,255,255,.26);background:rgba(255,255,255,.12);color:#fff;
-    border-radius:9px;padding:6px 12px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit;
-  }
-  .desk-refresh-btn:hover{background:rgba(255,255,255,.22)}
+  .desk-credit-bar b{color:#0F2942}
+  .desk-credit-bar a{color:#059669;font-weight:800;text-decoration:none}
+  .desk-credit-bar a:hover{text-decoration:underline}
   .desk-bar{
     background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;
     margin-bottom:12px;box-shadow:0 2px 10px rgba(15,23,42,.04);
@@ -1348,25 +1309,32 @@
 <body>
 <div class="desk-shell" id="deskShell">
   <header class="desk-hdr">
-    <div class="desk-brand">
-      <svg width="40" height="40" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-        <circle cx="32" cy="32" r="30" fill="#0B1F33" stroke="#38BDF8" stroke-width="2.5"/>
-        <circle cx="32" cy="32" r="22" fill="#132F4C" stroke="#22D3EE" stroke-width="1.4" stroke-dasharray="4 3"/>
-        <ellipse cx="26" cy="27" rx="7" ry="3.6" transform="rotate(-28 26 27)" fill="#34D399"/>
-        <circle cx="39" cy="25" r="3.4" fill="#38BDF8"/>
-        <circle cx="43" cy="31" r="2.7" fill="#38BDF8"/>
-        <circle cx="36" cy="32" r="2.5" fill="#A78BFA"/>
-        <ellipse cx="29" cy="40" rx="6" ry="2.8" transform="rotate(20 29 40)" fill="#FBBF24"/>
-      </svg>
-      <div>
-        <div class="desk-title">Micro Lab <span class="desk-role-pill">Reception Delivery Desk</span></div>
-        <div class="desk-sub">Track Case Status &bull; Edit Patient Name / Age Only &bull; Download PDF &amp; PNG</div>
-        <div class="desk-credit">Designed &amp; Developed by Dr. Ahmed Saleh &bull; <a href="tel:01150045554">&#128222; 01150045554</a></div>
+    <div class="desk-hdr-top">
+      <div class="desk-brand">
+        <svg width="38" height="38" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <circle cx="32" cy="32" r="30" fill="#0B1F33" stroke="#38BDF8" stroke-width="2.5"/>
+          <circle cx="32" cy="32" r="22" fill="#132F4C" stroke="#22D3EE" stroke-width="1.4" stroke-dasharray="4 3"/>
+          <ellipse cx="26" cy="27" rx="7" ry="3.6" transform="rotate(-28 26 27)" fill="#34D399"/>
+          <circle cx="39" cy="25" r="3.4" fill="#38BDF8"/>
+          <circle cx="43" cy="31" r="2.7" fill="#38BDF8"/>
+          <circle cx="36" cy="32" r="2.5" fill="#A78BFA"/>
+          <ellipse cx="29" cy="40" rx="6" ry="2.8" transform="rotate(20 29 40)" fill="#FBBF24"/>
+        </svg>
+        <div>
+          <div class="desk-title">Micro Lab</div>
+          <div class="desk-role">Reception Delivery Desk</div>
+        </div>
       </div>
+      <button type="button" class="desk-cloud-btn" id="btnDeskRefresh" title="Cloud Sync — Tap to Refresh">
+        <span class="desk-cloud-ico">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/><path d="m9.5 14.5 2 2 4-4"/></svg>
+        </span>
+        <span id="deskSyncPill">Cloud &bull; Syncing</span>
+      </button>
     </div>
-    <div class="desk-hdr-acts">
-      <span class="desk-sync-pill" id="deskSyncPill">Cloud: Connecting...</span>
-      <button type="button" class="desk-refresh-btn" id="btnDeskRefresh">&#8635; Refresh</button>
+    <div class="desk-credit-bar">
+      <span>Designed &amp; Developed by <b>Dr. Ahmed Saleh</b></span>
+      <a href="tel:01150045554">&#128222; 01150045554</a>
     </div>
   </header>
 
@@ -2839,9 +2807,10 @@ async function fbPatchDocNameAge(kind,obj){
 }
 
 function setSyncStatus(mode,txt){
-  var pill=$('deskSyncPill'); if(!pill) return;
-  pill.className='desk-sync-pill'+(mode==='busy'?' busy':(mode==='err'?' err':''));
-  pill.textContent=txt;
+  var btn=$('btnDeskRefresh');
+  var pill=$('deskSyncPill');
+  if(btn) btn.className='desk-cloud-btn'+(mode==='busy'?' busy':(mode==='err'?' err':''));
+  if(pill) pill.textContent=txt;
 }
 function saveDeskCache(){
   try{localStorage.setItem(DESK_CACHE_KEY,JSON.stringify({registered:state.registered,savedReports:state.savedReports}));}catch(e){}
@@ -2903,7 +2872,7 @@ async function syncDeskData(manual){
     refreshBranchOptions();
     renderDeskList();
     var total=buildUnifiedItems().length;
-    setSyncStatus('ok','Cloud: Synced ('+total+')');
+    setSyncStatus('ok','Cloud • '+total);
     if(manual) showToast('Synced '+total+' case(s) from Cloud');
   }catch(err){
     setSyncStatus('err','Sync Error');
@@ -2986,55 +2955,60 @@ function getFilteredDeskItems(){
 }
 
 function getEffectiveDueAt(reg){
-  if(!reg||!reg.cultured) return null;
-  var baseDue=reg.dueAt||(reg.culturedAt?(reg.culturedAt+48*3600*1000):null);
-  if(reg.read24Status==='pos'){
-    var astBase=reg.read24At?(reg.read24At+24*3600*1000):(baseDue?(baseDue+24*3600*1000):null);
-    if(baseDue&&astBase) return Math.max(baseDue,astBase);
-    return astBase||baseDue;
+  if(!reg) return null;
+  var baseStart=reg.regAt||reg.culturedAt||null;
+  if(!baseStart) return null;
+  var isBc=isBloodItem(reg);
+  var stdDays=isBc?10:3;
+  var dueMs=baseStart+(stdDays*24*3600*1000);
+  if(!isBc&&reg.read24Status==='pos'&&reg.read24At){
+    var astDue=reg.read24At+(24*3600*1000);
+    if(astDue>dueMs) dueMs=astDue;
   }
-  return baseDue;
+  return dueMs;
 }
 function buildElapsedBadgesHTML(reg,rep,now){
   if(rep){
-    var turnStr=(reg&&reg.culturedAt&&rep.savedAt&&rep.savedAt>reg.culturedAt)?(' &bull; Turnaround: '+esc(fmtElapsed(rep.savedAt-reg.culturedAt))):'';
+    var turnStr=(reg&&reg.regAt&&rep.savedAt&&rep.savedAt>reg.regAt)?(' &bull; Total: '+esc(fmtElapsed(rep.savedAt-reg.regAt))):'';
     return '<div class="desk-pickup-box ready">'+
       '<span>&#10003; Result Ready for Pickup Now</span>'+
       '<span class="desk-ast-note">'+esc(fmtDateTime(rep.savedAt))+turnStr+'</span>'+
     '</div>';
   }
   if(!reg) return '';
-  if(!reg.cultured||!reg.culturedAt){
-    var regElap=reg.regAt?(now-reg.regAt):0;
-    return '<div class="desk-pickup-box await">'+
-      '<span>&#9203; Awaiting Culture &mdash; 48h countdown starts once plated</span>'+
-      '<span class="desk-ast-note">Registered '+esc(fmtElapsed(regElap))+' ago &bull; Sensitivity: Not started</span>'+
-    '</div>';
-  }
-  var elap=now-reg.culturedAt;
+  var isBc=isBloodItem(reg);
   var effDue=getEffectiveDueAt(reg);
   var rem=effDue?(effDue-now):null;
+  var regElap=reg.regAt?(now-reg.regAt):0;
+  var cultElap=(reg.cultured&&reg.culturedAt)?(now-reg.culturedAt):null;
   var isAst=(reg.read24Status==='pos');
   var isNeg24=(reg.read24Status==='neg');
-  var boxCls=(rem!==null&&rem<=0)?'over':(isAst?'ast':'inc');
+  var dayLbl=isBc?'Day 10':'Day 3';
+  var boxCls=(rem!==null&&rem<=0)?'over':(!reg.cultured?'await':(isAst?'ast':'inc'));
 
   var pickupTxt='';
-  if(rem===null) pickupTxt='&#9201; In Incubator ('+esc(fmtElapsed(elap))+' elapsed)';
-  else if(rem<=0) pickupTxt='&#9888; Expected Pickup Overdue by '+esc(fmtElapsed(-rem))+' (Check with Lab)';
-  else pickupTxt='&#8987; Time Remaining to Result: <b>'+esc(fmtElapsed(rem))+'</b> (Est. '+esc(fmtDateTime(effDue))+')';
+  if(rem===null) pickupTxt='&#9201; In Progress ('+dayLbl+' pickup)';
+  else if(rem<=0) pickupTxt='&#9888; Pickup Due ('+dayLbl+') &mdash; Overdue by '+esc(fmtElapsed(-rem));
+  else pickupTxt='&#8987; Pickup ('+dayLbl+') in <b>'+esc(fmtElapsed(rem))+'</b> &bull; '+esc(fmtDateTime(effDue));
+
+  var rightTxt=cultElap!==null
+    ?((isBc?'Incubating ':'Cultured ')+esc(fmtElapsed(cultElap))+' ago')
+    :('Registered '+esc(fmtElapsed(regElap))+' ago');
 
   var sensBadge='';
-  if(isAst){
+  if(!reg.cultured){
+    sensBadge='<span class="desk-tbadge amber">&#9203; '+(isBc?'Awaiting Blood Incubation':'Awaiting Culture')+' &bull; Sensitivity: Not started</span>';
+  }else if(isAst){
     sensBadge='<span class="desk-tbadge purple">&#129515; Sensitivity (AST) Started &mdash; Needs +24h Extra'+(reg.prelimOrg?' ('+esc(shortOrgLabel(reg.prelimOrg))+')':'')+'</span>';
   }else if(isNeg24){
-    sensBadge='<span class="desk-tbadge teal">&#9203; 24h No Growth &mdash; Completing 48h (No Sensitivity / No extra 24h)</span>';
+    sensBadge='<span class="desk-tbadge teal">&#9203; 24h No Growth &mdash; Completing Incubation (No extra 24h)</span>';
   }else{
-    sensBadge='<span class="desk-tbadge blue">&#129514; Incubating &mdash; Sensitivity Not Started Yet (Awaiting 24h Read)</span>';
+    sensBadge='<span class="desk-tbadge blue">&#129514; Incubating &mdash; Sensitivity Not Started Yet</span>';
   }
 
   return '<div class="desk-pickup-box '+boxCls+'">'+
       '<span>'+pickupTxt+'</span>'+
-      '<span class="desk-ast-note">Cultured '+esc(fmtElapsed(elap))+' ago</span>'+
+      '<span class="desk-ast-note">'+rightTxt+'</span>'+
     '</div>'+
     '<div class="desk-elapsed-row">'+sensBadge+'</div>';
 }
@@ -3077,7 +3051,7 @@ function renderDeskList(){
     if(reg&&reg.regAt) timesParts.push('<span><b>Registered:</b> '+esc(fmtDateTime(reg.regAt))+'</span>');
     if(reg&&reg.done) timesParts.push('<span><b>Received in Lab:</b> '+esc(reg.receivedAt?fmtDateTime(reg.receivedAt):'Yes')+'</span>');
     if(reg&&reg.cultured&&reg.culturedAt) timesParts.push('<span><b>'+(isBloodItem(reg)?'Incubation Started:':'Cultured:')+'</b> '+esc(fmtDateTime(reg.culturedAt))+'</span>');
-    var effD=getEffectiveDueAt(reg); if(reg&&reg.cultured&&effD&&!rep) timesParts.push('<span><b>Expected Pickup'+(reg.read24Status==='pos'?' (+24h AST)':' (+48h)')+':</b> '+esc(fmtDateTime(effD))+'</span>');
+    var effD=getEffectiveDueAt(reg); if(reg&&effD&&!rep) timesParts.push('<span><b>Expected Pickup ('+(isBloodItem(reg)?'Day 10':'Day 3')+'):</b> '+esc(fmtDateTime(effD))+'</span>');
     if(rep&&rep.savedAt) timesParts.push('<span><b>Report Ready:</b> '+esc(fmtDateTime(rep.savedAt))+'</span>');
 
     return '<div class="desk-card '+cardCls+'" data-dkey="'+esc(it.key)+'">'+
@@ -3152,7 +3126,7 @@ $('epSave').addEventListener('click',async function(){
   try{
     if(it.rep) await fbPatchDocNameAge('rep',it.rep);
     if(it.reg) await fbPatchDocNameAge('reg',it.reg);
-    setSyncStatus('ok','Cloud: Synced ('+buildUnifiedItems().length+')');
+    setSyncStatus('ok','Cloud • '+buildUnifiedItems().length);
     showToast('Updated & synced: '+newName+' ('+newAge+')');
   }catch(err){
     setSyncStatus('err','Save failed');
