@@ -1217,6 +1217,57 @@
     background:rgba(56,189,248,.18);border:1px solid rgba(125,211,252,.38);color:#BAE6FD;
   }
   .desk-sub{font-size:12px;color:#CBD5E1;margin-top:2px}
+  .desk-credit{
+    margin-top:5px;display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;
+    font-size:11.5px;font-weight:700;color:#FEF08A;
+    background:rgba(255,255,255,.10);border:1px solid rgba(254,240,138,.28);
+    padding:3px 10px;border-radius:999px;
+  }
+  .desk-credit a{color:#fff;text-decoration:none;font-weight:800}
+  .desk-pickup-box{
+    display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
+    padding:8px 11px;border-radius:10px;font-size:12px;font-weight:800;
+  }
+  .desk-pickup-box.ready{background:#ECFDF5;border:1px solid #A7F3D0;color:#065F46}
+  .desk-pickup-box.ast{background:#F5F3FF;border:1px solid #DDD6FE;border-left:4px solid #7C3AED;color:#4C1D95}
+  .desk-pickup-box.inc{background:#EFF6FF;border:1px solid #BFDBFE;border-left:4px solid #2563EB;color:#1E40AF}
+  .desk-pickup-box.await{background:#FFFBEB;border:1px solid #FDE68A;border-left:4px solid #D97706;color:#92400E}
+  .desk-pickup-box.over{background:#FEF2F2;border:1px solid #FECACA;border-left:4px solid #DC2626;color:#991B1B}
+  .desk-ast-note{font-size:11.2px;font-weight:700;opacity:.92}
+  /* Read-Only Blood Culture 3-Stage Subculture Schedule on Reception Desk */
+  .bc-box{background:#F8FAFC;border:1px solid #CBD5E1;border-radius:11px;padding:9px 10px}
+  .bc-box-hdr{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-bottom:7px;font-size:11.5px;font-weight:800;color:#0F2942}
+  .bc-track{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+  .bc-node{
+    display:flex;flex-direction:column;align-items:center;text-align:center;
+    background:#fff;border:1.5px solid #E2E8F0;border-radius:10px;
+    padding:7px 4px 6px;cursor:default;
+  }
+  .bc-node.active{border-color:#2563EB;background:#EFF6FF}
+  .bc-node.due{border-color:#DC2626;background:#FEF2F2}
+  .bc-node.plated{border-color:#D97706;background:#FFFBEB}
+  .bc-node.ng{border-color:#10B981;background:#ECFDF5}
+  .bc-node.pos{border-color:#7C3AED;background:#F5F3FF}
+  .bc-circle{
+    width:24px;height:24px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;
+    font-size:11.5px;font-weight:800;border:2px solid #CBD5E1;background:#F8FAFC;color:#64748B;margin-bottom:3px;
+  }
+  .bc-node.active .bc-circle{border-color:#2563EB;background:#2563EB;color:#fff}
+  .bc-node.due .bc-circle{border-color:#DC2626;background:#DC2626;color:#fff}
+  .bc-node.plated .bc-circle{border-color:#D97706;background:#D97706;color:#fff}
+  .bc-node.ng .bc-circle{border-color:#10B981;background:#10B981;color:#fff}
+  .bc-node.pos .bc-circle{border-color:#7C3AED;background:#7C3AED;color:#fff}
+  .bc-title{font-size:10.8px;font-weight:800;color:#0F172A;line-height:1.15}
+  .bc-date{font-size:9.5px;font-weight:700;color:#64748B;margin-top:2px;line-height:1.15}
+  .bc-status{
+    margin-top:4px;font-size:9.5px;font-weight:800;padding:2px 6px;border-radius:999px;
+    background:#F1F5F9;color:#475569;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .bc-node.active .bc-status{background:#DBEAFE;color:#1D4ED8}
+  .bc-node.due .bc-status{background:#FEE2E2;color:#B91C1C}
+  .bc-node.plated .bc-status{background:#FEF3C7;color:#92400E}
+  .bc-node.ng .bc-status{background:#D1FAE5;color:#065F46}
+  .bc-node.pos .bc-status{background:#EDE9FE;color:#5B21B6}
   .desk-hdr-acts{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
   .desk-sync-pill{
     display:inline-flex;align-items:center;white-space:nowrap;
@@ -1310,6 +1361,7 @@
       <div>
         <div class="desk-title">Micro Lab <span class="desk-role-pill">Reception Delivery Desk</span></div>
         <div class="desk-sub">Track Case Status &bull; Edit Patient Name / Age Only &bull; Download PDF &amp; PNG</div>
+        <div class="desk-credit">Designed &amp; Developed by Dr. Ahmed Saleh &bull; <a href="tel:01150045554">&#128222; 01150045554</a></div>
       </div>
     </div>
     <div class="desk-hdr-acts">
@@ -2637,6 +2689,71 @@ $('btnDownloadImg').addEventListener('click',function(){
 });
 
 /* ---------------- Read-Only 5-Step Case Pipeline for Reception Desk ---------------- */
+var BC_SUB_STEPS=[
+  {k:'s1',legacy:'d1',lbl:'Sub 1 (48h)',h:48},
+  {k:'s2',legacy:'d3',lbl:'Sub 2 (Day 5)',h:120},
+  {k:'s3',legacy:'d5',lbl:'Sub 3 (Day 7)',h:168}
+];
+function isBloodItem(it){
+  if(!it) return false;
+  var tt=String(it.ttype==='Other'?(it.tcustom||''):(it.ttype||'')).toLowerCase();
+  return tt.indexOf('blood')>=0;
+}
+function fmtBcDate(ms){
+  if(!ms) return '--';
+  var d=new Date(ms);
+  return d.toLocaleDateString('en-US',{month:'short',day:'numeric'})+', '+d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
+}
+function getBcSubState(reg,stepKey){
+  var subs=(reg&&reg.bloodSubs)||{};
+  if(subs[stepKey]&&subs[stepKey].state) return subs[stepKey];
+  var bm=(reg&&reg.bloodMilestones)||{};
+  var leg={s1:'d1',s2:'d3',s3:'d5'}[stepKey];
+  if(bm[stepKey]||(leg&&bm[leg])) return {state:'plated',platedAt:(reg&&reg.culturedAt)||Date.now()};
+  return {state:'',platedAt:null,resultAt:null};
+}
+function deskBloodSubHTML(reg,rep,now){
+  if(!reg||!isBloodItem(reg)) return '';
+  if(!reg.cultured||!reg.culturedAt){
+    return '<div class="bc-box"><div class="bc-box-hdr"><span>&#129656; Blood Culture Subcultures (48h &bull; Day 5 &bull; Day 7)</span><span style="font-size:10.5px;color:#64748B">Waiting for Lab to start incubation</span></div></div>';
+  }
+  var elapsedH=(now-reg.culturedAt)/3600000;
+  var dayNum=Math.min(7,Math.max(1,Math.floor(elapsedH/24)+1));
+  var todayStr=new Date(now).toISOString().slice(0,10);
+  var anyPos=false, lastNg=0;
+  var nodes=BC_SUB_STEPS.map(function(st,idx){
+    var num=idx+1;
+    var sub=getBcSubState(reg,st.k);
+    var dueAt=reg.culturedAt+st.h*3600000;
+    var dueDateStr=new Date(dueAt).toISOString().slice(0,10);
+    var isDue=!sub.state&&(elapsedH>=st.h||dueDateStr<=todayStr);
+    var cls='', cir=String(num), stTxt='Scheduled';
+    if(sub.state==='plated'){
+      cls='plated'; cir='&#10003;';
+      var pRem=((sub.platedAt||now)+48*3600000)-now;
+      stTxt=pRem>0?('48h Plate ('+fmtElapsed(pRem)+')'):'48h Reading';
+    }else if(sub.state==='ng'){
+      cls='ng'; cir='&#10003;'; stTxt='No Growth'; lastNg=num;
+    }else if(sub.state==='pos'){
+      cls='pos'; cir='&#129515;'; stTxt='Growth &rarr; AST'; anyPos=true;
+    }else if(isDue&&!anyPos){
+      cls='due'; stTxt='Due Now';
+    }else if(lastNg===num-1&&!anyPos){
+      cls='active'; stTxt='In '+fmtElapsed(Math.max(0,dueAt-now));
+    }
+    return '<div class="bc-node '+cls+'">'+
+      '<span class="bc-circle">'+cir+'</span>'+
+      '<span class="bc-title">'+esc(st.lbl)+'</span>'+
+      '<span class="bc-date">'+esc(fmtBcDate(dueAt))+'</span>'+
+      '<span class="bc-status">'+stTxt+'</span>'+
+    '</div>';
+  }).join('');
+  var hdrRight=anyPos?'Growth Detected':(lastNg===3?'All 3 Subcultures Done':('Bottle Incubating (Day '+dayNum+' of 7)'));
+  return '<div class="bc-box">'+
+    '<div class="bc-box-hdr"><span>&#129656; Blood Culture Subculture Schedule (Read-Only)</span><span style="font-size:10.5px;color:#0F766E">'+esc(hdrRight)+'</span></div>'+
+    '<div class="bc-track">'+nodes+'</div>'+
+  '</div>';
+}
 function deskPipelineHTML(reg,rep){
   var s1Done=true;
   var s2Done=reg?!!reg.done:true;
@@ -2868,35 +2985,58 @@ function getFilteredDeskItems(){
   });
 }
 
+function getEffectiveDueAt(reg){
+  if(!reg||!reg.cultured) return null;
+  var baseDue=reg.dueAt||(reg.culturedAt?(reg.culturedAt+48*3600*1000):null);
+  if(reg.read24Status==='pos'){
+    var astBase=reg.read24At?(reg.read24At+24*3600*1000):(baseDue?(baseDue+24*3600*1000):null);
+    if(baseDue&&astBase) return Math.max(baseDue,astBase);
+    return astBase||baseDue;
+  }
+  return baseDue;
+}
 function buildElapsedBadgesHTML(reg,rep,now){
-  var pills=[];
   if(rep){
-    pills.push('<span class="desk-tbadge green">&#10003; Report Ready ('+esc(fmtDateTime(rep.savedAt))+')</span>');
-    if(reg&&reg.culturedAt&&rep.savedAt&&rep.savedAt>reg.culturedAt){
-      pills.push('<span class="desk-tbadge blue">&#9201; Turnaround: '+esc(fmtElapsed(rep.savedAt-reg.culturedAt))+'</span>');
-    }
-    return '<div class="desk-elapsed-row">'+pills.join('')+'</div>';
+    var turnStr=(reg&&reg.culturedAt&&rep.savedAt&&rep.savedAt>reg.culturedAt)?(' &bull; Turnaround: '+esc(fmtElapsed(rep.savedAt-reg.culturedAt))):'';
+    return '<div class="desk-pickup-box ready">'+
+      '<span>&#10003; Result Ready for Pickup Now</span>'+
+      '<span class="desk-ast-note">'+esc(fmtDateTime(rep.savedAt))+turnStr+'</span>'+
+    '</div>';
   }
-  if(reg){
-    if(reg.cultured&&reg.culturedAt){
-      var elap=now-reg.culturedAt;
-      pills.push('<span class="desk-tbadge blue">&#9201; Cultured '+esc(fmtElapsed(elap))+' ago</span>');
-      if(reg.dueAt){
-        var rem=reg.dueAt-now;
-        if(rem<=0) pills.push('<span class="desk-tbadge red">&#9888; Overdue by '+esc(fmtElapsed(-rem))+'</span>');
-        else pills.push('<span class="desk-tbadge '+(rem<=43200000?'amber':'green')+'">&#8987; Due in '+esc(fmtElapsed(rem))+'</span>');
-      }
-    }else{
-      var regElap=reg.regAt?(now-reg.regAt):0;
-      pills.push('<span class="desk-tbadge amber">&#9203; Awaiting Culture &bull; Registered '+esc(fmtElapsed(regElap))+' ago</span>');
-    }
-    if(reg.read24Status==='pos'&&reg.prelimOrg){
-      pills.push('<span class="desk-tbadge purple">&#129515; AST Running: '+esc(reg.prelimOrg)+'</span>');
-    }else if(reg.read24Status==='neg'){
-      pills.push('<span class="desk-tbadge teal">&#9203; 24h No Growth (Re-incubating to 48h)</span>');
-    }
+  if(!reg) return '';
+  if(!reg.cultured||!reg.culturedAt){
+    var regElap=reg.regAt?(now-reg.regAt):0;
+    return '<div class="desk-pickup-box await">'+
+      '<span>&#9203; Awaiting Culture &mdash; 48h countdown starts once plated</span>'+
+      '<span class="desk-ast-note">Registered '+esc(fmtElapsed(regElap))+' ago &bull; Sensitivity: Not started</span>'+
+    '</div>';
   }
-  return pills.length?'<div class="desk-elapsed-row">'+pills.join('')+'</div>':'';
+  var elap=now-reg.culturedAt;
+  var effDue=getEffectiveDueAt(reg);
+  var rem=effDue?(effDue-now):null;
+  var isAst=(reg.read24Status==='pos');
+  var isNeg24=(reg.read24Status==='neg');
+  var boxCls=(rem!==null&&rem<=0)?'over':(isAst?'ast':'inc');
+
+  var pickupTxt='';
+  if(rem===null) pickupTxt='&#9201; In Incubator ('+esc(fmtElapsed(elap))+' elapsed)';
+  else if(rem<=0) pickupTxt='&#9888; Expected Pickup Overdue by '+esc(fmtElapsed(-rem))+' (Check with Lab)';
+  else pickupTxt='&#8987; Time Remaining to Result: <b>'+esc(fmtElapsed(rem))+'</b> (Est. '+esc(fmtDateTime(effDue))+')';
+
+  var sensBadge='';
+  if(isAst){
+    sensBadge='<span class="desk-tbadge purple">&#129515; Sensitivity (AST) Started &mdash; Needs +24h Extra'+(reg.prelimOrg?' ('+esc(shortOrgLabel(reg.prelimOrg))+')':'')+'</span>';
+  }else if(isNeg24){
+    sensBadge='<span class="desk-tbadge teal">&#9203; 24h No Growth &mdash; Completing 48h (No Sensitivity / No extra 24h)</span>';
+  }else{
+    sensBadge='<span class="desk-tbadge blue">&#129514; Incubating &mdash; Sensitivity Not Started Yet (Awaiting 24h Read)</span>';
+  }
+
+  return '<div class="desk-pickup-box '+boxCls+'">'+
+      '<span>'+pickupTxt+'</span>'+
+      '<span class="desk-ast-note">Cultured '+esc(fmtElapsed(elap))+' ago</span>'+
+    '</div>'+
+    '<div class="desk-elapsed-row">'+sensBadge+'</div>';
 }
 
 function renderDeskList(){
@@ -2936,8 +3076,8 @@ function renderDeskList(){
     var timesParts=[];
     if(reg&&reg.regAt) timesParts.push('<span><b>Registered:</b> '+esc(fmtDateTime(reg.regAt))+'</span>');
     if(reg&&reg.done) timesParts.push('<span><b>Received in Lab:</b> '+esc(reg.receivedAt?fmtDateTime(reg.receivedAt):'Yes')+'</span>');
-    if(reg&&reg.cultured&&reg.culturedAt) timesParts.push('<span><b>Cultured:</b> '+esc(fmtDateTime(reg.culturedAt))+'</span>');
-    if(reg&&reg.cultured&&reg.dueAt&&!rep) timesParts.push('<span><b>Expected (+48h):</b> '+esc(fmtDateTime(reg.dueAt))+'</span>');
+    if(reg&&reg.cultured&&reg.culturedAt) timesParts.push('<span><b>'+(isBloodItem(reg)?'Incubation Started:':'Cultured:')+'</b> '+esc(fmtDateTime(reg.culturedAt))+'</span>');
+    var effD=getEffectiveDueAt(reg); if(reg&&reg.cultured&&effD&&!rep) timesParts.push('<span><b>Expected Pickup'+(reg.read24Status==='pos'?' (+24h AST)':' (+48h)')+':</b> '+esc(fmtDateTime(effD))+'</span>');
     if(rep&&rep.savedAt) timesParts.push('<span><b>Report Ready:</b> '+esc(fmtDateTime(rep.savedAt))+'</span>');
 
     return '<div class="desk-card '+cardCls+'" data-dkey="'+esc(it.key)+'">'+
@@ -2950,6 +3090,7 @@ function renderDeskList(){
       '</div>'+
       (timesParts.length?'<div class="desk-times">'+timesParts.join('')+'</div>':'')+
       buildElapsedBadgesHTML(reg,rep,now)+
+      deskBloodSubHTML(reg,rep,now)+
       deskPipelineHTML(reg,rep)+
       '<div class="desk-acts">'+
         '<button type="button" class="mini sec" data-dact="editPat">&#9998; Edit Name / Age</button>'+

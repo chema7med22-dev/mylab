@@ -460,6 +460,60 @@
   .mini.pur-go:hover{background:#6D28D9}
   .mini.teal-go{background:#0D9488;color:#fff;border:1px solid #0F766E}
   .mini.teal-go:hover{background:#0F766E}
+  /* ---------- Blood Culture 3-Stage Subculture Box (1, 2, 3) ---------- */
+  .bc-box{
+    grid-column:1 / -1;
+    background:#FFF5F5;border:1px solid #FECACA;border-radius:11px;
+    padding:9px 10px;margin-top:2px;
+  }
+  .bc-box-hdr{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-bottom:7px;font-size:11.5px;font-weight:800;color:#991B1B}
+  .bc-track{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+  .bc-node{
+    display:flex;flex-direction:column;align-items:center;text-align:center;
+    background:#fff;border:1.5px solid #E2E8F0;border-radius:10px;
+    padding:7px 4px 6px;cursor:pointer;font-family:inherit;transition:all .14s;
+  }
+  .bc-node:hover{border-color:#DC2626;transform:translateY(-1px)}
+  .bc-node.readonly{cursor:default}
+  .bc-node.readonly:hover{border-color:#E2E8F0;transform:none}
+  .bc-node.active{border-color:#2563EB;background:#EFF6FF;box-shadow:0 0 0 2px rgba(37,99,235,.14)}
+  .bc-node.due{border-color:#DC2626;background:#FEF2F2;box-shadow:0 0 0 2px rgba(220,38,38,.15)}
+  .bc-node.plated{border-color:#D97706;background:#FFFBEB}
+  .bc-node.ng{border-color:#10B981;background:#ECFDF5}
+  .bc-node.pos{border-color:#7C3AED;background:#F5F3FF}
+  .bc-circle{
+    width:24px;height:24px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;
+    font-size:11.5px;font-weight:800;border:2px solid #CBD5E1;background:#F8FAFC;color:#64748B;margin-bottom:3px;
+  }
+  .bc-node.active .bc-circle{border-color:#2563EB;background:#2563EB;color:#fff}
+  .bc-node.due .bc-circle{border-color:#DC2626;background:#DC2626;color:#fff}
+  .bc-node.plated .bc-circle{border-color:#D97706;background:#D97706;color:#fff}
+  .bc-node.ng .bc-circle{border-color:#10B981;background:#10B981;color:#fff}
+  .bc-node.pos .bc-circle{border-color:#7C3AED;background:#7C3AED;color:#fff}
+  .bc-title{font-size:10.8px;font-weight:800;color:#0F172A;line-height:1.15}
+  .bc-date{font-size:9.5px;font-weight:700;color:#64748B;margin-top:2px;line-height:1.15}
+  .bc-status{
+    margin-top:4px;font-size:9.5px;font-weight:800;padding:2px 6px;border-radius:999px;
+    background:#F1F5F9;color:#475569;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .bc-node.active .bc-status{background:#DBEAFE;color:#1D4ED8}
+  .bc-node.due .bc-status{background:#FEE2E2;color:#B91C1C}
+  .bc-node.plated .bc-status{background:#FEF3C7;color:#92400E}
+  .bc-node.ng .bc-status{background:#D1FAE5;color:#065F46}
+  .bc-node.pos .bc-status{background:#EDE9FE;color:#5B21B6}
+  .bc-sub-pop{display:none;background:#F8FAFC;border:1.5px solid #FCA5A5;border-radius:10px;padding:9px 10px;margin-top:8px}
+  .bc-sub-pop.open{display:block;animation:r24Fade .15s ease}
+  .bc-sub-pop-hdr{display:flex;justify-content:space-between;align-items:center;font-size:11.8px;font-weight:800;color:#991B1B;margin-bottom:7px}
+  .bc-prelim-strip{
+    display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
+    background:#F0FDFA;border:1px solid #99F6E4;border-left:3.5px solid #0D9488;
+    border-radius:9px;padding:7px 10px;margin-top:8px;font-size:11.5px;color:#115E59;
+  }
+  .bc-pos-strip{
+    display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
+    background:#F5F3FF;border:1px solid #DDD6FE;border-left:3.5px solid #7C3AED;
+    border-radius:9px;padding:7px 10px;margin-top:8px;font-size:11.5px;color:#4C1D95;
+  }
   @media(max-width:520px){
     .case-pipe{padding:8px 5px 7px}
     .cp-step{min-width:48px;padding:2px 1px}
@@ -3247,7 +3301,8 @@ function casePipelineHTML(item,savedRep){
 
   var s1Sub=fmtShortTimeOnly(item.regAt)||'Logged';
   var s2Sub=s2Done?(item.receivedAt?fmtShortTimeOnly(item.receivedAt):'In Lab'):'Tap if arrived';
-  var s3Sub=s3Done?(item.plateNo?('Plate #'+esc(item.plateNo)):'Plated'):'Tap to culture';
+  var isBc=isBloodRegItem(item);
+  var s3Sub=s3Done?(item.plateNo?((isBc?'Bottle #':'Plate #')+esc(item.plateNo)):(isBc?'Incubating':'Plated')):(isBc?'Start Incub':'Tap to culture');
   var s4Dot=s4Pos?'&#10003;':(s4Neg?'&#9203;':'4');
   var s4Lbl=s4Pos?'AST Set':(s4Neg?'24h Neg':'24h Read');
   var s4Sub=s4Pos?esc(shortOrgLabel(item.prelimOrg)):(s4Neg?'Re-inc 48h':(s3Done?'Tap to open':'After plate'));
@@ -3268,7 +3323,7 @@ function casePipelineHTML(item,savedRep){
     '<div class="cp-line'+(s3Done?' done':'')+'"></div>'+
     '<button type="button" class="cp-step '+s3Cls+'" data-ract="culture" title="Mark Cultured / Edit Plate">'+
       '<span class="cp-dot">'+(s3Done?'&#10003;':'3')+'</span>'+
-      '<span class="cp-lbl">'+(s3Done?'Cultured':'Not Plated')+'</span>'+
+      '<span class="cp-lbl">'+(s3Done?(isBc?'Incubating':'Cultured'):(isBc?'Not Incub':'Not Plated'))+'</span>'+
       '<span class="cp-sub">'+s3Sub+'</span>'+
     '</button>'+
     '<div class="cp-line'+(s3Done?' done':'')+'"></div>'+
@@ -3325,22 +3380,23 @@ function renderRegistered(){
     var savedRep=state.savedReports.filter(function(r){return r.regId===item.id;})[0];
     return '<div class="reg-item '+cls+'" data-id="'+item.id+'">'+
       '<div>'+
-        '<div class="reg-patient">'+(item.accession?'<span class="acc-badge">#'+esc(item.accession)+'</span> ':'')+esc(item.name)+' <span style="font-size:12px;font-weight:600;color:var(--muted);background:#F1F5F9;padding:2px 8px;border-radius:999px">'+esc(item.age)+'</span>'+(item.branch?' <span class="branch-badge">'+esc(item.branch)+'</span>':'')+(item.plateNo?' <button type="button" class="plate-badge" data-ract="editPlate" title="Click to edit Logbook / Plate #">Plate #'+esc(item.plateNo)+'</button>':'')+(item.done?' <span style="font-size:11px;font-weight:700;color:#047857;background:#ECFDF5;border:1px solid #A7F3D0;padding:2px 8px;border-radius:999px">&#10003; Sample Received</span>':'')+(item.cultured?' <span style="font-size:11px;font-weight:700;color:#1E40AF;background:#DBEAFE;padding:2px 8px;border-radius:999px">Cultured</span>':'')+(item.read24Status==='pos'&&!savedRep?' <span style="font-size:11px;font-weight:700;color:#6D28D9;background:#F5F3FF;border:1px solid #DDD6FE;padding:2px 8px;border-radius:999px">AST Running</span>':'')+(item.read24Status==='neg'&&!savedRep?' <span style="font-size:11px;font-weight:700;color:#0F766E;background:#F0FDFA;border:1px solid #99F6E4;padding:2px 8px;border-radius:999px">24h Neg &#9203;</span>':'')+(savedRep?' <span style="font-size:11px;font-weight:700;color:#166534;background:#DCFCE7;padding:2px 8px;border-radius:999px">Report Saved</span>':'')+'</div>'+
+        '<div class="reg-patient">'+(item.accession?'<span class="acc-badge">#'+esc(item.accession)+'</span> ':'')+esc(item.name)+' <span style="font-size:12px;font-weight:600;color:var(--muted);background:#F1F5F9;padding:2px 8px;border-radius:999px">'+esc(item.age)+'</span>'+(item.branch?' <span class="branch-badge">'+esc(item.branch)+'</span>':'')+(item.plateNo?' <button type="button" class="plate-badge" data-ract="editPlate" title="Click to edit Logbook / Plate #">Plate #'+esc(item.plateNo)+'</button>':'')+(item.done?' <span style="font-size:11px;font-weight:700;color:#047857;background:#ECFDF5;border:1px solid #A7F3D0;padding:2px 8px;border-radius:999px">&#10003; Sample Received</span>':'')+(item.cultured?(isBloodRegItem(item)?' <span style="font-size:11px;font-weight:700;color:#B91C1C;background:#FEF2F2;border:1px solid #FECACA;padding:2px 8px;border-radius:999px">Incubating</span>':' <span style="font-size:11px;font-weight:700;color:#1E40AF;background:#DBEAFE;padding:2px 8px;border-radius:999px">Cultured</span>'):'')+(item.read24Status==='pos'&&!savedRep?' <span style="font-size:11px;font-weight:700;color:#6D28D9;background:#F5F3FF;border:1px solid #DDD6FE;padding:2px 8px;border-radius:999px">AST Running</span>':'')+(item.read24Status==='neg'&&!savedRep?' <span style="font-size:11px;font-weight:700;color:#0F766E;background:#F0FDFA;border:1px solid #99F6E4;padding:2px 8px;border-radius:999px">24h Neg &#9203;</span>':'')+(savedRep?' <span style="font-size:11px;font-weight:700;color:#166534;background:#DCFCE7;padding:2px 8px;border-radius:999px">Report Saved</span>':'')+'</div>'+
         '<div class="reg-meta" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:5px"><span class="spec-badge '+specBadgeClass(item.ttype)+'">'+esc(testLabel)+'</span><span>'+esc(item.stype)+'</span>'+(item.refDoctor?'<span style="color:#1D4ED8;font-weight:600">&bull; Ref: '+esc(item.refDoctor)+'</span>':'')+(item.phone?'<span>&bull; '+esc(item.phone)+'</span>':'')+(item.notes?'<span>&bull; <em>'+esc(item.notes)+'</em></span>':'')+'</div>'+
       '</div>'+
       '<div class="reg-times">'+
         '<div><span>Registered:</span>'+esc(fmtDateTime(item.regAt))+'</div>'+
-        (item.cultured&&item.culturedAt?'<div><span>Cultured:</span>'+esc(fmtDateTime(item.culturedAt))+'</div>':'')+
+        (item.cultured&&item.culturedAt?'<div><span>'+(isBloodRegItem(item)?'Incubation Started:':'Cultured:')+'</span>'+esc(fmtDateTime(item.culturedAt))+'</div>':'')+
         '<div><span>Pickup Due (+48h):</span><strong>'+(item.cultured&&item.dueAt?esc(fmtDateTime(item.dueAt)):'Starts on Culture')+'</strong></div>'+
       '</div>'+
-      '<div><div class="reg-timer" data-timer-id="'+item.id+'">'+countdownHTML(item,now)+'</div>'+bloodMilestonesHTML(item,now)+'</div>'+
+      '<div><div class="reg-timer" data-timer-id="'+item.id+'">'+countdownHTML(item,now)+'</div></div>'+
+      bloodMilestonesHTML(item,now)+
       casePipelineHTML(item,savedRep)+
       read24SummaryHTML(item)+
       read24PopoverHTML(item)+
       '<div class="reg-actions">'+
         '<button type="button" class="mini" data-ract="report">'+(savedRep?'Edit Report':'Create Report')+'</button>'+
         '<button type="button" class="mini ast-btn'+(item.read24Status==='pos'?' filled':(item.read24Status==='neg'?' reinc':''))+'" data-ract="toggleRead24Pop" title="Open 24h Plate Reading &amp; Sensitivity">'+(item.read24Status==='pos'?'AST: '+esc(shortOrgLabel(item.prelimOrg))+' &#9662;':(item.read24Status==='neg'?'24h Neg &#9203; &#9662;':'24h Read / AST &#9662;'))+'</button>'+
-        '<button type="button" class="mini '+(item.cultured?'sec':'info-btn')+'" data-ract="culture">'+(item.cultured?'Cultured &#10003;':'Mark Cultured')+'</button>'+
+        '<button type="button" class="mini '+(item.cultured?'sec':(isBloodRegItem(item)?'danger-btn':'info-btn'))+'" data-ract="culture">'+(isBloodRegItem(item)?(item.cultured?'Incubating &#10003;':'Start Incubation'):(item.cultured?'Cultured &#10003;':'Mark Cultured'))+'</button>'+
         '<button type="button" class="mini plate-quick-btn'+(item.plateNo?' filled':'')+'" data-ract="togglePlatePop" title="Add or edit Plate / Logbook Number">'+(item.plateNo?('Plate #'+esc(item.plateNo)+' &#9998;'):'+ Plate No.')+'</button>'+
         '<button type="button" class="mini '+(item.done?'sec':'ok-btn')+'" data-ract="toggle" title="Mark that the physical specimen has arrived at the lab">'+(item.done?'&#10003; Received at Lab':'Sample Received')+'</button>'+
         '<button type="button" class="mini lbl-btn" data-ract="label">Label</button>'+
@@ -3584,16 +3640,101 @@ $('regList').addEventListener('click',function(e){
     renderRegistered();
     showToast(item.done?'Specimen marked as Received at Lab':'Sample received mark removed');
   }
-  if(act==='bcStep'){
-    var step=b.dataset.step;
+  if(act==='openBcPop'){
+    var bPop=row.querySelector('.bc-sub-pop'); if(!bPop) return;
+    var stKey=b.dataset.step||'s1';
+    var stNum=Number(b.dataset.num||1);
+    var alreadySame=(bPop.classList.contains('open')&&bPop.dataset.bcStep===stKey);
+    if(alreadySame){bPop.classList.remove('open'); return;}
+    bPop.dataset.bcStep=stKey;
+    bPop.dataset.bcNum=String(stNum);
+    var stObj=BC_SUB_STEPS[stNum-1]||{lbl:'Sub '+stNum};
+    var tit=bPop.querySelector('.bc-pop-title');
+    if(tit) tit.textContent=stObj.lbl+' \u2014 Update Status';
+    var curSub=getBcSubState(item,stKey);
+    var pBtn=bPop.querySelector('.bc-pop-prelim');
+    if(pBtn){
+      pBtn.dataset.subnum=String(stNum);
+      pBtn.style.display=(curSub.state==='ng')?'inline-flex':'none';
+      pBtn.textContent=(stNum===3)?'Final Negative Report':('Preliminary Report (Sub '+stNum+')');
+    }
+    bPop.classList.add('open');
+    return;
+  }
+  if(act==='closeBcPop'){
+    var cPop=row.querySelector('.bc-sub-pop'); if(cPop) cPop.classList.remove('open');
+    return;
+  }
+  if(act==='bcSetState'){
+    var sPop=row.querySelector('.bc-sub-pop');
+    var stepK=(sPop&&sPop.dataset.bcStep)||'s1';
+    var stepN=Number((sPop&&sPop.dataset.bcNum)||1);
+    var newSt=b.dataset.bstate||'';
+    if(!item.bloodSubs) item.bloodSubs={};
     if(!item.bloodMilestones) item.bloodMilestones={s1:false,s2:false,s3:false};
     var legMap={s1:'d1',s2:'d3',s3:'d5'};
-    var curVal=!!(item.bloodMilestones[step]||(legMap[step]&&item.bloodMilestones[legMap[step]]));
-    item.bloodMilestones[step]=!curVal;
-    if(legMap[step]) item.bloodMilestones[legMap[step]]=!curVal;
+    if(newSt==='reset'){
+      delete item.bloodSubs[stepK];
+      item.bloodMilestones[stepK]=false;
+      if(legMap[stepK]) item.bloodMilestones[legMap[stepK]]=false;
+      showToast('Subculture '+stepN+' reset');
+    }else if(newSt==='plated'){
+      item.bloodSubs[stepK]={state:'plated',platedAt:Date.now(),resultAt:null};
+      item.bloodMilestones[stepK]=true;
+      if(legMap[stepK]) item.bloodMilestones[legMap[stepK]]=true;
+      showToast('Sub '+stepN+' marked done — 48h plate timer started');
+    }else if(newSt==='ng'){
+      var prevPl=(item.bloodSubs[stepK]&&item.bloodSubs[stepK].platedAt)||Date.now();
+      item.bloodSubs[stepK]={state:'ng',platedAt:prevPl,resultAt:Date.now()};
+      item.bloodMilestones[stepK]=true;
+      if(legMap[stepK]) item.bloodMilestones[legMap[stepK]]=true;
+      showToast('Sub '+stepN+': No Growth saved — Preliminary report ready');
+    }else if(newSt==='pos'){
+      var prevPl2=(item.bloodSubs[stepK]&&item.bloodSubs[stepK].platedAt)||Date.now();
+      item.bloodSubs[stepK]={state:'pos',platedAt:prevPl2,resultAt:Date.now()};
+      item.bloodMilestones[stepK]=true;
+      if(legMap[stepK]) item.bloodMilestones[legMap[stepK]]=true;
+      item.read24Status='pos';
+      if(!item.read24At) item.read24At=Date.now();
+      showToast('Growth detected on Sub '+stepN+' — ready for AST / Positive Report');
+    }
     stampSyncRecord(item);
     save(); renderRegistered();
-    showToast('Blood subculture '+(item.bloodMilestones[step]?'marked done':'unchecked'));
+    return;
+  }
+  if(act==='bcPrelimReport'){
+    var subN=Number(b.dataset.subnum||1);
+    var ngText=subN===3
+      ?'No growth after 3 subcultures (7 days of incubation)'
+      :(subN===2
+        ?'Preliminary Report (Subculture 2): No growth after 5 days of incubation'
+        :'Preliminary Report (Subculture 1): No growth after 48 hours of incubation');
+    var prelimNote=subN===3
+      ?''
+      :('Preliminary blood culture report after Subculture '+subN+'. Blood culture bottle remains under incubation for scheduled '+(subN===1?'Day 5 & Day 7':'Day 7')+' subculture(s).');
+    state.draft=newCase({
+      regId:item.id,
+      name:item.name,
+      age:item.age,
+      ttype:item.ttype,
+      tcustom:item.tcustom||'',
+      stype:item.stype,
+      labRef:(item.plateNo?('Bottle #'+item.plateNo):(item.accession||'')),
+      refDoctor:item.refDoctor||'',
+      branch:item.branch||'',
+      cond:defaultCondForType(item.ttype),
+      nogrowth:true,
+      ngtext:ngText,
+      growthType:ngText,
+      comments:prelimNote
+    });
+    state.editingId=null;
+    $('err').style.display='none';
+    save();
+    renderTemplateSelect();
+    renderEditor();
+    switchTab('builder');
+    showToast(subN===3?'Prefilled Final Negative Blood Culture Report':'Prefilled Preliminary Blood Culture Report (Sub '+subN+')');
     return;
   }
   if(act==='label'){
@@ -7698,7 +7839,8 @@ function openCultureModal(item,editOnly){
   cmTargetItem=item;
   cmEditOnly=!!editOnly;
   var testLabel=item.ttype==='Other'?(item.tcustom||'Other'):item.ttype;
-  $('cmTitle').textContent=cmEditOnly?'Edit Logbook / Plate Number':'Start Culture & Enter Logbook / Plate #';
+  var isBcM=isBloodRegItem(item);
+  $('cmTitle').textContent=cmEditOnly?(isBcM?'Edit Bottle / Logbook Number':'Edit Logbook / Plate Number'):(isBcM?'Start Blood Culture Incubation & Bottle #':'Start Culture & Enter Logbook / Plate #');
   $('cmDesc').innerHTML='Patient: <b>'+esc(item.name)+'</b> &bull; '+esc(testLabel);
   $('cmPlateInput').value=item.plateNo||'';
   var nextN=getNextSuggestedPlateNo();
@@ -7885,37 +8027,97 @@ function fmtShortDur(ms){
   }
   return h+'h '+m+'m';
 }
-function bloodMilestonesHTML(item,now){
-  if(!item||item.ttype!=='Blood Culture & Sensitivity') return '';
-  var info=getBloodSubInfo(item,now);
-  if(!info) return '';
-  if(info.closed){
-    return '<div class="bc-closed-tag">&#10003; Subcultures Closed (Result Finalized)</div>';
-  }
-  if(info.awaitingCulture){
-    return '<div class="bc-next-txt">Blood Subcultures (48h / Day 5 / Day 7) start when marked Cultured</div>';
-  }
+function fmtBcDate(ms){
+  if(!ms) return '--';
+  var d=new Date(ms);
+  return d.toLocaleDateString('en-US',{month:'short',day:'numeric'})+', '+d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
+}
+function getBcSubState(item,stepKey){
+  var subs=item.bloodSubs||{};
+  if(subs[stepKey]&&subs[stepKey].state) return subs[stepKey];
   var bm=item.bloodMilestones||{};
+  var leg={s1:'d1',s2:'d3',s3:'d5'}[stepKey];
+  if(bm[stepKey]||(leg&&bm[leg])) return {state:'plated',platedAt:item.culturedAt||Date.now()};
+  return {state:'',platedAt:null,resultAt:null};
+}
+function bloodMilestonesHTML(item,now){
+  if(!item||!isBloodRegItem(item)) return '';
+  if(!item.cultured||!item.culturedAt){
+    return '<div class="bc-box"><div class="bc-box-hdr"><span>&#129656; Blood Culture Subcultures (48h &bull; Day 5 &bull; Day 7)</span><span style="font-size:10.5px;color:#64748B">Press <b>Start Incubation</b> to begin</span></div></div>';
+  }
   var elapsedH=(now-item.culturedAt)/3600000;
   var todayStr=new Date(now).toISOString().slice(0,10);
-  var btns=BC_SUB_STEPS.map(function(st){
-    var done=!!(bm[st.k]||bm[st.legacy]);
+  var anyPos=false, posIdx=0, lastNg=0;
+
+  var nodes=BC_SUB_STEPS.map(function(st,idx){
+    var num=idx+1;
+    var sub=getBcSubState(item,st.k);
     var dueAt=item.culturedAt+st.h*3600000;
     var dueDateStr=new Date(dueAt).toISOString().slice(0,10);
-    var isDue=!done&&(elapsedH>=st.h||dueDateStr<=todayStr);
-    var cls=done?'done':(isDue?'due':'');
-    return '<button type="button" class="bc-step '+cls+'" data-ract="bcStep" data-step="'+st.k+'" title="Scheduled: '+esc(fmtDateTime(dueAt))+' — click to mark done">'+(done?'&#10003; ':'')+st.lbl+'</button>';
+    var isDue=!sub.state&&(elapsedH>=st.h||dueDateStr<=todayStr);
+    var cls='', cir=String(num), stTxt='Scheduled';
+
+    if(sub.state==='plated'){
+      cls='plated'; cir='&#10003;';
+      var pDue=(sub.platedAt||now)+48*3600000;
+      var pRem=pDue-now;
+      stTxt=pRem>0?('&#9201; 48h ('+fmtShortDur(pRem)+')'):'48h Ready!';
+    }else if(sub.state==='ng'){
+      cls='ng'; cir='&#10003;'; stTxt='No Growth'; lastNg=num;
+    }else if(sub.state==='pos'){
+      cls='pos'; cir='&#129515;'; stTxt='Growth &rarr; AST'; anyPos=true; posIdx=num;
+    }else if(isDue&&!anyPos){
+      cls='due'; stTxt=(elapsedH>=st.h?'DUE NOW':'Due Today');
+    }else if(lastNg===num-1&&!anyPos){
+      cls='active'; stTxt='In '+fmtShortDur(Math.max(0,dueAt-now));
+    }
+
+    return '<button type="button" class="bc-node '+cls+'" data-ract="openBcPop" data-step="'+st.k+'" data-num="'+num+'" title="Tap to update '+esc(st.lbl)+'">'+
+      '<span class="bc-circle">'+cir+'</span>'+
+      '<span class="bc-title">'+esc(st.lbl)+'</span>'+
+      '<span class="bc-date">'+esc(fmtBcDate(dueAt))+'</span>'+
+      '<span class="bc-status">'+stTxt+'</span>'+
+    '</button>';
   }).join('');
-  var subLine='';
-  if(info.dueSteps.length){
-    var cur=info.dueSteps[0];
-    subLine='<div class="bc-next-txt due-now">&#9888; '+esc(cur.lbl)+(cur.overdue?' DUE NOW':' Due Today')+' &mdash; click pill when subcultured</div>';
-  }else if(info.nextStep){
-    subLine='<div class="bc-next-txt">Next: <b>'+esc(info.nextStep.lbl)+'</b> in '+fmtShortDur(info.nextStep.remMs)+' ('+esc(new Date(info.nextStep.dueAt).toLocaleDateString('en-US',{month:'short',day:'numeric'}))+')</div>';
-  }else{
-    subLine='<div class="bc-next-txt" style="color:#15803D">&#10003; All 3 subcultures completed &mdash; ready for final report</div>';
+
+  var strip='';
+  if(anyPos){
+    strip='<div class="bc-pos-strip">'+
+      '<span>&#129515; <b>Growth Detected on Sub '+posIdx+'</b> &mdash; Ready for Sensitivity / Final Positive Report</span>'+
+      '<button type="button" class="mini pur-go" data-ract="report" style="padding:3px 9px;font-size:11px">&#9889; Open Positive Report</button>'+
+    '</div>';
+  }else if(lastNg>0){
+    var stripTxt=lastNg===3
+      ?'&#10003; <b>All 3 Subcultures: No Growth (7 Days)</b> &mdash; Ready for Final Negative Report'
+      :'&#10003; <b>Sub '+lastNg+': No Growth</b> &mdash; Bottle remains incubating for '+(lastNg===1?'Day 5 &amp; Day 7':'Day 7');
+    var btnLbl=lastNg===3?'&#9889; Final Negative Report':('&#128196; Preliminary Report (Sub '+lastNg+')');
+    strip='<div class="bc-prelim-strip">'+
+      '<span>'+stripTxt+'</span>'+
+      '<button type="button" class="mini teal-go" data-ract="bcPrelimReport" data-subnum="'+lastNg+'" style="padding:3px 9px;font-size:11px">'+btnLbl+'</button>'+
+    '</div>';
   }
-  return '<div class="bc-steps">'+btns+'</div>'+subLine;
+
+  var pop='<div class="bc-sub-pop" data-bc-pop="'+item.id+'" data-bc-step="s1" data-bc-num="1">'+
+    '<div class="bc-sub-pop-hdr">'+
+      '<span class="bc-pop-title">Sub 1 (48h) &mdash; Update Status</span>'+
+      '<button type="button" class="mini sec" data-ract="closeBcPop" style="padding:2px 7px;font-size:11px">&times;</button>'+
+    '</div>'+
+    '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px">'+
+      '<button type="button" class="mini" style="background:#D97706;color:#fff" data-ract="bcSetState" data-bstate="plated">&#10003; Mark Subculture Done (+48h)</button>'+
+      '<button type="button" class="mini go" data-ract="bcSetState" data-bstate="ng">&#10003; 48h No Growth</button>'+
+      '<button type="button" class="mini pur-go" data-ract="bcSetState" data-bstate="pos">&#129515; Growth &rarr; AST</button>'+
+    '</div>'+
+    '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px">'+
+      '<button type="button" class="mini sec" data-ract="bcSetState" data-bstate="reset" style="font-size:10.5px;padding:3px 8px">Reset Step</button>'+
+      '<button type="button" class="mini teal-go bc-pop-prelim" data-ract="bcPrelimReport" data-subnum="1" style="display:none;font-size:11px;padding:4px 9px">&#128196; Preliminary Report</button>'+
+    '</div>'+
+  '</div>';
+
+  return '<div class="bc-box">'+
+    '<div class="bc-box-hdr"><span>&#129656; Blood Culture Subcultures (1 &bull; 2 &bull; 3)</span><span style="font-size:10.5px;color:#64748B">Tap 1, 2, or 3 to update</span></div>'+
+    '<div class="bc-track">'+nodes+'</div>'+
+    pop+strip+
+  '</div>';
 }
 function refreshBloodSubcultureBanner(now){
   var tNow=now||Date.now();
