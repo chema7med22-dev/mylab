@@ -8250,6 +8250,40 @@ function resolveAbxToken(raw){
   return null;
 }
 
+function normPlateStr(s){
+  return String(s||'').trim().replace(/^#/, '').replace(/\s+/g,'').toLowerCase();
+}
+var QT_PLATE_LINE_RE=/^(?:(?:plate|bottle|طبق)(?:\s*(?:no\.?|num\.?|#|رقم))?\s*[:#\-]?\s*|p(?:#|\s*(?=\d))|#)\s*([a-z0-9\-]+)(?:\s*[:\-–—]?\s*(.*))?$/i;
+
+function extractPlateHeader(line){
+  var t=String(line||'').trim();
+  if(!t) return null;
+  /* Avoid matching organism/abx lines or long sentences */
+  var m=t.match(QT_PLATE_LINE_RE);
+  if(!m) return null;
+  var pNum=m[1];
+  /* Require at least one digit in plate number so words like "pus" never match */
+  if(!/\d/.test(pNum)) return null;
+  return {plateNo:pNum, rest:(m[2]||'').trim()};
+}
+
+function findRegisteredByPlate(plateNum){
+  var target=normPlateStr(plateNum);
+  if(!target) return {match:null,candidates:[],plateQuery:''};
+  var all=(state.registered||[]).filter(function(r){
+    return normPlateStr(r.plateNo)===target;
+  });
+  if(!all.length) return {match:null,candidates:[],plateQuery:String(plateNum).trim()};
+  /* Prioritize open/active cases (no saved report yet), newest first */
+  all.sort(function(a,b){
+    var aOpen=hasSavedReportFor(a)?1:0;
+    var bOpen=hasSavedReportFor(b)?1:0;
+    if(aOpen!==bOpen) return aOpen-bOpen;
+    return ((b.culturedAt||b.regAt||0)-(a.culturedAt||a.regAt||0));
+  });
+  return {match:all[0],candidates:all,plateQuery:String(plateNum).trim()};
+}
+
 function findRegisteredMatch(nameStr){
   var q=String(nameStr||'').trim().toLowerCase();
   if(q.length<2) return null;
@@ -8261,12 +8295,42 @@ function findRegisteredMatch(nameStr){
   })[0]||null;
 }
 
-function parseQuickBlock(blockText){
+function splitQuickRawIntoBlocks(raw){
+  /* First split on explicit separators (... / --- / ===) */
+  var major=raw.split(/^\s*(?:\.{3,}|-{3,}|={3,})\s*$/m).map(function(b){return b.trim();}).filter(Boolean);
+  var out=[];
+  major.forEach(function(chunk){
+    var lines=chunk.split(/\r?\n/);
+    var cur=[];
+    lines.forEach(function(ln){
+      var isPlateStart=!!extractPlateHeader(ln);
+      if(isPlateStart && cur.some(function(x){return x.trim().length>0;})){
+        out.push(cur.join('\n').trim());
+        cur=[ln];
+      }else{
+        cur.push(ln);
+      }
+    });
+    if(cur.some(function(x){return x.trim().length>0;})) out.push(cur.join('\n').trim());
+  });
+  return out;
+}
+
+function parseQuickBlock(blockText,forcedRegId){
   var lines=blockText.split(/\r?\n/).map(function(l){return l.trim();}).filter(Boolean);
   if(!lines.length) return null;
 
   var headerLines=[], secLines={S:[],I:[],R:[]}, curSec=null;
-  lines.forEach(function(line){
+  var plateInfo=null;
+  lines.forEach(function(line,lIdx){
+    if(lIdx===0){
+      var ph=extractPlateHeader(line);
+      if(ph){
+        plateInfo=ph;
+        if(ph.rest) headerLines.push(ph.rest);
+        return;
+      }
+    }
     /* Standalone section header (supports optional leading dots/dashes like ".. moderate", "... sensitive") */
     var cleanHdr=line.replace(/^[.\s\-*\u2022]+/,'').replace(/[.\s:\-=]+$/,'');
     if(/^(?:sensitive|sens|s)$/i.test(cleanHdr)){curSec='S';return;}
@@ -8296,6 +8360,7 @@ function parseQuickBlock(blockText){
     else headerLines.push(line);
   });
 
+  var plateLookup=plateInfo?findRegisteredByPlate(plateInfo.plateNo):{match:null,candidates:[],plateQuery:''};
   var firstLine=headerLines[0]||'';
   var headerBlob=headerLines.join(' \n ');
   var ageStr='';
@@ -8308,10 +8373,16 @@ function parseQuickBlock(blockText){
     else if(uRaw.indexOf('m')===0||uRaw.indexOf('ش')>=0) unit='Months';
     ageStr=formatAge(am[1],unit);
   }
-  var cleanName=firstLine.replace(ageRe,'').replace(/^(?:patient|name|الاسم|المريض)\s*[:\-]\s*/i,'').replace(/[,\-|\/]+$/,'').trim();
+  var cleanName=plateInfo?'':firstLine.replace(ageRe,'').replace(/^(?:patient|name|الاسم|المريض)\s*[:\-]\s*/i,'').replace(/[,\-|\/]+$/,'').trim();
   var lowBlob=headerBlob.toLowerCase();
 
-  var regMatch=findRegisteredMatch(cleanName);
+  var regMatch=null;
+  if(forcedRegId){
+    regMatch=(state.registered||[]).filter(function(r){return r.id===forcedRegId;})[0]||null;
+  }
+  if(!regMatch&&plateLookup.match) regMatch=plateLookup.match;
+  if(!regMatch&&cleanName) regMatch=findRegisteredMatch(cleanName);
+
   if(!ageStr&&regMatch&&regMatch.age) ageStr=regMatch.age;
   var ttype='', stype='';
   var swabMap=[
@@ -8358,7 +8429,7 @@ function parseQuickBlock(blockText){
   var nogrowth=false, growthType=GROWTH_POS[0], ngtext=GROWTH_NEG[1];
   if(/normal\s+intestinal\s+flora/.test(lowBlob)){nogrowth=true;growthType='Growth of normal intestinal flora';ngtext=growthType;}
   else if(/normal\s+flora/.test(lowBlob)){nogrowth=true;growthType='Growth of normal flora';ngtext=growthType;}
-  else if(/no\s*(?:bacterial\s*)?growth/.test(lowBlob)){
+  else if(/no\s*(?:bacterial\s*)?growth|\bng\b|سلبي|لا\s*يوجد\s*نمو/.test(lowBlob)){
     nogrowth=true;
     if(/3\s*subculture/.test(lowBlob)) growthType='No growth after 3 subcultures';
     else if(/24\s*h/.test(lowBlob)) growthType='No growth after 24 hours of incubation';
@@ -8381,6 +8452,7 @@ function parseQuickBlock(blockText){
     else if(/75[,\s]?000/.test(lowBlob)) colonyCount='75000 CFU/mL';
     else if(/50[,\s]?000/.test(lowBlob)) colonyCount='50000 CFU/mL';
     else if(/25[,\s]?000/.test(lowBlob)) colonyCount='25000 CFU/mL';
+    else if(regMatch&&regMatch.prelimCfu) colonyCount=regMatch.prelimCfu;
   }
 
   var org='';
@@ -8392,6 +8464,10 @@ function parseQuickBlock(blockText){
       for(var j=0;j<ALL_ORGANISMS.length;j++){
         if(lowBlob.indexOf(ALL_ORGANISMS[j].toLowerCase())>=0){org=ALL_ORGANISMS[j];break;}
       }
+    }
+    /* Auto-pull preliminary organism from 24h Read / AST if not explicitly typed */
+    if(!org&&regMatch&&regMatch.read24Status==='pos'&&regMatch.prelimOrg){
+      org=regMatch.prelimOrg;
     }
   }
   var markers=[];
@@ -8426,10 +8502,11 @@ function parseQuickBlock(blockText){
     regId:regMatch?regMatch.id:null,
     name:cleanName||(regMatch?regMatch.name:''),
     age:ageStr||(regMatch?regMatch.age:''),
-    labRef:regMatch?(regMatch.accession||''):'',
+    labRef:regMatch?(regMatch.plateNo?('Plate #'+regMatch.plateNo):(regMatch.accession||'')):(plateInfo?('Plate #'+plateInfo.plateNo):''),
     refDoctor:regMatch?(regMatch.refDoctor||''):'',
     branch:regMatch?(regMatch.branch||''):'',
     ttype:ttype,
+    tcustom:regMatch?(regMatch.tcustom||''):'',
     stype:stype,
     cond:defaultCondForType(ttype)||'Aerobic for 48hr on Blood and MacConkey',
     growthType:growthType,
@@ -8440,21 +8517,29 @@ function parseQuickBlock(blockText){
     orgnote:markers.join(', '),
     abx:abx
   });
-  return {caseObj:nc,regMatch:regMatch,unknowns:unknowns};
+  return {
+    caseObj:nc,
+    regMatch:regMatch,
+    unknowns:unknowns,
+    plateQuery:plateLookup.plateQuery,
+    plateCandidates:plateLookup.candidates,
+    rawBlock:blockText
+  };
 }
 
+var QT_FORCED_REGS={};
 function renderQuickParsed(){
   var raw=$('qtInput').value.trim();
   if(!raw){
-    QT_PARSED=[];
+    QT_PARSED=[]; QT_FORCED_REGS={};
     $('badgeQuick').textContent='0';
     $('qtPreviewTitle').textContent='Live Parsed Preview (0 Cases)';
     $('btnQtSavePrintAll').disabled=true;
-    $('qtCards').innerHTML='<div class="empty-state"><strong>Start typing on the left</strong>Your parsed cases, linked registered patients, and S/I/R classifications will appear here live.</div>';
+    $('qtCards').innerHTML='<div class="empty-state"><strong>Start typing on the left</strong>Type <b>Plate 34</b> (or patient name) + S / I / R antibiotics — the system auto-links the patient, specimen, and 24h Read organism live!</div>';
     return;
   }
-  var blocks=raw.split(/^\s*(?:\.{3,}|-{3,}|={3,})\s*$/m).map(function(b){return b.trim();}).filter(Boolean);
-  QT_PARSED=blocks.map(parseQuickBlock).filter(Boolean);
+  var blocks=splitQuickRawIntoBlocks(raw);
+  QT_PARSED=blocks.map(function(b,i){return parseQuickBlock(b,QT_FORCED_REGS[i]||null);}).filter(Boolean);
   $('badgeQuick').textContent=QT_PARSED.length;
   $('qtPreviewTitle').textContent='Live Parsed Preview ('+QT_PARSED.length+' Case'+(QT_PARSED.length===1?'':'s')+' Ready)';
   $('btnQtSavePrintAll').disabled=QT_PARSED.length===0;
@@ -8464,9 +8549,26 @@ function renderQuickParsed(){
     Object.keys(c.abx).forEach(function(k){if(c.abx[k]==='S')S.push(k);else if(c.abx[k]==='I')I.push(k);else if(c.abx[k]==='R')R.push(k);});
     S=sortSensitiveByClinicalPriority(S,c);
     var cls=c.nogrowth?'qt-ng':(p.regMatch?'':'qt-new');
-    var linkTag=p.regMatch
-      ?('<span class="qt-link">&#10003; Linked to Case #'+(p.regMatch.accession?esc(p.regMatch.accession):'Registered')+'</span>')
-      :'<span class="qt-link newp">+ New Case</span>';
+    var linkTag='';
+    if(p.regMatch){
+      linkTag='<span class="qt-link">&#10003; Linked'+(p.plateQuery?(' Plate #'+esc(p.plateQuery)):(p.regMatch.accession?(' #'+esc(p.regMatch.accession)):''))+'</span>';
+    }else if(p.plateQuery){
+      linkTag='<span class="qt-link" style="background:#FEE2E2;color:#B91C1C;border:1px solid #FCA5A5">&#9888; Plate #'+esc(p.plateQuery)+' Not Found</span>';
+    }else{
+      linkTag='<span class="qt-link newp">+ New Case</span>';
+    }
+    var candHtml='';
+    if(p.plateCandidates&&p.plateCandidates.length>1){
+      candHtml='<div style="margin:4px 0 6px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:11.5px;background:#FFFBEB;border:1px solid #FDE68A;border-radius:8px;padding:5px 8px">'+
+        '<b style="color:#92400E">Multiple cases with Plate #'+esc(p.plateQuery)+':</b>'+
+        '<select data-qact="pickCand" data-qi="'+idx+'" style="font-size:11.5px;padding:3px 6px;border-radius:6px;border:1px solid #F59E0B">'+
+          p.plateCandidates.map(function(cand){
+            var lbl=cand.name+' ('+(cand.age||'--')+' • '+(cand.ttype==='Other'?cand.tcustom:cand.ttype).replace(/\s*&\s*Sensitivity/i,'')+(hasSavedReportFor(cand)?' • Already Reported':' • Active')+')';
+            return '<option value="'+esc(cand.id)+'"'+(p.regMatch&&p.regMatch.id===cand.id?' selected':'')+'>'+esc(lbl)+'</option>';
+          }).join('')+
+        '</select>'+
+      '</div>';
+    }
     var orgHtml=c.nogrowth
       ?'<span class="org-tag ng">'+esc(c.ngtext)+'</span> <span style="font-size:11px;font-weight:700;color:#1D4ED8;background:#EFF6FF;border:1px solid #BFDBFE;padding:2px 7px;border-radius:6px">No-Abx PDF Layout</span>'
       :'<span class="org-tag">'+esc(c.org||'Organism not detected yet')+'</span>'+(c.orgnote?' <span style="font-size:11px;font-weight:700;background:#D97706;color:#fff;padding:2px 7px;border-radius:5px">'+esc(c.orgnote)+'</span>':'')+(c.colonyCount?' <span style="font-size:11px;font-weight:700;color:#92400E;background:#FFFBEB;border:1px solid #FCD34D;padding:2px 7px;border-radius:5px">'+esc(c.colonyCount)+'</span>':'');
@@ -8479,6 +8581,7 @@ function renderQuickParsed(){
     var warnHtml=p.unknowns.length?('<div class="qt-warn">&#9888; Unrecognized antibiotic(s): <b>'+esc(p.unknowns.join(', '))+'</b> — check spelling or open in Report Builder.</div>'):'';
     return '<div class="qt-card '+cls+'" data-qi="'+idx+'">'+
       '<div class="qt-top"><span style="font-size:14px;font-weight:800;color:var(--navy)" dir="auto">'+(idx+1)+'. '+esc(c.name||'(Missing Name)')+' <span style="font-weight:600;color:var(--muted);font-size:12px">'+(c.age?'('+esc(c.age)+')':'(No Age)')+'</span></span>'+linkTag+'</div>'+
+      candHtml+
       '<div style="font-size:12px;color:var(--muted);margin-bottom:6px">'+esc(tname(c))+' &bull; '+esc(c.stype)+'</div>'+
       '<div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center">'+orgHtml+'</div>'+
       sirHtml+warnHtml+
@@ -8512,6 +8615,13 @@ function saveQuickCase(c){
   stampSyncRecord(copy); state.savedReports.unshift(copy);
   return copy;
 }
+$('qtCards').addEventListener('change',function(e){
+  if(e.target&&e.target.dataset&&e.target.dataset.qact==='pickCand'){
+    var qi=+e.target.dataset.qi;
+    QT_FORCED_REGS[qi]=e.target.value;
+    renderQuickParsed();
+  }
+});
 $('qtCards').addEventListener('click',function(e){
   var b=e.target.closest('button'); if(!b) return;
   var card=b.closest('.qt-card'); if(!card) return;
