@@ -352,6 +352,122 @@
     100%{box-shadow:0 0 0 0 rgba(185,28,28,0)}
   }
   .reg-actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+  /* ---------- Visual Case Pipeline Stepper ---------- */
+  .case-pipe{
+    grid-column:1 / -1;
+    display:flex;align-items:flex-start;justify-content:space-between;
+    background:#F8FAFC;border:1px solid #E2E8F0;border-radius:10px;
+    padding:9px 12px 8px;margin-top:2px;gap:0;
+  }
+  .cp-step{
+    display:flex;flex-direction:column;align-items:center;gap:3px;
+    background:transparent;border:0;padding:2px 4px;cursor:pointer;
+    min-width:68px;max-width:110px;text-align:center;font-family:inherit;
+    transition:transform .12s;
+  }
+  .cp-step:hover{transform:translateY(-1px)}
+  .cp-step.static{cursor:default}
+  .cp-step.static:hover{transform:none}
+  .cp-dot{
+    width:24px;height:24px;border-radius:50%;
+    display:inline-flex;align-items:center;justify-content:center;
+    font-size:11.5px;font-weight:800;line-height:1;
+    border:2px solid #CBD5E1;background:#fff;color:#64748B;
+    transition:all .18s;
+  }
+  .cp-step.done .cp-dot{background:#10B981;border-color:#10B981;color:#fff}
+  .cp-step.active .cp-dot{
+    background:#EFF6FF;border-color:#2563EB;color:#1D4ED8;
+    box-shadow:0 0 0 3px rgba(37,99,235,.16);
+    animation:cpPulse 1.8s infinite;
+  }
+  .cp-step.active.amber .cp-dot{
+    background:#FFFBEB;border-color:#D97706;color:#B45309;
+    box-shadow:0 0 0 3px rgba(217,119,6,.18);
+  }
+  @keyframes cpPulse{
+    0%{box-shadow:0 0 0 0 rgba(37,99,235,.32)}
+    70%{box-shadow:0 0 0 6px rgba(37,99,235,0)}
+    100%{box-shadow:0 0 0 0 rgba(37,99,235,0)}
+  }
+  .cp-lbl{font-size:11px;font-weight:800;color:#475569;line-height:1.15;white-space:nowrap}
+  .cp-step.done .cp-lbl{color:#065F46}
+  .cp-step.active .cp-lbl{color:#1D4ED8}
+  .cp-step.active.amber .cp-lbl{color:#B45309}
+  .cp-sub{font-size:10px;font-weight:600;color:#94A3B8;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+  .cp-step.done .cp-sub{color:#059669}
+  .cp-step.active .cp-sub{color:#3B82F6}
+  .cp-step.active.amber .cp-sub{color:#D97706}
+  .cp-line{
+    flex:1;height:2.5px;background:#E2E8F0;border-radius:2px;
+    margin-top:13px;min-width:12px;transition:background .2s;
+  }
+  .cp-line.done{background:#10B981}
+  .cp-step.pur .cp-dot{
+    background:#F5F3FF;border-color:#7C3AED;color:#6D28D9;
+    box-shadow:0 0 0 3px rgba(124,58,237,.18);
+    animation:cpPurPulse 1.8s infinite;
+  }
+  .cp-step.pur .cp-lbl{color:#6D28D9}
+  .cp-step.pur .cp-sub{color:#7C3AED}
+  .cp-step.teal .cp-dot{
+    background:#F0FDFA;border-color:#0D9488;color:#0F766E;
+    box-shadow:0 0 0 3px rgba(13,148,136,.16);
+  }
+  .cp-step.teal .cp-lbl{color:#0F766E}
+  .cp-step.teal .cp-sub{color:#0D9488}
+  @keyframes cpPurPulse{
+    0%{box-shadow:0 0 0 0 rgba(124,58,237,.34)}
+    70%{box-shadow:0 0 0 6px rgba(124,58,237,0)}
+    100%{box-shadow:0 0 0 0 rgba(124,58,237,0)}
+  }
+  /* ---------- 24h Read / Prelim AST Summary Bar & Collapsible Popover ---------- */
+  .read24-sum-bar{
+    grid-column:1 / -1;
+    display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
+    border-radius:9px;padding:7px 10px;font-size:12px;line-height:1.4;
+  }
+  .read24-sum-bar.pos{background:#F5F3FF;border:1px solid #DDD6FE;border-left:3.5px solid #7C3AED;color:#4C1D95}
+  .read24-sum-bar.neg{background:#F0FDFA;border:1px solid #99F6E4;border-left:3.5px solid #0D9488;color:#115E59}
+  .read24-cfu-tag{background:#FEF3C7;color:#92400E;border:1px solid #FDE68A;padding:1px 7px;border-radius:999px;font-size:10.5px;font-weight:800;margin-left:5px}
+  .read24-pop{
+    grid-column:1 / -1;
+    display:none;
+    background:#F8FAFC;border:1.5px solid #C4B5FD;border-radius:11px;
+    padding:10px 12px;margin-top:2px;
+  }
+  .read24-pop.open{display:block;animation:r24Fade .15s ease}
+  @keyframes r24Fade{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+  .r24-hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:12px;font-weight:800;color:#5B21B6}
+  .r24-seg{display:flex;gap:5px;background:#E2E8F0;padding:3px;border-radius:9px;margin-bottom:9px}
+  .r24-seg button{flex:1;border:0;border-radius:7px;padding:6px 6px;font-size:11.5px;font-weight:800;cursor:pointer;background:transparent;color:#475569;font-family:inherit;transition:all .12s}
+  .r24-seg button.on-pos{background:#7C3AED;color:#fff}
+  .r24-seg button.on-neg{background:#0D9488;color:#fff}
+  .r24-lbl{font-size:10.8px;font-weight:800;color:#475569;margin-bottom:4px}
+  .r24-chips{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:7px}
+  .r24-chip{border:1px solid #CBD5E1;background:#fff;color:#334155;border-radius:999px;padding:3px 9px;font-size:11px;font-weight:700;cursor:pointer;font-family:inherit}
+  .r24-chip.on{background:#7C3AED;color:#fff;border-color:#7C3AED}
+  .r24-chip.cfu.on{background:#D97706;color:#fff;border-color:#D97706}
+  .r24-inp{border:1px solid #CBD5E1;border-radius:8px;padding:6px 9px;font-size:12px;background:#fff;color:var(--ink);font-family:inherit;width:100%;margin-bottom:7px}
+  .r24-disk-hint{background:#ECFEFF;border:1px solid #A5F3FC;border-radius:8px;padding:6px 9px;font-size:11.2px;color:#155E75;margin-bottom:8px;line-height:1.45}
+  .r24-dp{display:inline-block;background:#fff;border:1px solid #67E8F9;color:#0E7490;font-weight:800;font-size:10px;padding:1px 6px;border-radius:5px;margin:2px 3px 0 0}
+  .r24-reinc-box{background:#F0FDFA;border:1px solid #99F6E4;border-radius:8px;padding:9px 11px;font-size:11.8px;color:#115E59;line-height:1.5}
+  .mini.ast-btn{background:#F5F3FF;color:#6D28D9;border:1px dashed #A78BFA}
+  .mini.ast-btn:hover{background:#EDE9FE}
+  .mini.ast-btn.filled{background:#F5F3FF;border-style:solid;border-color:#8B5CF6}
+  .mini.ast-btn.reinc{background:#F0FDFA;color:#0F766E;border:1px solid #5EEAD4}
+  .mini.pur-go{background:#7C3AED;color:#fff;border:1px solid #6D28D9}
+  .mini.pur-go:hover{background:#6D28D9}
+  .mini.teal-go{background:#0D9488;color:#fff;border:1px solid #0F766E}
+  .mini.teal-go:hover{background:#0F766E}
+  @media(max-width:520px){
+    .case-pipe{padding:8px 5px 7px}
+    .cp-step{min-width:48px;padding:2px 1px}
+    .cp-dot{width:21px;height:21px;font-size:10px}
+    .cp-lbl{font-size:9.5px}
+    .cp-sub{font-size:8.6px}
+    .cp-line{margin-top:11px;min-width:5px}
+  }
   .empty-state{
     text-align:center;padding:36px 20px;color:var(--muted);
     background:var(--surface);border:1px dashed #CBD5E1;border-radius:var(--radius);
@@ -2987,6 +3103,188 @@ function countdownHTML(item,now){
   return '<span class="countdown-badge ok">&#9201; '+fmtDuration(diff)+' remaining</span>';
 }
 
+function fmtShortTimeOnly(ms){
+  if(!ms) return '';
+  var d=new Date(ms);
+  return d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
+}
+function isUrineRegItem(item){
+  var tt=String((item&&(item.ttype==='Other'?item.tcustom:item.ttype))||'').toLowerCase();
+  var st=String((item&&item.stype)||'').toLowerCase();
+  return tt.indexOf('urine')>=0||st.indexOf('urine')>=0;
+}
+function isBloodRegItem(item){
+  var tt=String((item&&(item.ttype==='Other'?item.tcustom:item.ttype))||'').toLowerCase();
+  return tt.indexOf('blood')>=0;
+}
+function shortOrgLabel(org){
+  var s=String(org||'').trim();
+  if(!s) return 'AST Set';
+  if(/^escherichia\s+coli/i.test(s)) return 'E. coli';
+  if(/^staphylococcus\s+aureus/i.test(s)) return 'S. aureus';
+  if(/^klebsiella/i.test(s)) return 'Klebsiella';
+  if(/^pseudomonas/i.test(s)) return 'Pseudomonas';
+  if(/^proteus/i.test(s)) return 'Proteus';
+  if(/^enterococcus/i.test(s)) return 'Enterococcus';
+  if(/^acinetobacter/i.test(s)) return 'Acinetobacter';
+  if(/^candida/i.test(s)) return 'Candida';
+  var parts=s.split(/\s+/);
+  return parts[0].length>11?(parts[0].slice(0,10)+'.'):parts[0];
+}
+function suggestedDisksForRead24(org,isUrine){
+  var o=String(org||'').toLowerCase();
+  if(o.indexOf('staph')>=0) return {title:'S. aureus / Staph',disks:['FOX (MRSA)','E','DA (D-Test)','VA','LZD','SXT','DO','CIP']};
+  if(o.indexOf('enterococc')>=0) return {title:'Enterococcus',disks:isUrine?['AMP','VA','TEI','LZD','F','FOS','CIP']:['AMP','VA','TEI','LZD','HLG (120)']};
+  if(o.indexOf('pseudo')>=0) return {title:'Pseudomonas',disks:['CAZ','FEP','TZP','MEM','IPM','AK','CIP','COL']};
+  if(o.indexOf('acineto')>=0) return {title:'Acinetobacter',disks:['SAM','TZP','CAZ','MEM','AK','CIP','DO','COL']};
+  if(o.indexOf('candida')>=0) return {title:'Candida / Yeast',disks:['FLU','VRC','AMB','CAS','KTC']};
+  if(isUrine) return {title:'Urine Gram-Negative',disks:['F','FOS','AMC','CRO','CAZ','CIP','SXT','AK','MEM']};
+  return {title:'Systemic Gram-Negative',disks:['AMC','TZP','CRO','CAZ','FEP','MEM','AK','CIP','SXT']};
+}
+var R24_ORG_PRESETS=[
+  {lbl:'E. coli',val:'Escherichia coli'},
+  {lbl:'Klebsiella',val:'Klebsiella pneumoniae'},
+  {lbl:'Proteus',val:'Proteus mirabilis'},
+  {lbl:'Pseudomonas',val:'Pseudomonas aeruginosa'},
+  {lbl:'S. aureus',val:'Staphylococcus aureus'},
+  {lbl:'Enterococcus',val:'Enterococcus spp.'},
+  {lbl:'Acinetobacter',val:'Acinetobacter baumannii'},
+  {lbl:'Candida',val:'Candida spp.'}
+];
+function read24SummaryHTML(item){
+  var st=item.read24Status||'';
+  if(st==='pos'){
+    var isU=isUrineRegItem(item);
+    return '<div class="read24-sum-bar pos">'+
+      '<span>&#129515; <b>AST Running:</b> <i>'+esc(item.prelimOrg||'Growth')+'</i>'+(isU&&item.prelimCfu?'<span class="read24-cfu-tag">'+esc(item.prelimCfu)+'</span>':'')+'</span>'+
+      '<button type="button" class="mini sec" data-ract="toggleRead24Pop" style="padding:2px 8px;font-size:11px">Edit</button>'+
+    '</div>';
+  }
+  if(st==='neg'){
+    return '<div class="read24-sum-bar neg">'+
+      '<span>&#9203; <b>24h No Growth</b> &mdash; Re-incubating to 48h</span>'+
+      '<span style="display:flex;gap:5px;flex-wrap:wrap">'+
+        '<button type="button" class="mini" data-ract="finalNoGrowth" style="padding:2px 8px;font-size:11px">&#9889; Final No Growth Report</button>'+
+        '<button type="button" class="mini sec" data-ract="toggleRead24Pop" style="padding:2px 8px;font-size:11px">Update</button>'+
+      '</span>'+
+    '</div>';
+  }
+  return '';
+}
+function read24PopoverHTML(item){
+  var isU=isUrineRegItem(item);
+  var isB=isBloodRegItem(item);
+  var mode=(item.read24Status==='neg')?'neg':'pos';
+  var curOrg=item.prelimOrg||(isU?'Escherichia coli':'Staphylococcus aureus');
+  var isPreset=R24_ORG_PRESETS.some(function(p){return p.val===curOrg;});
+  var curCfu=item.prelimCfu||'More than 100000 CFU/mL';
+  var sug=suggestedDisksForRead24(curOrg,isU);
+  var specTitle=isU?'Urine':(isB?'Blood':(item.stype||'Culture'));
+
+  return '<div class="read24-pop" data-read24-pop="'+item.id+'" data-r24-mode="'+mode+'" data-r24-org="'+esc(curOrg)+'" data-r24-cfu="'+esc(isU?curCfu:'')+'">'+
+    '<div class="r24-hdr">'+
+      '<span>&#129515; 24h Plate Reading &amp; Sensitivity ('+esc(specTitle)+')</span>'+
+      '<button type="button" class="mini sec" data-ract="closeRead24Pop" style="padding:2px 7px;font-size:11px">&times;</button>'+
+    '</div>'+
+    '<div class="r24-seg">'+
+      '<button type="button" class="'+(mode==='pos'?'on-pos':'')+'" data-ract="r24Mode" data-mode="pos">&#129515; Growth &rarr; Setup AST</button>'+
+      '<button type="button" class="'+(mode==='neg'?'on-neg':'')+'" data-ract="r24Mode" data-mode="neg">&#9203; No Growth (24h)</button>'+
+    '</div>'+
+    '<div class="r24-pos-area" style="display:'+(mode==='pos'?'block':'none')+'">'+
+      '<div class="r24-lbl">Preliminary Organism:</div>'+
+      '<div class="r24-chips">'+
+        R24_ORG_PRESETS.map(function(p){
+          return '<button type="button" class="r24-chip'+(curOrg===p.val?' on':'')+'" data-ract="r24PickOrg" data-val="'+esc(p.val)+'">'+esc(p.lbl)+'</button>';
+        }).join('')+
+      '</div>'+
+      '<input type="text" class="r24-inp r24-custom-org" value="'+esc(isPreset?'':curOrg)+'" placeholder="Or type another organism...">'+
+      (isU?(
+        '<div class="r24-lbl" style="color:#92400E">Colony Count (Urine only):</div>'+
+        '<div class="r24-chips">'+
+          COLONY_COUNTS.slice().reverse().map(function(cc){
+            var shortLbl=cc.replace('More than 100000 CFU/mL','> 100,000').replace(' CFU/mL','');
+            return '<button type="button" class="r24-chip cfu'+(curCfu===cc?' on':'')+'" data-ract="r24PickCfu" data-val="'+esc(cc)+'">'+esc(shortLbl)+'</button>';
+          }).join('')+
+        '</div>'
+      ):'')+
+      '<div class="r24-disk-hint">'+
+        '<b>&#127919; Suggested MHA Disks ('+esc(sug.title)+'):</b><br>'+
+        sug.disks.map(function(d){return '<span class="r24-dp">'+esc(d)+'</span>';}).join('')+
+      '</div>'+
+      '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap">'+
+        (item.read24Status?'<button type="button" class="mini danger-btn" data-ract="r24Clear" style="padding:4px 8px;font-size:11px">Clear</button>':'<span></span>')+
+        '<div style="display:flex;gap:6px">'+
+          '<button type="button" class="mini sec" data-ract="closeRead24Pop">Cancel</button>'+
+          '<button type="button" class="mini pur-go" data-ract="r24SavePos">&#10003; Save &amp; Start AST</button>'+
+        '</div>'+
+      '</div>'+
+    '</div>'+
+    '<div class="r24-neg-area" style="display:'+(mode==='neg'?'block':'none')+'">'+
+      '<div class="r24-reinc-box">'+
+        '<b>&#9203; No Growth at 24h &mdash; Re-incubate to 48h</b><br>'+
+        (isB?'Continue blood culture subculture schedule (48h / Day 5 / Day 7), or open Final No Growth Report once completed.':'Leave plate in incubator for another 24h. At 48h, tap <b>Final No Growth Report</b> to auto-fill a negative report.')+
+        '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">'+
+          '<button type="button" class="mini teal-go" data-ract="r24SaveNeg">&#10003; Save &ldquo;24h No Growth&rdquo;</button>'+
+          '<button type="button" class="mini" data-ract="finalNoGrowth">&#9889; Final No Growth Report</button>'+
+          (item.read24Status?'<button type="button" class="mini danger-btn" data-ract="r24Clear">Clear</button>':'')+
+        '</div>'+
+      '</div>'+
+    '</div>'+
+  '</div>';
+}
+function casePipelineHTML(item,savedRep){
+  var s2Done=!!item.done;
+  var s3Done=!!(item.cultured&&item.dueAt);
+  var r24=item.read24Status||'';
+  var s4Pos=(r24==='pos');
+  var s4Neg=(r24==='neg');
+  var s5Done=!!savedRep;
+
+  var s2Cls=s2Done?'done':'active amber';
+  var s3Cls=s3Done?'done':(s2Done?'active':'');
+  var s4Cls=s4Pos?'done':(s4Neg?'teal':(s3Done?'pur':''));
+  var s5Cls=s5Done?'done':((s4Pos||s4Neg||s3Done)?'active':'');
+
+  var s1Sub=fmtShortTimeOnly(item.regAt)||'Logged';
+  var s2Sub=s2Done?(item.receivedAt?fmtShortTimeOnly(item.receivedAt):'In Lab'):'Tap if arrived';
+  var s3Sub=s3Done?(item.plateNo?('Plate #'+esc(item.plateNo)):'Plated'):'Tap to culture';
+  var s4Dot=s4Pos?'&#10003;':(s4Neg?'&#9203;':'4');
+  var s4Lbl=s4Pos?'AST Set':(s4Neg?'24h Neg':'24h Read');
+  var s4Sub=s4Pos?esc(shortOrgLabel(item.prelimOrg)):(s4Neg?'Re-inc 48h':(s3Done?'Tap to open':'After plate'));
+  var s5Sub=s5Done?'Saved':'Tap to open';
+
+  return '<div class="case-pipe" aria-label="Case Progress Pipeline">'+
+    '<div class="cp-step done static">'+
+      '<span class="cp-dot">&#10003;</span>'+
+      '<span class="cp-lbl">Registered</span>'+
+      '<span class="cp-sub">'+esc(s1Sub)+'</span>'+
+    '</div>'+
+    '<div class="cp-line'+(s2Done?' done':'')+'"></div>'+
+    '<button type="button" class="cp-step '+s2Cls+'" data-ract="toggle" title="Toggle Sample Received at Lab">'+
+      '<span class="cp-dot">'+(s2Done?'&#10003;':'2')+'</span>'+
+      '<span class="cp-lbl">'+(s2Done?'In Lab':'In Transit')+'</span>'+
+      '<span class="cp-sub">'+s2Sub+'</span>'+
+    '</button>'+
+    '<div class="cp-line'+(s3Done?' done':'')+'"></div>'+
+    '<button type="button" class="cp-step '+s3Cls+'" data-ract="culture" title="Mark Cultured / Edit Plate">'+
+      '<span class="cp-dot">'+(s3Done?'&#10003;':'3')+'</span>'+
+      '<span class="cp-lbl">'+(s3Done?'Cultured':'Not Plated')+'</span>'+
+      '<span class="cp-sub">'+s3Sub+'</span>'+
+    '</button>'+
+    '<div class="cp-line'+(s3Done?' done':'')+'"></div>'+
+    '<button type="button" class="cp-step '+s4Cls+'" data-ract="toggleRead24Pop" title="Open 24h Plate Reading &amp; Sensitivity">'+
+      '<span class="cp-dot">'+s4Dot+'</span>'+
+      '<span class="cp-lbl">'+s4Lbl+'</span>'+
+      '<span class="cp-sub">'+s4Sub+'</span>'+
+    '</button>'+
+    '<div class="cp-line'+((s4Pos||s5Done)?' done':'')+'"></div>'+
+    '<button type="button" class="cp-step '+s5Cls+'" data-ract="report" title="Open Culture Report Editor">'+
+      '<span class="cp-dot">'+(s5Done?'&#10003;':'5')+'</span>'+
+      '<span class="cp-lbl">'+(s5Done?'Report Ready':'Report')+'</span>'+
+      '<span class="cp-sub">'+s5Sub+'</span>'+
+    '</button>'+
+  '</div>';
+}
 function renderRegistered(){
   var now=Date.now();
   updateKPIs(now);
@@ -3006,7 +3304,7 @@ function renderRegistered(){
     if(state.regBranch!=='all'&&(item.branch||'')!==state.regBranch) return false;
     if(!q) return true;
     var testLabel=item.ttype==='Other'?item.tcustom:item.ttype;
-    var hay=((item.accession||'')+' '+(item.plateNo||'')+' '+item.name+' '+item.age+' '+testLabel+' '+item.stype+' '+(item.refDoctor||'')+' '+(item.phone||'')+' '+(item.notes||'')).toLowerCase();
+    var hay=((item.accession||'')+' '+(item.plateNo||'')+' '+item.name+' '+item.age+' '+testLabel+' '+item.stype+' '+(item.refDoctor||'')+' '+(item.phone||'')+' '+(item.notes||'')+' '+(item.prelimOrg||'')).toLowerCase();
     return hay.indexOf(q)>=0;
   });
 
@@ -3027,7 +3325,7 @@ function renderRegistered(){
     var savedRep=state.savedReports.filter(function(r){return r.regId===item.id;})[0];
     return '<div class="reg-item '+cls+'" data-id="'+item.id+'">'+
       '<div>'+
-        '<div class="reg-patient">'+(item.accession?'<span class="acc-badge">#'+esc(item.accession)+'</span> ':'')+esc(item.name)+' <span style="font-size:12px;font-weight:600;color:var(--muted);background:#F1F5F9;padding:2px 8px;border-radius:999px">'+esc(item.age)+'</span>'+(item.branch?' <span class="branch-badge">'+esc(item.branch)+'</span>':'')+(item.plateNo?' <button type="button" class="plate-badge" data-ract="editPlate" title="Click to edit Logbook / Plate #">Plate #'+esc(item.plateNo)+'</button>':'')+(item.done?' <span style="font-size:11px;font-weight:700;color:#047857;background:#ECFDF5;border:1px solid #A7F3D0;padding:2px 8px;border-radius:999px">&#10003; Sample Received</span>':'')+(item.cultured?' <span style="font-size:11px;font-weight:700;color:#1E40AF;background:#DBEAFE;padding:2px 8px;border-radius:999px">Cultured</span>':'')+(savedRep?' <span style="font-size:11px;font-weight:700;color:#166534;background:#DCFCE7;padding:2px 8px;border-radius:999px">Report Saved</span>':'')+'</div>'+
+        '<div class="reg-patient">'+(item.accession?'<span class="acc-badge">#'+esc(item.accession)+'</span> ':'')+esc(item.name)+' <span style="font-size:12px;font-weight:600;color:var(--muted);background:#F1F5F9;padding:2px 8px;border-radius:999px">'+esc(item.age)+'</span>'+(item.branch?' <span class="branch-badge">'+esc(item.branch)+'</span>':'')+(item.plateNo?' <button type="button" class="plate-badge" data-ract="editPlate" title="Click to edit Logbook / Plate #">Plate #'+esc(item.plateNo)+'</button>':'')+(item.done?' <span style="font-size:11px;font-weight:700;color:#047857;background:#ECFDF5;border:1px solid #A7F3D0;padding:2px 8px;border-radius:999px">&#10003; Sample Received</span>':'')+(item.cultured?' <span style="font-size:11px;font-weight:700;color:#1E40AF;background:#DBEAFE;padding:2px 8px;border-radius:999px">Cultured</span>':'')+(item.read24Status==='pos'&&!savedRep?' <span style="font-size:11px;font-weight:700;color:#6D28D9;background:#F5F3FF;border:1px solid #DDD6FE;padding:2px 8px;border-radius:999px">AST Running</span>':'')+(item.read24Status==='neg'&&!savedRep?' <span style="font-size:11px;font-weight:700;color:#0F766E;background:#F0FDFA;border:1px solid #99F6E4;padding:2px 8px;border-radius:999px">24h Neg &#9203;</span>':'')+(savedRep?' <span style="font-size:11px;font-weight:700;color:#166534;background:#DCFCE7;padding:2px 8px;border-radius:999px">Report Saved</span>':'')+'</div>'+
         '<div class="reg-meta" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:5px"><span class="spec-badge '+specBadgeClass(item.ttype)+'">'+esc(testLabel)+'</span><span>'+esc(item.stype)+'</span>'+(item.refDoctor?'<span style="color:#1D4ED8;font-weight:600">&bull; Ref: '+esc(item.refDoctor)+'</span>':'')+(item.phone?'<span>&bull; '+esc(item.phone)+'</span>':'')+(item.notes?'<span>&bull; <em>'+esc(item.notes)+'</em></span>':'')+'</div>'+
       '</div>'+
       '<div class="reg-times">'+
@@ -3036,8 +3334,12 @@ function renderRegistered(){
         '<div><span>Pickup Due (+48h):</span><strong>'+(item.cultured&&item.dueAt?esc(fmtDateTime(item.dueAt)):'Starts on Culture')+'</strong></div>'+
       '</div>'+
       '<div><div class="reg-timer" data-timer-id="'+item.id+'">'+countdownHTML(item,now)+'</div>'+bloodMilestonesHTML(item,now)+'</div>'+
+      casePipelineHTML(item,savedRep)+
+      read24SummaryHTML(item)+
+      read24PopoverHTML(item)+
       '<div class="reg-actions">'+
         '<button type="button" class="mini" data-ract="report">'+(savedRep?'Edit Report':'Create Report')+'</button>'+
+        '<button type="button" class="mini ast-btn'+(item.read24Status==='pos'?' filled':(item.read24Status==='neg'?' reinc':''))+'" data-ract="toggleRead24Pop" title="Open 24h Plate Reading &amp; Sensitivity">'+(item.read24Status==='pos'?'AST: '+esc(shortOrgLabel(item.prelimOrg))+' &#9662;':(item.read24Status==='neg'?'24h Neg &#9203; &#9662;':'24h Read / AST &#9662;'))+'</button>'+
         '<button type="button" class="mini '+(item.cultured?'sec':'info-btn')+'" data-ract="culture">'+(item.cultured?'Cultured &#10003;':'Mark Cultured')+'</button>'+
         '<button type="button" class="mini plate-quick-btn'+(item.plateNo?' filled':'')+'" data-ract="togglePlatePop" title="Add or edit Plate / Logbook Number">'+(item.plateNo?('Plate #'+esc(item.plateNo)+' &#9998;'):'+ Plate No.')+'</button>'+
         '<button type="button" class="mini '+(item.done?'sec':'ok-btn')+'" data-ract="toggle" title="Mark that the physical specimen has arrived at the lab">'+(item.done?'&#10003; Received at Lab':'Sample Received')+'</button>'+
@@ -3166,6 +3468,87 @@ $('regList').addEventListener('click',function(e){
         return;
       }
     }
+    if(rItem && (rAct==='toggleRead24Pop'||rAct==='closeRead24Pop'||rAct==='r24Mode'||rAct==='r24PickOrg'||rAct==='r24PickCfu'||rAct==='r24SavePos'||rAct==='r24SaveNeg'||rAct==='r24Clear')){
+      var rPop=rCard.querySelector('.read24-pop');
+      if(!rPop) return;
+      if(rAct==='toggleRead24Pop'){
+        rPop.classList.toggle('open');
+        return;
+      }
+      if(rAct==='closeRead24Pop'){
+        rPop.classList.remove('open');
+        return;
+      }
+      if(rAct==='r24Mode'){
+        var md=bPop.dataset.mode||'pos';
+        rPop.dataset.r24Mode=md;
+        var segBtns=rPop.querySelectorAll('.r24-seg button');
+        segBtns.forEach(function(sb){
+          sb.className=(sb.dataset.mode===md)?(md==='pos'?'on-pos':'on-neg'):'';
+        });
+        var pArea=rPop.querySelector('.r24-pos-area');
+        var nArea=rPop.querySelector('.r24-neg-area');
+        if(pArea) pArea.style.display=(md==='pos'?'block':'none');
+        if(nArea) nArea.style.display=(md==='neg'?'block':'none');
+        return;
+      }
+      if(rAct==='r24PickOrg'){
+        var ov=bPop.dataset.val||'';
+        rPop.dataset.r24Org=ov;
+        rPop.querySelectorAll('.r24-chip:not(.cfu)').forEach(function(ch){ch.classList.toggle('on',ch===bPop);});
+        var cInp=rPop.querySelector('.r24-custom-org');
+        if(cInp) cInp.value='';
+        var dHint=rPop.querySelector('.r24-disk-hint');
+        if(dHint){
+          var sg=suggestedDisksForRead24(ov,isUrineRegItem(rItem));
+          dHint.innerHTML='<b>&#127919; Suggested MHA Disks ('+esc(sg.title)+'):</b><br>'+sg.disks.map(function(d){return '<span class="r24-dp">'+esc(d)+'</span>';}).join('');
+        }
+        return;
+      }
+      if(rAct==='r24PickCfu'){
+        var cv=bPop.dataset.val||'';
+        rPop.dataset.r24Cfu=cv;
+        rPop.querySelectorAll('.r24-chip.cfu').forEach(function(ch){ch.classList.toggle('on',ch===bPop);});
+        return;
+      }
+      if(rAct==='r24SavePos'){
+        var cInp2=rPop.querySelector('.r24-custom-org');
+        var customOrg=(cInp2?cInp2.value:'').trim();
+        var finalOrg=customOrg||rPop.dataset.r24Org||'Escherichia coli';
+        var isU=isUrineRegItem(rItem);
+        rItem.read24Status='pos';
+        rItem.prelimOrg=finalOrg;
+        rItem.prelimCfu=isU?(rPop.dataset.r24Cfu||'More than 100000 CFU/mL'):'';
+        rItem.read24At=Date.now();
+        stampSyncRecord(rItem);
+        save();
+        renderRegistered();
+        showToast('AST saved: '+finalOrg+(isU&&rItem.prelimCfu?' ('+rItem.prelimCfu+')':''));
+        return;
+      }
+      if(rAct==='r24SaveNeg'){
+        rItem.read24Status='neg';
+        rItem.prelimOrg='';
+        rItem.prelimCfu='';
+        rItem.read24At=Date.now();
+        stampSyncRecord(rItem);
+        save();
+        renderRegistered();
+        showToast('Marked 24h No Growth — Re-incubating to 48h');
+        return;
+      }
+      if(rAct==='r24Clear'){
+        rItem.read24Status='';
+        rItem.prelimOrg='';
+        rItem.prelimCfu='';
+        rItem.read24At=null;
+        stampSyncRecord(rItem);
+        save();
+        renderRegistered();
+        showToast('24h reading cleared');
+        return;
+      }
+    }
   }
   var b=e.target.closest('button'); if(!b) return;
   var row=b.closest('.reg-item'); if(!row) return;
@@ -3233,14 +3616,15 @@ $('regList').addEventListener('click',function(e){
       showToast('Registered case deleted');
     });
   }
-  if(act==='report'){
+  if(act==='report'||act==='finalNoGrowth'){
+    var isFinalNeg=(act==='finalNoGrowth');
     var existing=state.savedReports.filter(function(r){return r.regId===item.id;})[0];
-    if(existing){
+    if(existing&&!isFinalNeg){
       state.draft=clone(existing);
       state.editingId=existing.id;
       showToast('Loaded saved report for editing');
     }else{
-      state.draft=newCase({
+      var pref={
         regId:item.id,
         name:item.name,
         age:item.age,
@@ -3251,14 +3635,37 @@ $('regList').addEventListener('click',function(e){
         refDoctor:item.refDoctor||'',
         branch:item.branch||'',
         cond:defaultCondForType(item.ttype)
-      });
-      state.editingId=null;
-      showToast('Prefilled Report Builder from registered case');
+      };
+      if(isFinalNeg){
+        var negTxt=isBloodRegItem(item)?GROWTH_NEG[4]:GROWTH_NEG[1];
+        pref.nogrowth=true;
+        pref.ngtext=negTxt;
+        pref.growthType=negTxt;
+        pref.org='';
+        pref.colonyCount='';
+      }else if(item.read24Status==='pos'&&item.prelimOrg){
+        pref.nogrowth=false;
+        pref.org=item.prelimOrg;
+        if(isUrineRegItem(item)&&item.prelimCfu) pref.colonyCount=item.prelimCfu;
+      }
+      if(existing&&isFinalNeg){
+        state.draft=clone(existing);
+        state.draft.nogrowth=true;
+        state.draft.ngtext=pref.ngtext;
+        state.draft.growthType=pref.growthType;
+        state.draft.org='';
+        state.draft.colonyCount='';
+        state.editingId=existing.id;
+      }else{
+        state.draft=newCase(pref);
+        state.editingId=null;
+      }
+      showToast(isFinalNeg?'Prefilled Final No Growth Report':(item.read24Status==='pos'&&item.prelimOrg?'Prefilled Report Builder with '+item.prelimOrg:'Prefilled Report Builder from registered case'));
     }
     $('err').style.display='none';
     save();
     renderTemplateSelect();
-renderEditor();
+    renderEditor();
     switchTab('builder');
   }
 });
@@ -4469,14 +4876,38 @@ function pageHTML(c){
    '<div class="ftr"><span dir="auto">'+tn+' Report \u2014 '+esc(c.name.trim())+'</span><span>Page 1 of 1</span></div></div>';
 }
 
+var DEFAULT_DOC_TITLE=document.title;
+var lastPreviewCases=[];
+function cleanFileSegment(s){
+  return String(s||'').replace(/[\\/:*?"<>|]+/g,' ').replace(/\s+/g,' ').trim();
+}
+function buildReportFileTitle(c){
+  var pName=cleanFileSegment(c&&c.name);
+  var cType=cleanFileSegment(c?tname(c):'');
+  if(pName && cType) return pName+' - '+cType;
+  return pName || cType || 'Culture Report';
+}
+function buildBatchPdfTitle(casesArr){
+  if(!casesArr||!casesArr.length) return DEFAULT_DOC_TITLE;
+  var base=buildReportFileTitle(casesArr[0]);
+  return casesArr.length===1?base:(base+' (+'+(casesArr.length-1)+' Reports)');
+}
 function openPreview(casesArr){
-  $('pages').innerHTML=casesArr.map(pageHTML).join('');
-  $('barmsg').textContent=casesArr.length+' Report'+(casesArr.length===1?'':'s');
+  lastPreviewCases=casesArr||[];
+  $('pages').innerHTML=lastPreviewCases.map(pageHTML).join('');
+  $('barmsg').textContent=lastPreviewCases.length+' Report'+(lastPreviewCases.length===1?'':'s');
+  document.title=buildBatchPdfTitle(lastPreviewCases);
   document.body.classList.add('preview');
   window.scrollTo(0,0);
 }
-$('btnBack').addEventListener('click',function(){document.body.classList.remove('preview');});
-$('btnPrint').addEventListener('click',function(){window.print();});
+$('btnBack').addEventListener('click',function(){
+  document.body.classList.remove('preview');
+  document.title=DEFAULT_DOC_TITLE;
+});
+$('btnPrint').addEventListener('click',function(){
+  if(lastPreviewCases&&lastPreviewCases.length) document.title=buildBatchPdfTitle(lastPreviewCases);
+  window.print();
+});
 
 /* ---------------- Direct Microscopy Print Helper ---------------- */
 function hasMicroContent(c){
@@ -6651,7 +7082,7 @@ $('btnDownloadImg').addEventListener('click',function(){
     var curIdx=idx;
     var pg=pages[curIdx];
     var pat=getPagePatientLabel(pg,curIdx);
-    var fn='Culture_Report_'+sanitizePngFilename(pat)+'_'+dateStr+'.png';
+    var cObj=lastPreviewCases&&lastPreviewCases[curIdx]; var fn=(cObj?buildReportFileTitle(cObj):cleanFileSegment(pat))+'.png';
     status.textContent='Rendering '+(curIdx+1)+' / '+pages.length+' ('+pat+')...';
     renderPageElementToBlob(pg).then(function(res){
       var url=URL.createObjectURL(res.blob);
@@ -8700,7 +9131,7 @@ function renderHandoverModal(){
   if(incStrip){
     if(d.incubating&&d.incubating.length){
       incStrip.classList.add('show');
-      incStrip.innerHTML='<b>&#129515; Active in Incubator ('+d.incubating.length+'):</b> '+d.incubating.slice(0,5).map(function(it){return esc(it.name)+(it.plateNo?' (Plate #'+esc(it.plateNo)+')':'');}).join(' &bull; ')+(d.incubating.length>5?' &bull; +'+(d.incubating.length-5)+' more':'');
+      incStrip.innerHTML='<b>&#129515; Active in Incubator ('+d.incubating.length+'):</b> '+d.incubating.slice(0,5).map(function(it){var rTag=it.read24Status==='pos'?' <span style="color:#6D28D9;font-weight:800">[AST: '+esc(shortOrgLabel(it.prelimOrg))+']</span>':(it.read24Status==='neg'?' <span style="color:#0F766E;font-weight:800">[24h Neg &#9203;]</span>':'');return esc(it.name)+(it.plateNo?' (Plate #'+esc(it.plateNo)+')':'')+rTag;}).join(' &bull; ')+(d.incubating.length>5?' &bull; +'+(d.incubating.length-5)+' more':'');
     }else{
       incStrip.classList.remove('show');
       incStrip.innerHTML='';
