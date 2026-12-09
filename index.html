@@ -665,7 +665,7 @@
   .top-btn.ho-btn{background:linear-gradient(135deg,#0F766E,#0D9488);color:#fff;border-color:#0F766E;font-weight:700}
   .top-btn.ho-btn:hover{filter:brightness(1.06)}
   .ho-pill-cnt{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:#FEF08A;color:#854D0E;font-size:10.5px;font-weight:800;margin-left:4px}
-  .ho-modal{max-width:840px !important;width:95vw !important}
+  .ho-modal{max-width:840px !important;width:95vw !important;max-height:90vh !important;overflow-y:auto !important;-webkit-overflow-scrolling:touch}
   .ho-hdr{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid #E2E8F0}
   .ho-lang-seg{display:inline-flex;background:#F1F5F9;border:1px solid #CBD5E1;border-radius:8px;padding:2px;gap:2px}
   .ho-lang-btn{border:0;background:transparent;padding:4px 10px;border-radius:6px;font-size:11.5px;font-weight:700;color:#475569;cursor:pointer}
@@ -1941,9 +1941,13 @@
         <h4 style="margin:0;color:var(--navy)">Shift Handover Board</h4>
         <div id="hoSubDate" style="font-size:11.5px;color:var(--muted);margin-top:2px">Live lab status snapshot ready for WhatsApp handover</div>
       </div>
-      <div class="ho-lang-seg">
-        <button type="button" class="ho-lang-btn on" id="hoLangAr" data-holang="ar">العربية (واتساب)</button>
-        <button type="button" class="ho-lang-btn" id="hoLangEn" data-holang="en">English</button>
+      <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+        <div class="ho-lang-seg">
+          <button type="button" class="ho-lang-btn on" id="hoLangAr" data-holang="ar">العربية (واتساب)</button>
+          <button type="button" class="ho-lang-btn" id="hoLangEn" data-holang="en">English</button>
+        </div>
+        <button type="button" class="mini sec" id="hoSyncNow" title="Refresh &amp; Sync from Cloud">&#8635; Sync</button>
+        <button type="button" class="mini sec" id="hoCloseTop" title="Close">&times;</button>
       </div>
     </div>
     <div class="row" style="margin-bottom:10px">
@@ -1968,6 +1972,7 @@
       <div class="ho-kpi amber"><div class="ho-kpi-lbl">Stock Alerts</div><div class="ho-kpi-val" id="hoKpiStock">0</div></div>
     </div>
     <div class="ho-ready-strip" id="hoReadyStrip"></div>
+    <div class="ho-ready-strip" id="hoIncubStrip" style="background:#EFF6FF;border-color:#BFDBFE;color:#1E40AF"></div>
     <div class="ho-grid">
       <div class="ho-card"><div class="ho-card-title"><span>&#129514; Awaiting Culture (Not Plated)</span><span id="hoCntAwait" style="color:#2563EB">0</span></div><div id="hoListAwait"></div></div>
       <div class="ho-card"><div class="ho-card-title"><span>&#9200; Overdue (&gt;48h) &amp; Due Soon (&le;12h)</span><span id="hoCntUrg" style="color:#DC2626">0</span></div><div id="hoListUrg"></div></div>
@@ -8444,6 +8449,10 @@ async function syncWithFirebase(manual){
     if(changed){
       renderRegistered(); renderSavedReports(); refreshBackupGuard();
     }
+    if(typeof refreshHandoverBadge==='function') refreshHandoverBadge();
+    if($('handoverBackdrop')&&$('handoverBackdrop').classList.contains('open')&&typeof renderHandoverModal==='function'){
+      renderHandoverModal();
+    }
     if(manual) showToast('Cloud Sync complete ('+allDocs.length+' cloud records)');
   }catch(err){
     fbLastErr=err&&err.message?err.message:'Sync failed';
@@ -8476,17 +8485,24 @@ var hoLang='ar';
 function collectHandoverData(branchFilter){
   var now=Date.now();
   var br=(branchFilter||'').trim().toLowerCase();
-  var awaiting=[], overdue=[], dueSoon=[], bloodDue=[], readyDeliver=[];
+  var awaiting=[], overdue=[], dueSoon=[], incubating=[], bloodDue=[], readyDeliver=[];
   var savedRegIds={};
   (state.savedReports||[]).forEach(function(r){if(r&&r.regId) savedRegIds[r.regId]=true;});
 
   (state.registered||[]).forEach(function(item){
+    if(!item) return;
     if(br && String(item.branch||'').trim().toLowerCase()!==br) return;
-    var st=getRegStatus(item,now);
-    if(st==='awaiting') awaiting.push(item);
-    else if(st==='overdue') overdue.push(item);
-    else if(st==='soon') dueSoon.push(item);
-    if(!item.done && savedRegIds[item.id]) readyDeliver.push(item);
+    var isDone=!!item.done;
+    var isPlated=!!(item.cultured && item.dueAt);
+    if(!isDone && !isPlated){
+      awaiting.push(item);
+    }else{
+      var st=getRegStatus(item,now);
+      if(st==='overdue') overdue.push(item);
+      else if(st==='soon') dueSoon.push(item);
+      else if(st==='pending') incubating.push(item);
+    }
+    if(!isDone && savedRegIds[item.id]) readyDeliver.push(item);
     var bInfo=getBloodSubInfo(item,now);
     if(bInfo && !bInfo.closed && bInfo.dueToday){
       bloodDue.push({item:item,steps:bInfo.dueSteps});
@@ -8507,6 +8523,7 @@ function collectHandoverData(branchFilter){
     overdue:overdue,
     dueSoon:dueSoon,
     urgent:overdue.concat(dueSoon),
+    incubating:incubating,
     bloodDue:bloodDue,
     readyDeliver:readyDeliver,
     stockAlerts:stockAlerts,
@@ -8568,6 +8585,10 @@ function buildHandoverMessage(d,lang){
       });
     }else lines.push('• لا يوجد Subculture مستحق اليوم ✓');
 
+    if(d.incubating&&d.incubating.length){
+      lines.push('');
+      lines.push('🧫 *مزارع قيد التحضين حالياً ('+d.incubating.length+'):* '+d.incubating.slice(0,6).map(function(it){return it.name+plateTxt(it);}).join('، ')+(d.incubating.length>6?' ...':''));
+    }
     if(d.readyDeliver.length){
       lines.push('');
       lines.push('✅ *تقارير جاهزة بانتظار التسليم ('+d.readyDeliver.length+'):*');
@@ -8670,8 +8691,22 @@ function renderHandoverModal(){
 
   function shortT(it){return (it.ttype==='Other'?(it.tcustom||'Culture'):it.ttype).replace(/\s*&\s*Sensitivity/i,'');}
 
+  var incStrip=$('hoIncubStrip');
+  if(incStrip){
+    if(d.incubating&&d.incubating.length){
+      incStrip.classList.add('show');
+      incStrip.innerHTML='<b>&#129515; Active in Incubator ('+d.incubating.length+'):</b> '+d.incubating.slice(0,5).map(function(it){return esc(it.name)+(it.plateNo?' (Plate #'+esc(it.plateNo)+')':'');}).join(' &bull; ')+(d.incubating.length>5?' &bull; +'+(d.incubating.length-5)+' more':'');
+    }else{
+      incStrip.classList.remove('show');
+      incStrip.innerHTML='';
+    }
+  }
+
   $('hoListAwait').innerHTML=d.awaiting.length
-    ?d.awaiting.map(function(it){return '<div class="ho-item"><span><b>'+esc(it.name)+'</b> &mdash; '+esc(shortT(it))+'</span><span style="font-size:11px;color:#2563EB;font-weight:700">Pending</span></div>';}).join('')
+    ?d.awaiting.map(function(it){
+      var ageStr=it.regAt?fmtShortDur(Date.now()-it.regAt)+' ago':'Pending';
+      return '<div class="ho-item"><span><b>'+esc(it.name)+'</b> &mdash; '+esc(shortT(it))+' <span style="font-size:10.5px;color:#64748B">('+esc(ageStr)+')</span></span><button type="button" class="mini go" data-ho-culture="'+esc(it.id)+'" style="padding:2px 7px;font-size:11px">Mark Cultured</button></div>';
+    }).join('')
     :'<div class="ho-empty">All received specimens are cultured.</div>';
 
   $('hoListUrg').innerHTML=d.urgent.length
@@ -8714,10 +8749,29 @@ function openHandoverModal(){
   $('hoSubDate').textContent='Live snapshot as of '+dt.toLocaleDateString('en-GB')+' '+dt.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
   renderHandoverModal();
   $('handoverBackdrop').classList.add('open');
+  if(state.firebase&&state.firebase.enabled&&navigator.onLine&&typeof syncWithFirebase==='function'){
+    syncWithFirebase(false);
+  }
 }
 
 if($('btnShiftHandover')) $('btnShiftHandover').addEventListener('click',openHandoverModal);
 if($('hoClose')) $('hoClose').addEventListener('click',function(){$('handoverBackdrop').classList.remove('open');});
+if($('hoCloseTop')) $('hoCloseTop').addEventListener('click',function(){$('handoverBackdrop').classList.remove('open');});
+if($('hoSyncNow')) $('hoSyncNow').addEventListener('click',function(){
+  if(state.firebase&&state.firebase.enabled&&navigator.onLine&&typeof syncWithFirebase==='function'){
+    syncWithFirebase(true).then(function(){renderHandoverModal();});
+  }else{
+    renderHandoverModal();
+    showToast('Handover refreshed from local data');
+  }
+});
+if($('hoListAwait')) $('hoListAwait').addEventListener('click',function(e){
+  var b=e.target.closest('button[data-ho-culture]'); if(!b) return;
+  var item=(state.registered||[]).filter(function(x){return x.id===b.dataset.hoCulture;})[0];
+  if(!item) return;
+  $('handoverBackdrop').classList.remove('open');
+  openCultureModal(item,false);
+});
 if($('handoverBackdrop')) $('handoverBackdrop').addEventListener('click',function(e){if(e.target===$('handoverBackdrop')) $('handoverBackdrop').classList.remove('open');});
 ['hoShift','hoBranch'].forEach(function(id){if($(id)) $(id).addEventListener('change',renderHandoverModal);});
 ['hoBy','hoNote'].forEach(function(id){
