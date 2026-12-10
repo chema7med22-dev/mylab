@@ -8251,7 +8251,12 @@ function resolveAbxToken(raw){
 }
 
 function normPlateStr(s){
-  return String(s||'').trim().replace(/^#/, '').replace(/\s+/g,'').toLowerCase();
+  return String(s||'')
+    .trim()
+    .replace(/^(?:plate|bottle|طبق|p)(?:\s*(?:no\.?|num\.?|#|رقم))?\s*[:#\-]?\s*/i, '')
+    .replace(/^#/, '')
+    .replace(/\s+/g,'')
+    .toLowerCase();
 }
 var QT_PLATE_LINE_RE=/^(?:(?:plate|bottle|طبق)(?:\s*(?:no\.?|num\.?|#|رقم))?\s*[:#\-]?\s*|p(?:#|\s*(?=\d))|#)\s*([a-z0-9\-]+)(?:\s*[:\-–—]?\s*(.*))?$/i;
 
